@@ -443,7 +443,7 @@ def index_page() -> str:
       </div>
       <div class="stats">
         {stat(TOTALS['apps'], 'Apps mapped', '', 'stats.apps')}
-        {stat(f"{TOTALS['features']:,}", 'Documented capabilities', '', 'stats.features')}
+        {stat(f"{TOTALS['features']:,}", 'Capability rows', '', 'stats.features')}
         {stat(adv, 'Advantages', 'adv', 'stats.advantages')}
         {stat(gap, 'Open gaps', 'gap', 'stats.gaps')}
       </div>

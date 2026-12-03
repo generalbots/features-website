@@ -44,7 +44,7 @@
     "table.more": "Show more capabilities",
     "filter.all": "All", "filter.advantage": "Advantage", "filter.parity": "Parity",
     "filter.gap": "Gap",
-    "stats.apps": "Apps mapped", "stats.features": "Documented capabilities",
+    "stats.apps": "Apps mapped", "stats.features": "Capability rows",
     "stats.advantages": "Advantages", "stats.gaps": "Open gaps",
     "section.apps": "Pick an app", "section.appsHint": "Each app gets its own competitor line-up and table",
     "section.board": "General board",

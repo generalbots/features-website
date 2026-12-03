@@ -29,7 +29,7 @@
  "filter.parity": "Паритет",
  "filter.gap": "Пробел",
  "stats.apps": "Приложений",
- "stats.features": "Документированных функций",
+ "stats.features": "Строк функций",
  "stats.advantages": "Преимуществ",
  "stats.gaps": "Открытых пробелов",
  "section.apps": "Выберите приложение",

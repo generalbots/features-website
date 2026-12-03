@@ -44,7 +44,7 @@ t = DATA["totals"]
 d.text((80, 190), "Every app. Every capability.", font=f, fill=(237, 237, 237))
 d.text((80, 266), "Side by side.", font=f, fill=(242, 140, 40))
 d.text((80, 368),
-       f"{t['apps']} apps · {t['features']:,} documented capabilities · {t['advantages']} advantages",
+       f"{t['apps']} apps · {t['features']:,} capability rows · {t['advantages']} advantages",
        font=fs, fill=(181, 181, 189))
 d.text((80, 420), "Source-backed parity tables with the best product in each category.",
        font=fs, fill=(133, 133, 143))

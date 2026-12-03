@@ -29,7 +29,7 @@
  "filter.parity": "Parity",
  "filter.gap": "Gap",
  "stats.apps": "Apps mapped",
- "stats.features": "Documented capabilities",
+ "stats.features": "Capability rows",
  "stats.advantages": "Advantages",
  "stats.gaps": "Open gaps",
  "section.apps": "Pick an app",
