@@ -24,7 +24,7 @@
 <script>
 (function(){try{var t=localStorage.getItem('gbf-theme')||'dark';document.documentElement.dataset.theme=t==='light'?'light':(t==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('gbf-lang')||'en';document.documentElement.dataset.lang=l;document.documentElement.lang=(l==='pt'?'pt-BR':(l==='zh-cn'?'zh-CN':(l==='ja'?'ja':(l==='ko'?'ko':l))));}catch(e){}})();
 </script>
-<script>window.__APP__ = {id:"preview", name:"Preview", rows:[{"n": "Preview workspace", "d": "Renders the last generated file or document (finalize-only).", "s": "shipped", "p": "advantage", "t": "ai", "e": "botserver/src/apps/registry/entries.rs", "ps": ["partial", "partial", "partial"]}, {"n": "Suite window and data model", "d": "Preview runs as a window in the suite with the shared identity, data store and audit layer.", "s": "shipped", "p": "advantage", "t": "enterprise", "e": "botserver/src/apps/registry/entries.rs", "ps": ["partial", "partial", "partial"]}, {"n": "AI assistant can operate it", "d": "The same agent that chats can open this app and act on it through typed app actions, with the result returned to the conversation.", "s": "ga", "p": "advantage", "t": "ai", "e": "", "ps": ["partial", "partial", "partial"]}, {"n": "Single sign-on and role-based access", "d": "Shared identity, roles, consent scopes and per-tenant isolation from the platform, not a separate account per app.", "s": "ga", "p": "advantage", "t": "enterprise", "e": "", "ps": ["partial", "partial", "partial"]}, {"n": "Self-hosted or managed deployment", "d": "The whole suite \u2014 this app included \u2014 runs on your own infrastructure or as a managed service.", "s": "ga", "p": "advantage", "t": "sovereignty", "e": "", "ps": ["partial", "partial", "partial"]}]};</script>
+<script>window.__APP__ = {id:"preview", name:"Preview", rows:[{"n": "Generated file preview", "d": "Render the last generated file or document, finalize-only.", "s": "shipped", "p": "advantage", "t": "ai", "e": "botserver/src/apps/registry/entries_extra.rs", "ps": ["partial", "partial", "partial"]}, {"n": "Download and open", "d": "Open or download the previewed artifact from the suite.", "s": "shipped", "p": "parity", "t": "core", "e": "botserver/src/apps/registry/entries_extra.rs", "ps": ["yes", "yes", "yes"]}, {"n": "AI assistant can operate it", "d": "The same agent that chats can open this app and act on it through typed app actions, with the result returned to the conversation.", "s": "ga", "p": "advantage", "t": "ai", "e": "", "ps": ["partial", "partial", "partial"]}, {"n": "Single sign-on and role-based access", "d": "Shared identity, roles, consent scopes and per-tenant isolation from the platform, not a separate account per app.", "s": "ga", "p": "advantage", "t": "enterprise", "e": "", "ps": ["partial", "partial", "partial"]}, {"n": "Self-hosted or managed deployment", "d": "The whole suite \u2014 this app included \u2014 runs on your own infrastructure or as a managed service.", "s": "ga", "p": "advantage", "t": "sovereignty", "e": "", "ps": ["partial", "partial", "partial"]}]};</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a><header class="topbar">
@@ -87,7 +87,7 @@
           </div>
         </div>
         <div class="app-side">
-          <div class="score-card"><div class="k">Parity picture</div><div class="v">5 <span style="color:var(--accent-text)">advantage</span> · 0 parity</div>
+          <div class="score-card"><div class="k">Parity picture</div><div class="v">4 <span style="color:var(--accent-text)">advantage</span> · 1 parity</div>
             <div class="s">0 gaps · 0 partial / local-only</div></div>
           <div class="score-card"><div class="k">Compared with</div><div class="v" style="font-size:15px;line-height:1.5">Vercel · Netlify · Cloudflare Pages</div>
             <div class="s">Best products for this kind of app, based on publicly documented capability.</div></div>
@@ -99,25 +99,25 @@
     <div class="lineup"><div class="who gb">
       <div class="top"><span class="mark">GB</span><div><div class="nm">General Bots</div><div class="vd">This edition</div></div></div>
       <div class="type">Open-source · self-hosted</div>
-      <div class="bar"><span class="a" style="width:100.0%"></span><span class="p" style="width:0.0%"></span><span class="g" style="width:0.0%"></span></div>
-      <div class="sub"><span>5 advantages</span><span>0 at parity</span></div>
+      <div class="bar"><span class="a" style="width:80.0%"></span><span class="p" style="width:20.0%"></span><span class="g" style="width:0.0%"></span></div>
+      <div class="sub"><span>4 advantages</span><span>1 at parity</span></div>
     </div><div class="who">
       <div class="top"><span class="mark">Vc</span><div><div class="nm">Vercel</div><div class="vd">Vercel</div></div></div>
       <div class="type">dev</div>
-      <div class="bar"><span class="p" style="width:0.0%"></span><span class="g" style="width:100.0%"></span></div>
-      <div class="sub"><span>0 matched</span><span>5 partial</span></div>
+      <div class="bar"><span class="p" style="width:20.0%"></span><span class="g" style="width:80.0%"></span></div>
+      <div class="sub"><span>1 matched</span><span>4 partial</span></div>
       <div class="sub" style="margin-top:4px"><a href="https://vercel.com/" target="_blank" rel="noopener nofollow">official page ↗</a></div>
     </div><div class="who">
       <div class="top"><span class="mark">Nt</span><div><div class="nm">Netlify</div><div class="vd">Netlify</div></div></div>
       <div class="type">dev</div>
-      <div class="bar"><span class="p" style="width:0.0%"></span><span class="g" style="width:100.0%"></span></div>
-      <div class="sub"><span>0 matched</span><span>5 partial</span></div>
+      <div class="bar"><span class="p" style="width:20.0%"></span><span class="g" style="width:80.0%"></span></div>
+      <div class="sub"><span>1 matched</span><span>4 partial</span></div>
       <div class="sub" style="margin-top:4px"><a href="https://www.netlify.com/" target="_blank" rel="noopener nofollow">official page ↗</a></div>
     </div><div class="who">
       <div class="top"><span class="mark">CF</span><div><div class="nm">Cloudflare Pages</div><div class="vd">Cloudflare</div></div></div>
       <div class="type">dev</div>
-      <div class="bar"><span class="p" style="width:0.0%"></span><span class="g" style="width:100.0%"></span></div>
-      <div class="sub"><span>0 matched</span><span>5 partial</span></div>
+      <div class="bar"><span class="p" style="width:20.0%"></span><span class="g" style="width:80.0%"></span></div>
+      <div class="sub"><span>1 matched</span><span>4 partial</span></div>
       <div class="sub" style="margin-top:4px"><a href="https://pages.cloudflare.com/" target="_blank" rel="noopener nofollow">official page ↗</a></div>
     </div></div>
 
@@ -144,17 +144,17 @@
     <th scope="col" data-i18n="table.source">Source</th>
   </tr></thead>
   <tbody id="rows"><tr data-app="preview" data-pos="advantage" data-state="shipped" data-tag="ai" data-cat="office" data-appstate="preview">
-  <td class="cap"><div class="name">Preview workspace</div><div class="desc">Renders the last generated file or document (finalize-only).</div></td>
+  <td class="cap"><div class="name">Generated file preview</div><div class="desc">Render the last generated file or document, finalize-only.</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td>
   <td><span class="state advantage">Advantage</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/apps/registry/entries.rs" target="_blank" rel="noopener" title="botserver/src/apps/registry/entries.rs">source ↗</a></td>
-</tr><tr data-app="preview" data-pos="advantage" data-state="shipped" data-tag="enterprise" data-cat="office" data-appstate="preview">
-  <td class="cap"><div class="name">Suite window and data model</div><div class="desc">Preview runs as a window in the suite with the shared identity, data store and audit layer.</div></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/apps/registry/entries_extra.rs" target="_blank" rel="noopener" title="botserver/src/apps/registry/entries_extra.rs">source ↗</a></td>
+</tr><tr data-app="preview" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Download and open</div><div class="desc">Open or download the previewed artifact from the suite.</div></td>
   <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td>
-  <td><span class="state advantage">Advantage</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/apps/registry/entries.rs" target="_blank" rel="noopener" title="botserver/src/apps/registry/entries.rs">source ↗</a></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/apps/registry/entries_extra.rs" target="_blank" rel="noopener" title="botserver/src/apps/registry/entries_extra.rs">source ↗</a></td>
 </tr><tr data-app="preview" data-pos="advantage" data-state="ga" data-tag="ai" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">AI assistant can operate it</div><div class="desc">The same agent that chats can open this app and act on it through typed app actions, with the result returned to the conversation.</div></td>
   <td><span class="state ga">GA</span></td>

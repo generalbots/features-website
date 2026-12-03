@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monitoring — feature parity · General Bots</title>
-<meta name="description" content="Monitoring: System monitoring: health, resources, alerts and logs. Compare 5 documented capabilities with Datadog, Grafana, New Relic.">
+<meta name="description" content="Monitoring: System monitoring: health, resources, alerts and logs. Compare 7 documented capabilities with Datadog, Grafana, New Relic.">
 <meta name="theme-color" content="#050505">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="../assets/gb-favicon-v2.ico" sizes="any">
@@ -13,18 +13,18 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="General Bots">
 <meta property="og:title" content="Monitoring — feature parity · General Bots">
-<meta property="og:description" content="Monitoring: System monitoring: health, resources, alerts and logs. Compare 5 documented capabilities with Datadog, Grafana, New Relic.">
+<meta property="og:description" content="Monitoring: System monitoring: health, resources, alerts and logs. Compare 7 documented capabilities with Datadog, Grafana, New Relic.">
 <meta property="og:url" content="https://sites.pragmatismo.com.br/gb7features/apps/monitoring.html">
 <meta property="og:image" content="https://sites.pragmatismo.com.br/gb7features/assets/og.png?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Monitoring — feature parity · General Bots">
-<meta name="twitter:description" content="Monitoring: System monitoring: health, resources, alerts and logs. Compare 5 documented capabilities with Datadog, Grafana, New Relic.">
+<meta name="twitter:description" content="Monitoring: System monitoring: health, resources, alerts and logs. Compare 7 documented capabilities with Datadog, Grafana, New Relic.">
 <meta name="twitter:image" content="https://sites.pragmatismo.com.br/gb7features/assets/og.png?v=1">
 <link rel="stylesheet" href="../assets/styles.css?v=1154b0e0bb">
 <script>
 (function(){try{var t=localStorage.getItem('gbf-theme')||'dark';document.documentElement.dataset.theme=t==='light'?'light':(t==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('gbf-lang')||'en';document.documentElement.dataset.lang=l;document.documentElement.lang=(l==='pt'?'pt-BR':(l==='zh-cn'?'zh-CN':(l==='ja'?'ja':(l==='ko'?'ko':l))));}catch(e){}})();
 </script>
-<script>window.__APP__ = {id:"monitoring", name:"Monitoring", rows:[{"n": "Monitoring workspace", "d": "System monitoring: health, resources, alerts and logs.", "s": "shipped", "p": "parity", "t": "core", "e": "botserver/src/apps/registry/entries.rs", "ps": ["yes", "yes", "yes"]}, {"n": "Suite window and data model", "d": "Monitoring runs as a window in the suite with the shared identity, data store and audit layer.", "s": "shipped", "p": "parity", "t": "enterprise", "e": "botserver/src/apps/registry/entries.rs", "ps": ["yes", "partial", "yes"]}, {"n": "AI assistant can operate it", "d": "The same agent that chats can open this app and act on it through typed app actions, with the result returned to the conversation.", "s": "ga", "p": "advantage", "t": "ai", "e": "", "ps": ["partial", "partial", "partial"]}, {"n": "Single sign-on and role-based access", "d": "Shared identity, roles, consent scopes and per-tenant isolation from the platform, not a separate account per app.", "s": "ga", "p": "parity", "t": "enterprise", "e": "", "ps": ["yes", "partial", "yes"]}, {"n": "Self-hosted or managed deployment", "d": "The whole suite \u2014 this app included \u2014 runs on your own infrastructure or as a managed service.", "s": "ga", "p": "parity", "t": "sovereignty", "e": "", "ps": ["partial", "yes", "partial"]}]};</script>
+<script>window.__APP__ = {id:"monitoring", name:"Monitoring", rows:[{"n": "Live topology", "d": "Services, sessions, messages and response time as a live SVG topology.", "s": "shipped", "p": "parity", "t": "core", "e": "botui/ui/suite/monitoring/monitoring.html", "ps": ["yes", "yes", "yes"]}, {"n": "Grid view", "d": "The same deployment data as resource and service panels.", "s": "shipped", "p": "parity", "t": "core", "e": "botui/ui/suite/monitoring/monitoring.html", "ps": ["yes", "yes", "yes"]}, {"n": "Alerts and health", "d": "Health state and alert history for the deployment.", "s": "shipped", "p": "parity", "t": "core", "e": "botui/ui/suite/monitoring/alerts.html", "ps": ["yes", "yes", "yes"]}, {"n": "Logs", "d": "Log list with level filtering and a clear action.", "s": "shipped", "p": "parity", "t": "core", "e": "botserver/src/apps/registry/entries_extra.rs", "ps": ["yes", "yes", "yes"]}, {"n": "AI assistant can operate it", "d": "The same agent that chats can open this app and act on it through typed app actions, with the result returned to the conversation.", "s": "ga", "p": "advantage", "t": "ai", "e": "", "ps": ["partial", "partial", "partial"]}, {"n": "Single sign-on and role-based access", "d": "Shared identity, roles, consent scopes and per-tenant isolation from the platform, not a separate account per app.", "s": "ga", "p": "parity", "t": "enterprise", "e": "", "ps": ["yes", "partial", "yes"]}, {"n": "Self-hosted or managed deployment", "d": "The whole suite \u2014 this app included \u2014 runs on your own infrastructure or as a managed service.", "s": "ga", "p": "parity", "t": "sovereignty", "e": "", "ps": ["partial", "yes", "partial"]}]};</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a><header class="topbar">
@@ -81,13 +81,13 @@
           <p class="app-lede">System monitoring: health, resources, alerts and logs.</p>
           <div class="app-meta">
             <span class="badge preview"><span class="dot"></span>Preview</span>
-            <span class="badge">5 capabilities</span>
+            <span class="badge">7 capabilities</span>
             <span class="badge">3 competitors</span>
             <span class="badge" title="Documented in the General Bots source tree">source-backed</span>
           </div>
         </div>
         <div class="app-side">
-          <div class="score-card"><div class="k">Parity picture</div><div class="v">1 <span style="color:var(--accent-text)">advantage</span> · 4 parity</div>
+          <div class="score-card"><div class="k">Parity picture</div><div class="v">1 <span style="color:var(--accent-text)">advantage</span> · 6 parity</div>
             <div class="s">0 gaps · 0 partial / local-only</div></div>
           <div class="score-card"><div class="k">Compared with</div><div class="v" style="font-size:15px;line-height:1.5">Datadog · Grafana · New Relic</div>
             <div class="s">Best products for this kind of app, based on publicly documented capability.</div></div>
@@ -99,29 +99,29 @@
     <div class="lineup"><div class="who gb">
       <div class="top"><span class="mark">GB</span><div><div class="nm">General Bots</div><div class="vd">This edition</div></div></div>
       <div class="type">Open-source · self-hosted</div>
-      <div class="bar"><span class="a" style="width:20.0%"></span><span class="p" style="width:80.0%"></span><span class="g" style="width:0.0%"></span></div>
-      <div class="sub"><span>1 advantages</span><span>4 at parity</span></div>
+      <div class="bar"><span class="a" style="width:14.3%"></span><span class="p" style="width:85.7%"></span><span class="g" style="width:0.0%"></span></div>
+      <div class="sub"><span>1 advantages</span><span>6 at parity</span></div>
     </div><div class="who">
       <div class="top"><span class="mark">Dd</span><div><div class="nm">Datadog</div><div class="vd">Datadog</div></div></div>
       <div class="type">vertical</div>
-      <div class="bar"><span class="p" style="width:60.0%"></span><span class="g" style="width:40.0%"></span></div>
-      <div class="sub"><span>3 matched</span><span>2 partial</span></div>
+      <div class="bar"><span class="p" style="width:71.4%"></span><span class="g" style="width:28.6%"></span></div>
+      <div class="sub"><span>5 matched</span><span>2 partial</span></div>
       <div class="sub" style="margin-top:4px"><a href="https://www.datadoghq.com/" target="_blank" rel="noopener nofollow">official page ↗</a></div>
     </div><div class="who">
       <div class="top"><span class="mark">Gf</span><div><div class="nm">Grafana</div><div class="vd">Grafana Labs</div></div></div>
       <div class="type">oss</div>
-      <div class="bar"><span class="p" style="width:40.0%"></span><span class="g" style="width:60.0%"></span></div>
-      <div class="sub"><span>2 matched</span><span>3 partial</span></div>
+      <div class="bar"><span class="p" style="width:71.4%"></span><span class="g" style="width:28.6%"></span></div>
+      <div class="sub"><span>5 matched</span><span>2 partial</span></div>
       <div class="sub" style="margin-top:4px"><a href="https://grafana.com/" target="_blank" rel="noopener nofollow">official page ↗</a></div>
     </div><div class="who">
       <div class="top"><span class="mark">Nr</span><div><div class="nm">New Relic</div><div class="vd">New Relic</div></div></div>
       <div class="type">vertical</div>
-      <div class="bar"><span class="p" style="width:60.0%"></span><span class="g" style="width:40.0%"></span></div>
-      <div class="sub"><span>3 matched</span><span>2 partial</span></div>
+      <div class="bar"><span class="p" style="width:71.4%"></span><span class="g" style="width:28.6%"></span></div>
+      <div class="sub"><span>5 matched</span><span>2 partial</span></div>
       <div class="sub" style="margin-top:4px"><a href="https://newrelic.com/" target="_blank" rel="noopener nofollow">official page ↗</a></div>
     </div></div>
 
-    <div class="section-head"><h2>Capability table</h2><span class="hint">5 documented rows</span><span class="line"></span></div>
+    <div class="section-head"><h2>Capability table</h2><span class="hint">7 documented rows</span><span class="line"></span></div>
     <div class="toolbar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
       <div class="seg" role="group" aria-label="Filter by position">
         <button data-pos-filter="all" aria-pressed="true">All</button>
@@ -131,7 +131,7 @@
         <button data-pos-filter="partial" aria-pressed="false">Partial</button>
       </div>
       <div class="search-wrap" style="max-width:280px;flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><input class="search-input" id="appQ" type="search" placeholder="Filter this app…" aria-label="Filter this app"></div>
-      <span class="result-count" id="appCount">5 shown</span>
+      <span class="result-count" id="appCount">7 shown</span>
     </div>
     <div class="table-wrap">
 <table class="features" style="min-width:980px">
@@ -144,17 +144,29 @@
     <th scope="col" data-i18n="table.source">Source</th>
   </tr></thead>
   <tbody id="rows"><tr data-app="monitoring" data-pos="parity" data-state="shipped" data-tag="core" data-cat="system" data-appstate="preview">
-  <td class="cap"><div class="name">Monitoring workspace</div><div class="desc">System monitoring: health, resources, alerts and logs.</div></td>
+  <td class="cap"><div class="name">Live topology</div><div class="desc">Services, sessions, messages and response time as a live SVG topology.</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/apps/registry/entries.rs" target="_blank" rel="noopener" title="botserver/src/apps/registry/entries.rs">source ↗</a></td>
-</tr><tr data-app="monitoring" data-pos="parity" data-state="shipped" data-tag="enterprise" data-cat="system" data-appstate="preview">
-  <td class="cap"><div class="name">Suite window and data model</div><div class="desc">Monitoring runs as a window in the suite with the shared identity, data store and audit layer.</div></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botui/ui/suite/monitoring/monitoring.html" target="_blank" rel="noopener" title="botui/ui/suite/monitoring/monitoring.html">source ↗</a></td>
+</tr><tr data-app="monitoring" data-pos="parity" data-state="shipped" data-tag="core" data-cat="system" data-appstate="preview">
+  <td class="cap"><div class="name">Grid view</div><div class="desc">The same deployment data as resource and service panels.</div></td>
   <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/apps/registry/entries.rs" target="_blank" rel="noopener" title="botserver/src/apps/registry/entries.rs">source ↗</a></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botui/ui/suite/monitoring/monitoring.html" target="_blank" rel="noopener" title="botui/ui/suite/monitoring/monitoring.html">source ↗</a></td>
+</tr><tr data-app="monitoring" data-pos="parity" data-state="shipped" data-tag="core" data-cat="system" data-appstate="preview">
+  <td class="cap"><div class="name">Alerts and health</div><div class="desc">Health state and alert history for the deployment.</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botui/ui/suite/monitoring/alerts.html" target="_blank" rel="noopener" title="botui/ui/suite/monitoring/alerts.html">source ↗</a></td>
+</tr><tr data-app="monitoring" data-pos="parity" data-state="shipped" data-tag="core" data-cat="system" data-appstate="preview">
+  <td class="cap"><div class="name">Logs</div><div class="desc">Log list with level filtering and a clear action.</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/apps/registry/entries_extra.rs" target="_blank" rel="noopener" title="botserver/src/apps/registry/entries_extra.rs">source ↗</a></td>
 </tr><tr data-app="monitoring" data-pos="advantage" data-state="ga" data-tag="ai" data-cat="system" data-appstate="preview">
   <td class="cap"><div class="name">AI assistant can operate it</div><div class="desc">The same agent that chats can open this app and act on it through typed app actions, with the result returned to the conversation.</div></td>
   <td><span class="state ga">GA</span></td>

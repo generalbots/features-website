@@ -9,7 +9,7 @@ A source-backed, app-by-app feature comparison for the **General Bots** suite.
 
 ## What this is
 
-General Bots ships 72 apps. This site maps **1,140 documented capabilities** across
+General Bots ships 72 apps. This site maps **1,159 documented capabilities** across
 those apps and puts each app next to the strongest products **for that kind of
 work**:
 

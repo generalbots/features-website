@@ -14,6 +14,8 @@ import json
 import re
 from pathlib import Path
 
+from extra_features import EXTRA
+
 GB = Path("/home/rodriguez/src/generalbots")
 REG = GB / "botserver/src/apps/registry"
 DOCS = GB / "botbook/src/07-user-interface/apps"
@@ -313,6 +315,13 @@ def main():
                 f["status"] = "partial"
             f["evidence"] = f"botbook/src/07-user-interface/apps/{doc_name}"
             f.pop("tableStatus", None)
+        have = {f["name"].lower() for f in feats}
+        for name, desc, ev in EXTRA.get(app_id, []):
+            if name.lower() in have:
+                continue
+            feats.append({"name": name, "description": desc, "status": "shipped",
+                          "evidence": ev})
+            have.add(name.lower())
         if not feats:
             # Keep every registry app represented, even when it has no page yet.
             feats = [

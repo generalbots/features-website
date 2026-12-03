@@ -1335,6 +1335,30 @@
      "evidence": "botbook/src/07-user-interface/apps/calendar.md"
     },
     {
+     "name": "Multiple calendars",
+     "description": "Personal, work, team and holiday calendars in one view.",
+     "status": "shipped",
+     "evidence": "botui/ui/suite/calendar/calendar.html"
+    },
+    {
+     "name": "Upcoming events",
+     "description": "A compact upcoming list beside the calendar grid.",
+     "status": "shipped",
+     "evidence": "botui/ui/suite/calendar/calendar.html"
+    },
+    {
+     "name": "iCal import / export",
+     "description": "Import an iCal file and export the calendar.",
+     "status": "shipped",
+     "evidence": "botui/ui/suite/calendar/calendar.html"
+    },
+    {
+     "name": "Conflict detection and invites",
+     "description": "Calendar and scheduling with conflict detection and invites.",
+     "status": "shipped",
+     "evidence": "botserver/src/apps/registry/entries.rs"
+    },
+    {
      "name": "AI assistant can operate it",
      "description": "The same agent that chats can open this app and act on it through typed app actions, with the result returned to the conversation.",
      "status": "ga",
@@ -1977,6 +2001,18 @@
      "description": "Produce variations on a generated piece rather than accepting the first result",
      "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/jukebox.md"
+    },
+    {
+     "name": "Genre stations",
+     "description": "Pick a genre station from acoustic and ambient to synthwave.",
+     "status": "shipped",
+     "evidence": "botui/ui/suite/jukebox/jukebox.html"
+    },
+    {
+     "name": "Playlist queue",
+     "description": "Queue tracks and see the current station state.",
+     "status": "shipped",
+     "evidence": "botui/ui/suite/jukebox/jukebox.html"
     },
     {
      "name": "AI assistant can operate it",
@@ -3475,16 +3511,28 @@
    "doc": "botbook/src/07-user-interface/apps/events.md",
    "features": [
     {
-     "name": "Events workspace",
-     "description": "Schedule and review events, appointments and reminders.",
+     "name": "Dead-letter replay",
+     "description": "Inspect failed deliveries and replay them from the events panel.",
      "status": "shipped",
-     "evidence": "botserver/src/apps/registry/entries.rs"
+     "evidence": "botui/ui/suite/events/events.html"
     },
     {
-     "name": "Suite window and data model",
-     "description": "Events runs as a window in the suite with the shared identity, data store and audit layer.",
+     "name": "Native automation",
+     "description": "Turn an event into a native automation rule from the same panel.",
      "status": "shipped",
-     "evidence": "botserver/src/apps/registry/entries.rs"
+     "evidence": "botui/ui/suite/events/events.html"
+    },
+    {
+     "name": "Event catalog",
+     "description": "Browse the event types the deployment can emit and consume.",
+     "status": "shipped",
+     "evidence": "botui/ui/suite/events/events.html"
+    },
+    {
+     "name": "Event registration and ticketing",
+     "description": "Event management with registration and ticketing.",
+     "status": "shipped",
+     "evidence": "botserver/src/apps/registry/entries_extra.rs"
     },
     {
      "name": "AI assistant can operate it",
@@ -5209,16 +5257,22 @@
    "doc": "botbook/src/07-user-interface/apps/plugins.md",
    "features": [
     {
-     "name": "Plugins workspace",
-     "description": "Plugin manager: install, enable and configure suite plugin modules.",
+     "name": "Plugin manager",
+     "description": "List installed plugins and their state in one manager.",
      "status": "shipped",
-     "evidence": "botserver/src/apps/registry/entries.rs"
+     "evidence": "botui/ui/suite/plugins/plugins.html"
     },
     {
-     "name": "Suite window and data model",
-     "description": "Plugins runs as a window in the suite with the shared identity, data store and audit layer.",
+     "name": "Manifest upload",
+     "description": "Install a plugin by uploading its JSON manifest.",
      "status": "shipped",
-     "evidence": "botserver/src/apps/registry/entries.rs"
+     "evidence": "botui/ui/suite/plugins/plugins.html"
+    },
+    {
+     "name": "Tools and channels",
+     "description": "A plugin adds tools and channels to the bot.",
+     "status": "shipped",
+     "evidence": "botui/ui/suite/plugins/plugins.html"
     },
     {
      "name": "AI assistant can operate it",
@@ -5421,16 +5475,28 @@
    "doc": "botbook/src/07-user-interface/apps/approvals.md",
    "features": [
     {
-     "name": "Approvals workspace",
-     "description": "Approval routing, SLA, delegation and e-signature records.",
+     "name": "Approval requests",
+     "description": "Create a request with document, class, owner, reviewers and SLA.",
      "status": "shipped",
-     "evidence": "botserver/src/apps/registry/entries.rs"
+     "evidence": "botui/ui/suite/approvals/approvals.html"
     },
     {
-     "name": "Suite window and data model",
-     "description": "Approvals runs as a window in the suite with the shared identity, data store and audit layer.",
+     "name": "Reviewer and CFO sign-off",
+     "description": "Route a request through reviewer, CFO and signer roles.",
      "status": "shipped",
-     "evidence": "botserver/src/apps/registry/entries.rs"
+     "evidence": "botui/ui/suite/approvals/approvals.html"
+    },
+    {
+     "name": "SLA sweep",
+     "description": "Sweep the queue for requests that breached their SLA.",
+     "status": "shipped",
+     "evidence": "botui/ui/suite/approvals/approvals.html"
+    },
+    {
+     "name": "Delegation and audit trail",
+     "description": "Delegate a review and keep an attributable trail of every action.",
+     "status": "shipped",
+     "evidence": "botui/ui/suite/approvals/approvals.html"
     },
     {
      "name": "AI assistant can operate it",
@@ -5645,16 +5711,10 @@
    "doc": "botbook/src/07-user-interface/apps/clock.md",
    "features": [
     {
-     "name": "Clock workspace",
-     "description": "Local time and date with timezone-aware display.",
+     "name": "Clock display",
+     "description": "Deprecated clock surface superseded by the Clock Widget.",
      "status": "shipped",
-     "evidence": "botserver/src/apps/registry/entries.rs"
-    },
-    {
-     "name": "Suite window and data model",
-     "description": "Clock runs as a window in the suite with the shared identity, data store and audit layer.",
-     "status": "shipped",
-     "evidence": "botserver/src/apps/registry/entries.rs"
+     "evidence": "botserver/src/apps/registry/entries_extra.rs"
     },
     {
      "name": "AI assistant can operate it",
@@ -6581,16 +6641,22 @@
    "doc": "botbook/src/07-user-interface/apps/notepad.md",
    "features": [
     {
-     "name": "Notepad workspace",
-     "description": "Plain text editor with a single textarea; saves locally. Use field 'text' for the whole note.",
+     "name": "Plain-text notes",
+     "description": "A distraction-free plain notes surface saved in the browser.",
      "status": "shipped",
-     "evidence": "botserver/src/apps/registry/entries.rs"
+     "evidence": "botui/ui/suite/notepad/notepad.html"
     },
     {
-     "name": "Suite window and data model",
-     "description": "Notepad runs as a window in the suite with the shared identity, data store and audit layer.",
+     "name": "Saved state",
+     "description": "The editor reports when the current note is saved.",
      "status": "shipped",
-     "evidence": "botserver/src/apps/registry/entries.rs"
+     "evidence": "botui/ui/suite/notepad/notepad.html"
+    },
+    {
+     "name": "Delete note",
+     "description": "Remove the current note with an explicit action.",
+     "status": "shipped",
+     "evidence": "botui/ui/suite/notepad/notepad.html"
     },
     {
      "name": "AI assistant can operate it",
@@ -6697,16 +6763,16 @@
    "doc": "botbook/src/07-user-interface/apps/preview.md",
    "features": [
     {
-     "name": "Preview workspace",
-     "description": "Renders the last generated file or document (finalize-only).",
+     "name": "Generated file preview",
+     "description": "Render the last generated file or document, finalize-only.",
      "status": "shipped",
-     "evidence": "botserver/src/apps/registry/entries.rs"
+     "evidence": "botserver/src/apps/registry/entries_extra.rs"
     },
     {
-     "name": "Suite window and data model",
-     "description": "Preview runs as a window in the suite with the shared identity, data store and audit layer.",
+     "name": "Download and open",
+     "description": "Open or download the previewed artifact from the suite.",
      "status": "shipped",
-     "evidence": "botserver/src/apps/registry/entries.rs"
+     "evidence": "botserver/src/apps/registry/entries_extra.rs"
     },
     {
      "name": "AI assistant can operate it",
@@ -6953,6 +7019,24 @@
      "description": "Runs as a window in the desktop shell, alongside the work it times",
      "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/timer.md"
+    },
+    {
+     "name": "Focus / short break / long break",
+     "description": "Pomodoro-style modes with one-click switching.",
+     "status": "shipped",
+     "evidence": "botui/ui/suite/timer/timer.html"
+    },
+    {
+     "name": "Start and reset",
+     "description": "Start, pause and reset the current interval.",
+     "status": "shipped",
+     "evidence": "botui/ui/suite/timer/timer.html"
+    },
+    {
+     "name": "Completion notice",
+     "description": "Signal the end of an interval in the suite.",
+     "status": "shipped",
+     "evidence": "botui/ui/suite/timer/timer.html"
     },
     {
      "name": "AI assistant can operate it",
@@ -7241,16 +7325,22 @@
    "doc": "botbook/src/07-user-interface/apps/calculator.md",
    "features": [
     {
-     "name": "Calculator workspace",
-     "description": "Basic and scientific calculator with unit conversion and history.",
+     "name": "Expression calculator",
+     "description": "Evaluate arithmetic and scientific expressions from the keyboard.",
      "status": "shipped",
-     "evidence": "botserver/src/apps/registry/entries.rs"
+     "evidence": "botui/ui/suite/calculator/calculator.html"
     },
     {
-     "name": "Suite window and data model",
-     "description": "Calculator runs as a window in the suite with the shared identity, data store and audit layer.",
+     "name": "Unit conversion",
+     "description": "Convert units alongside ordinary calculations.",
      "status": "shipped",
-     "evidence": "botserver/src/apps/registry/entries.rs"
+     "evidence": "botserver/src/apps/registry/entries_extra.rs"
+    },
+    {
+     "name": "Calculation history",
+     "description": "Keep the recent results available in the session.",
+     "status": "shipped",
+     "evidence": "botui/ui/suite/calculator/calculator.html"
     },
     {
      "name": "AI assistant can operate it",
@@ -7303,6 +7393,18 @@
      "description": "Two grid cells wide by one tall",
      "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/clock-widget.md"
+    },
+    {
+     "name": "Local time",
+     "description": "Desktop tile with the current time.",
+     "status": "shipped",
+     "evidence": "botserver/src/apps/registry/entries_extra.rs"
+    },
+    {
+     "name": "Date",
+     "description": "Desktop tile with the current date.",
+     "status": "shipped",
+     "evidence": "botserver/src/apps/registry/entries_extra.rs"
     },
     {
      "name": "AI assistant can operate it",
@@ -7467,16 +7569,28 @@
    "doc": "botbook/src/07-user-interface/apps/monitoring.md",
    "features": [
     {
-     "name": "Monitoring workspace",
-     "description": "System monitoring: health, resources, alerts and logs.",
+     "name": "Live topology",
+     "description": "Services, sessions, messages and response time as a live SVG topology.",
      "status": "shipped",
-     "evidence": "botserver/src/apps/registry/entries.rs"
+     "evidence": "botui/ui/suite/monitoring/monitoring.html"
     },
     {
-     "name": "Suite window and data model",
-     "description": "Monitoring runs as a window in the suite with the shared identity, data store and audit layer.",
+     "name": "Grid view",
+     "description": "The same deployment data as resource and service panels.",
      "status": "shipped",
-     "evidence": "botserver/src/apps/registry/entries.rs"
+     "evidence": "botui/ui/suite/monitoring/monitoring.html"
+    },
+    {
+     "name": "Alerts and health",
+     "description": "Health state and alert history for the deployment.",
+     "status": "shipped",
+     "evidence": "botui/ui/suite/monitoring/alerts.html"
+    },
+    {
+     "name": "Logs",
+     "description": "Log list with level filtering and a clear action.",
+     "status": "shipped",
+     "evidence": "botserver/src/apps/registry/entries_extra.rs"
     },
     {
      "name": "AI assistant can operate it",

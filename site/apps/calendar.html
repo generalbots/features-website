@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calendar — feature parity · General Bots</title>
-<meta name="description" content="Calendar: Calendar and scheduling with conflict detection and invites. Compare 7 documented capabilities with Google Calendar, Microsoft Outlook, Calendly.">
+<meta name="description" content="Calendar: Calendar and scheduling with conflict detection and invites. Compare 11 documented capabilities with Google Calendar, Microsoft Outlook, Calendly.">
 <meta name="theme-color" content="#050505">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="../assets/gb-favicon-v2.ico" sizes="any">
@@ -13,18 +13,18 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="General Bots">
 <meta property="og:title" content="Calendar — feature parity · General Bots">
-<meta property="og:description" content="Calendar: Calendar and scheduling with conflict detection and invites. Compare 7 documented capabilities with Google Calendar, Microsoft Outlook, Calendly.">
+<meta property="og:description" content="Calendar: Calendar and scheduling with conflict detection and invites. Compare 11 documented capabilities with Google Calendar, Microsoft Outlook, Calendly.">
 <meta property="og:url" content="https://sites.pragmatismo.com.br/gb7features/apps/calendar.html">
 <meta property="og:image" content="https://sites.pragmatismo.com.br/gb7features/assets/og.png?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Calendar — feature parity · General Bots">
-<meta name="twitter:description" content="Calendar: Calendar and scheduling with conflict detection and invites. Compare 7 documented capabilities with Google Calendar, Microsoft Outlook, Calendly.">
+<meta name="twitter:description" content="Calendar: Calendar and scheduling with conflict detection and invites. Compare 11 documented capabilities with Google Calendar, Microsoft Outlook, Calendly.">
 <meta name="twitter:image" content="https://sites.pragmatismo.com.br/gb7features/assets/og.png?v=1">
 <link rel="stylesheet" href="../assets/styles.css?v=1154b0e0bb">
 <script>
 (function(){try{var t=localStorage.getItem('gbf-theme')||'dark';document.documentElement.dataset.theme=t==='light'?'light':(t==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('gbf-lang')||'en';document.documentElement.dataset.lang=l;document.documentElement.lang=(l==='pt'?'pt-BR':(l==='zh-cn'?'zh-CN':(l==='ja'?'ja':(l==='ko'?'ko':l))));}catch(e){}})();
 </script>
-<script>window.__APP__ = {id:"calendar", name:"Calendar", rows:[{"n": "Day", "d": "Hourly breakdown of single day", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/calendar.md", "ps": ["yes", "yes", "yes"]}, {"n": "Week", "d": "7-day overview", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/calendar.md", "ps": ["yes", "yes", "yes"]}, {"n": "Month", "d": "Full month grid", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/calendar.md", "ps": ["yes", "yes", "yes"]}, {"n": "Agenda", "d": "List of upcoming events", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/calendar.md", "ps": ["yes", "yes", "yes"]}, {"n": "AI assistant can operate it", "d": "The same agent that chats can open this app and act on it through typed app actions, with the result returned to the conversation.", "s": "ga", "p": "advantage", "t": "ai", "e": "", "ps": ["partial", "partial", "partial"]}, {"n": "Single sign-on and role-based access", "d": "Shared identity, roles, consent scopes and per-tenant isolation from the platform, not a separate account per app.", "s": "ga", "p": "parity", "t": "enterprise", "e": "", "ps": ["yes", "yes", "yes"]}, {"n": "Self-hosted or managed deployment", "d": "The whole suite \u2014 this app included \u2014 runs on your own infrastructure or as a managed service.", "s": "ga", "p": "advantage", "t": "sovereignty", "e": "", "ps": ["no", "no", "partial"]}]};</script>
+<script>window.__APP__ = {id:"calendar", name:"Calendar", rows:[{"n": "Day", "d": "Hourly breakdown of single day", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/calendar.md", "ps": ["yes", "yes", "yes"]}, {"n": "Week", "d": "7-day overview", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/calendar.md", "ps": ["yes", "yes", "yes"]}, {"n": "Month", "d": "Full month grid", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/calendar.md", "ps": ["yes", "yes", "yes"]}, {"n": "Agenda", "d": "List of upcoming events", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/calendar.md", "ps": ["yes", "yes", "yes"]}, {"n": "Multiple calendars", "d": "Personal, work, team and holiday calendars in one view.", "s": "shipped", "p": "parity", "t": "core", "e": "botui/ui/suite/calendar/calendar.html", "ps": ["yes", "yes", "yes"]}, {"n": "Upcoming events", "d": "A compact upcoming list beside the calendar grid.", "s": "shipped", "p": "parity", "t": "core", "e": "botui/ui/suite/calendar/calendar.html", "ps": ["yes", "yes", "yes"]}, {"n": "iCal import / export", "d": "Import an iCal file and export the calendar.", "s": "shipped", "p": "parity", "t": "interop", "e": "botui/ui/suite/calendar/calendar.html", "ps": ["yes", "yes", "yes"]}, {"n": "Conflict detection and invites", "d": "Calendar and scheduling with conflict detection and invites.", "s": "shipped", "p": "parity", "t": "core", "e": "botserver/src/apps/registry/entries.rs", "ps": ["yes", "yes", "yes"]}, {"n": "AI assistant can operate it", "d": "The same agent that chats can open this app and act on it through typed app actions, with the result returned to the conversation.", "s": "ga", "p": "advantage", "t": "ai", "e": "", "ps": ["partial", "partial", "partial"]}, {"n": "Single sign-on and role-based access", "d": "Shared identity, roles, consent scopes and per-tenant isolation from the platform, not a separate account per app.", "s": "ga", "p": "parity", "t": "enterprise", "e": "", "ps": ["yes", "yes", "yes"]}, {"n": "Self-hosted or managed deployment", "d": "The whole suite \u2014 this app included \u2014 runs on your own infrastructure or as a managed service.", "s": "ga", "p": "advantage", "t": "sovereignty", "e": "", "ps": ["no", "no", "partial"]}]};</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a><header class="topbar">
@@ -81,13 +81,13 @@
           <p class="app-lede">Calendar and scheduling with conflict detection and invites.</p>
           <div class="app-meta">
             <span class="badge preview"><span class="dot"></span>Preview</span>
-            <span class="badge">7 capabilities</span>
+            <span class="badge">11 capabilities</span>
             <span class="badge">3 competitors</span>
             <span class="badge" title="Documented in the General Bots source tree">source-backed</span>
           </div>
         </div>
         <div class="app-side">
-          <div class="score-card"><div class="k">Parity picture</div><div class="v">2 <span style="color:var(--accent-text)">advantage</span> · 5 parity</div>
+          <div class="score-card"><div class="k">Parity picture</div><div class="v">2 <span style="color:var(--accent-text)">advantage</span> · 9 parity</div>
             <div class="s">0 gaps · 0 partial / local-only</div></div>
           <div class="score-card"><div class="k">Compared with</div><div class="v" style="font-size:15px;line-height:1.5">Google Calendar · Microsoft Outlook · Calendly</div>
             <div class="s">Best products for this kind of app, based on publicly documented capability.</div></div>
@@ -99,29 +99,29 @@
     <div class="lineup"><div class="who gb">
       <div class="top"><span class="mark">GB</span><div><div class="nm">General Bots</div><div class="vd">This edition</div></div></div>
       <div class="type">Open-source · self-hosted</div>
-      <div class="bar"><span class="a" style="width:28.6%"></span><span class="p" style="width:71.4%"></span><span class="g" style="width:0.0%"></span></div>
-      <div class="sub"><span>2 advantages</span><span>5 at parity</span></div>
+      <div class="bar"><span class="a" style="width:18.2%"></span><span class="p" style="width:81.8%"></span><span class="g" style="width:0.0%"></span></div>
+      <div class="sub"><span>2 advantages</span><span>9 at parity</span></div>
     </div><div class="who">
       <div class="top"><span class="mark">K</span><div><div class="nm">Google Calendar</div><div class="vd">Google</div></div></div>
       <div class="type">office</div>
-      <div class="bar"><span class="p" style="width:71.4%"></span><span class="g" style="width:14.3%"></span></div>
-      <div class="sub"><span>5 matched</span><span>1 partial</span></div>
+      <div class="bar"><span class="p" style="width:81.8%"></span><span class="g" style="width:9.1%"></span></div>
+      <div class="sub"><span>9 matched</span><span>1 partial</span></div>
       <div class="sub" style="margin-top:4px"><a href="https://workspace.google.com/products/calendar/" target="_blank" rel="noopener nofollow">official page ↗</a></div>
     </div><div class="who">
       <div class="top"><span class="mark">O</span><div><div class="nm">Microsoft Outlook</div><div class="vd">Microsoft</div></div></div>
       <div class="type">office</div>
-      <div class="bar"><span class="p" style="width:71.4%"></span><span class="g" style="width:14.3%"></span></div>
-      <div class="sub"><span>5 matched</span><span>1 partial</span></div>
+      <div class="bar"><span class="p" style="width:81.8%"></span><span class="g" style="width:9.1%"></span></div>
+      <div class="sub"><span>9 matched</span><span>1 partial</span></div>
       <div class="sub" style="margin-top:4px"><a href="https://www.microsoft.com/microsoft-365/outlook/" target="_blank" rel="noopener nofollow">official page ↗</a></div>
     </div><div class="who">
       <div class="top"><span class="mark">Cy</span><div><div class="nm">Calendly</div><div class="vd">Calendly</div></div></div>
       <div class="type">vertical</div>
-      <div class="bar"><span class="p" style="width:71.4%"></span><span class="g" style="width:28.6%"></span></div>
-      <div class="sub"><span>5 matched</span><span>2 partial</span></div>
+      <div class="bar"><span class="p" style="width:81.8%"></span><span class="g" style="width:18.2%"></span></div>
+      <div class="sub"><span>9 matched</span><span>2 partial</span></div>
       <div class="sub" style="margin-top:4px"><a href="https://calendly.com/" target="_blank" rel="noopener nofollow">official page ↗</a></div>
     </div></div>
 
-    <div class="section-head"><h2>Capability table</h2><span class="hint">7 documented rows</span><span class="line"></span></div>
+    <div class="section-head"><h2>Capability table</h2><span class="hint">11 documented rows</span><span class="line"></span></div>
     <div class="toolbar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
       <div class="seg" role="group" aria-label="Filter by position">
         <button data-pos-filter="all" aria-pressed="true">All</button>
@@ -131,7 +131,7 @@
         <button data-pos-filter="partial" aria-pressed="false">Partial</button>
       </div>
       <div class="search-wrap" style="max-width:280px;flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><input class="search-input" id="appQ" type="search" placeholder="Filter this app…" aria-label="Filter this app"></div>
-      <span class="result-count" id="appCount">7 shown</span>
+      <span class="result-count" id="appCount">11 shown</span>
     </div>
     <div class="table-wrap">
 <table class="features" style="min-width:980px">
@@ -167,6 +167,30 @@
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/calendar.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/calendar.md">source ↗</a></td>
+</tr><tr data-app="calendar" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Multiple calendars</div><div class="desc">Personal, work, team and holiday calendars in one view.</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botui/ui/suite/calendar/calendar.html" target="_blank" rel="noopener" title="botui/ui/suite/calendar/calendar.html">source ↗</a></td>
+</tr><tr data-app="calendar" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Upcoming events</div><div class="desc">A compact upcoming list beside the calendar grid.</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botui/ui/suite/calendar/calendar.html" target="_blank" rel="noopener" title="botui/ui/suite/calendar/calendar.html">source ↗</a></td>
+</tr><tr data-app="calendar" data-pos="parity" data-state="shipped" data-tag="interop" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">iCal import / export</div><div class="desc">Import an iCal file and export the calendar.</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botui/ui/suite/calendar/calendar.html" target="_blank" rel="noopener" title="botui/ui/suite/calendar/calendar.html">source ↗</a></td>
+</tr><tr data-app="calendar" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Conflict detection and invites</div><div class="desc">Calendar and scheduling with conflict detection and invites.</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/apps/registry/entries.rs" target="_blank" rel="noopener" title="botserver/src/apps/registry/entries.rs">source ↗</a></td>
 </tr><tr data-app="calendar" data-pos="advantage" data-state="ga" data-tag="ai" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">AI assistant can operate it</div><div class="desc">The same agent that chats can open this app and act on it through typed app actions, with the result returned to the conversation.</div></td>
   <td><span class="state ga">GA</span></td>
