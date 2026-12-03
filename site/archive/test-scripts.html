@@ -1,0 +1,310 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.page { background: #fff; font-family: var(--font-sans); color: #111; }
+.mono { font-family: var(--font-font-mono, monospace); }
+
+.topbar { border-bottom: 1px solid #e8e8e8; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 52px; }
+.logo { font-size: 15px; font-weight: 500; color: #111; letter-spacing: -0.3px; }
+.logo-dot { color: #76b900; }
+.nav-links { display: flex; gap: 24px; }
+.nav-link { font-size: 12px; color: #888; text-decoration: none; font-family: monospace; cursor: pointer; }
+.nav-link:hover { color: #111; }
+.nav-dl { font-size: 12px; font-family: monospace; background: #111; color: #fff; border: none; padding: 6px 16px; border-radius: 4px; cursor: pointer; }
+
+.hero { padding: 5rem 2rem 4rem; text-align: center; border-bottom: 1px solid #f0f0f0; }
+.hero-kicker { font-family: monospace; font-size: 11px; color: #76b900; letter-spacing: 3px; margin-bottom: 1.25rem; }
+.hero-h1 { font-size: 48px; font-weight: 500; color: #111; line-height: 1.1; margin-bottom: 0.5rem; letter-spacing: -1px; }
+.hero-h1 em { font-style: normal; color: #76b900; }
+.hero-tagline { font-size: 14px; color: #999; font-family: monospace; margin-bottom: 2rem; letter-spacing: 1px; }
+
+.terminal-preview { background: #111; border-radius: 8px; max-width: 600px; margin: 0 auto 2.5rem; text-align: left; overflow: hidden; border: 1px solid #222; }
+.term-bar { background: #1e1e1e; padding: 10px 14px; display: flex; align-items: center; gap: 7px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot-r { background: #ff5f57; }
+.dot-y { background: #febc2e; }
+.dot-g { background: #28c840; }
+.term-title { font-family: monospace; font-size: 11px; color: #555; margin-left: 6px; }
+.term-body { padding: 1rem 1.25rem; font-family: monospace; font-size: 12px; line-height: 1.8; }
+.term-line { display: block; }
+.t-prompt { color: #76b900; }
+.t-cmd { color: #fff; }
+.t-ok { color: #28c840; }
+.t-dim { color: #555; }
+.t-hi { color: #76b900; }
+.t-stream { color: #85b7eb; }
+.t-warn { color: #febc2e; }
+.cursor { display: inline-block; width: 8px; height: 14px; background: #76b900; vertical-align: middle; animation: blink 1s step-end infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.hero-cta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.btn-dl { background: #76b900; color: #fff; border: none; padding: 11px 28px; border-radius: 5px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: monospace; letter-spacing: 0.5px; }
+.btn-gh { background: #fff; color: #111; border: 1px solid #ddd; padding: 11px 28px; border-radius: 5px; font-size: 13px; cursor: pointer; font-family: monospace; }
+.btn-gh:hover { background: #f8f8f8; }
+
+.divider { height: 1px; background: #f0f0f0; }
+
+.models-section { padding: 3rem 2rem; }
+.sec-label { font-family: monospace; font-size: 10px; color: #bbb; letter-spacing: 3px; margin-bottom: 1.75rem; text-align: center; }
+.models-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #f0f0f0; border: 1px solid #f0f0f0; border-radius: 8px; overflow: hidden; max-width: 640px; margin: 0 auto; }
+.model-cell { background: #fff; padding: 1.5rem; }
+.mc-tier { font-family: monospace; font-size: 10px; letter-spacing: 2px; margin-bottom: 10px; }
+.tier-evolved { color: #76b900; }
+.tier-bred { color: #8b6fcb; }
+.tier-paid { color: #ccc; }
+.mc-name { font-size: 18px; font-weight: 500; color: #111; margin-bottom: 2px; }
+.mc-name.muted { color: #ccc; }
+.mc-sub { font-size: 11px; color: #aaa; font-family: monospace; margin-bottom: 1rem; }
+.bench-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+.bench-lbl { font-family: monospace; font-size: 10px; color: #bbb; width: 72px; flex-shrink: 0; }
+.bar-bg { flex: 1; height: 3px; background: #f0f0f0; border-radius: 2px; }
+.bar-fill { height: 3px; border-radius: 2px; }
+.bar-g { background: #76b900; }
+.bar-p { background: #8b6fcb; }
+.bar-d { background: #e8e8e8; }
+.bench-val { font-family: monospace; font-size: 10px; width: 36px; text-align: right; }
+.bv-g { color: #76b900; }
+.bv-p { color: #8b6fcb; }
+.bv-d { color: #ccc; }
+.mc-price { font-family: monospace; font-size: 12px; margin-top: 10px; }
+.price-free { color: #76b900; }
+.price-paid { color: #ddd; }
+.equiv-badge { display: inline-block; font-family: monospace; font-size: 9px; background: #f5fbeb; color: #76b900; border: 1px solid #d4edaa; padding: 2px 8px; border-radius: 10px; margin-left: 6px; vertical-align: middle; }
+
+.ui-section { padding: 3rem 2rem; background: #fafafa; border-top: 1px solid #f0f0f0; border-bottom: 1px solid #f0f0f0; }
+.tui-frame { background: #111; border-radius: 8px; overflow: hidden; max-width: 640px; margin: 0 auto; border: 1px solid #222; font-family: monospace; font-size: 11px; }
+.tui-header { background: #1e1e1e; padding: 8px 14px; display: flex; align-items: center; gap: 6px; }
+.tui-cols { display: grid; grid-template-columns: 5fr 3fr 2fr; gap: 0; border-top: 1px solid #333; }
+.tui-col { padding: 10px 12px; border-right: 1px solid #222; }
+.tui-col:last-child { border-right: none; }
+.tui-col-title { font-size: 9px; color: #555; letter-spacing: 2px; margin-bottom: 8px; }
+.tui-line { color: #888; margin-bottom: 3px; }
+.tui-line.ok { color: #28c840; }
+.tui-line.hi { color: #76b900; }
+.tui-line.stream { color: #85b7eb; }
+.tui-line.warn { color: #febc2e; }
+.tui-stat { color: #555; margin-bottom: 4px; }
+.tui-stat span { color: #76b900; }
+.tui-input { background: #0a0a0f; border-top: 1px solid #333; padding: 8px 12px; }
+.tui-footer { background: #0a0a0f; border-top: 1px solid #222; padding: 5px 12px; display: flex; gap: 16px; }
+.tui-key { font-size: 9px; color: #444; }
+.tui-key b { color: #666; font-weight: normal; }
+
+.steps-section { padding: 3rem 2rem; }
+.steps-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: #f0f0f0; border: 1px solid #f0f0f0; border-radius: 8px; overflow: hidden; max-width: 640px; margin: 0 auto; }
+.step-cell { background: #fff; padding: 1.25rem 1rem; }
+.step-n { font-family: monospace; font-size: 10px; color: #bbb; letter-spacing: 2px; margin-bottom: 8px; }
+.step-t { font-size: 13px; font-weight: 500; color: #111; margin-bottom: 4px; }
+.step-d { font-size: 11px; color: #999; line-height: 1.6; }
+.step-cmd { font-family: monospace; font-size: 10px; background: #f8f8f8; border: 1px solid #eee; padding: 4px 8px; border-radius: 3px; color: #555; margin-top: 8px; display: inline-block; }
+
+.footer { padding: 2rem; border-top: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.f-logo { font-size: 14px; font-weight: 500; color: #111; }
+.f-logo-dot { color: #76b900; }
+.f-meta { font-family: monospace; font-size: 10px; color: #ccc; letter-spacing: 2px; }
+.f-gh { font-family: monospace; font-size: 11px; color: #aaa; text-decoration: none; }
+</style>
+
+<h2 style="position:absolute;left:-9999px">Mantis.farm — BotCoder CLI, binary em Rust, vibe coding gratuito com NVIDIA NIM</h2>
+
+<div class="page">
+
+  <div class="topbar">
+    <div class="logo">Mantis<span class="logo-dot">.</span>farm</div>
+    <div class="nav-links">
+      <span class="nav-link">// docs</span>
+      <span class="nav-link">// green paper</span>
+      <span class="nav-link">// github</span>
+    </div>
+    <button class="nav-dl" onclick="openLink('https://github.com/GeneralBots/botcoder')">download binary ↓</button>
+  </div>
+
+  <div class="hero">
+    <div class="hero-kicker">// OPEN SOURCE DNA · WRITTEN IN RUST · NVIDIA NIM</div>
+    <h1 class="hero-h1">Vibe code.<br><em>Free.</em> In your terminal.</h1>
+    <div class="hero-tagline">$ botcoder · terminal-based AI coding agent · no subscription</div>
+
+    <div class="terminal-preview">
+      <div class="term-bar">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        <span class="term-title">botcoder — mantis #1 — GLM 5.1 via NVIDIA NIM</span>
+      </div>
+      <div class="term-body">
+        <span class="term-line"><span class="t-prompt">$</span> <span class="t-cmd">botcoder --model glm-5.1 --provider nvidia-nim</span></span>
+        <span class="term-line"><span class="t-ok">✓</span> <span class="t-dim">connected to NVIDIA NIM · GLM 5.1 · context 128k</span></span>
+        <span class="term-line"><span class="t-ok">✓</span> <span class="t-dim">streaming enabled · no truncation · full tool output</span></span>
+        <span class="term-line t-dim">────────────────────────────────────────────────</span>
+        <span class="term-line"><span class="t-prompt">▶</span> <span class="t-cmd">build me an e-commerce API with auth and payments</span></span>
+        <span class="term-line"><span class="t-stream">~ planning tech stack: Next.js 14 · Prisma · SQLite</span></span>
+        <span class="term-line"><span class="t-stream">~ writing src/api/auth.ts...</span></span>
+        <span class="term-line"><span class="t-ok">✓</span> <span class="t-hi">components.css</span> <span class="t-dim">— 247 lines · 56% complete</span></span>
+        <span class="term-line"><span class="t-warn">⚡ tokens: 13.4k · 0 cost · provider: nvidia-nim</span></span>
+        <span class="term-line"><span class="t-prompt">▶</span> <span class="cursor"></span></span>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <button class="btn-dl" onclick="openLink('https://github.com/GeneralBots/botcoder')">↓ download now · rust binary</button>
+      <button class="btn-gh" onclick="openLink('https://github.com/GeneralBots/botcoder')">github.com/GeneralBots/botcoder</button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="models-section">
+    <div class="sec-label">// FREE MODELS VIA NVIDIA NIM · WHILE AVAILABLE</div>
+    <div class="models-grid">
+
+      <div class="model-cell">
+        <div class="mc-tier tier-evolved">// EVOLVED · OPUS LEVEL</div>
+        <div class="mc-name">GLM 5.1</div>
+        <div class="mc-sub">Zhipu AI · NVIDIA NIM · 128k ctx</div>
+        <div class="bench-row">
+          <span class="bench-lbl">SWE-bench</span>
+          <div class="bar-bg"><div class="bar-fill bar-g" style="width:70%"></div></div>
+          <span class="bench-val bv-g">~70%<span class="equiv-badge">≈ Opus</span></span>
+        </div>
+        <div class="bench-row">
+          <span class="bench-lbl">HumanEval</span>
+          <div class="bar-bg"><div class="bar-fill bar-g" style="width:88%"></div></div>
+          <span class="bench-val bv-g">88.5%</span>
+        </div>
+        <div class="mc-price price-free">R$ 0,00 · agora</div>
+      </div>
+
+      <div class="model-cell">
+        <div class="mc-tier tier-bred">// BRED · SONNET LEVEL</div>
+        <div class="mc-name">Qwen 3.5 · 350B</div>
+        <div class="mc-sub">Alibaba · 19B params ativos · MoE</div>
+        <div class="bench-row">
+          <span class="bench-lbl">SWE-bench</span>
+          <div class="bar-bg"><div class="bar-fill bar-p" style="width:68%"></div></div>
+          <span class="bench-val bv-p">~68%<span class="equiv-badge" style="color:#8b6fcb;background:#f5f0ff;border-color:#c9baf0">≈ Sonnet</span></span>
+        </div>
+        <div class="bench-row">
+          <span class="bench-lbl">MATH</span>
+          <div class="bar-bg"><div class="bar-fill bar-p" style="width:77%"></div></div>
+          <span class="bench-val bv-p">77.4%</span>
+        </div>
+        <div class="mc-price price-free">R$ 0,00 · agora</div>
+      </div>
+
+      <div class="model-cell">
+        <div class="mc-tier tier-paid">// REFERÊNCIA · PAGO</div>
+        <div class="mc-name muted">Claude Opus 4</div>
+        <div class="mc-sub" style="color:#e0e0e0">Anthropic · tier máximo</div>
+        <div class="bench-row">
+          <span class="bench-lbl" style="color:#ddd">SWE-bench</span>
+          <div class="bar-bg"><div class="bar-fill bar-d" style="width:72%"></div></div>
+          <span class="bench-val bv-d">72.5%</span>
+        </div>
+        <div class="bench-row">
+          <span class="bench-lbl" style="color:#ddd">HumanEval</span>
+          <div class="bar-bg"><div class="bar-fill bar-d" style="width:90%"></div></div>
+          <span class="bench-val bv-d">90.2%</span>
+        </div>
+        <div class="mc-price price-paid">$$$ / token</div>
+      </div>
+
+      <div class="model-cell">
+        <div class="mc-tier tier-paid">// REFERÊNCIA · PAGO</div>
+        <div class="mc-name muted">Claude Sonnet 4.6</div>
+        <div class="mc-sub" style="color:#e0e0e0">Anthropic · tier equilibrado</div>
+        <div class="bench-row">
+          <span class="bench-lbl" style="color:#ddd">SWE-bench</span>
+          <div class="bar-bg"><div class="bar-fill bar-d" style="width:72%"></div></div>
+          <span class="bench-val bv-d">72.7%</span>
+        </div>
+        <div class="bench-row">
+          <span class="bench-lbl" style="color:#ddd">MATH</span>
+          <div class="bar-bg"><div class="bar-fill bar-d" style="width:78%"></div></div>
+          <span class="bench-val bv-d">78.1%</span>
+        </div>
+        <div class="mc-price price-paid">$$ / token</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="ui-section">
+    <div class="sec-label">// BOTCODER TUI · RUST · REAL-TIME STREAMING · NO TRUNCATION</div>
+    <div class="tui-frame">
+      <div class="tui-header">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        <span style="font-size:10px;color:#555;margin-left:8px">botcoder v0.1 · streaming · iteration 3 · GLM 5.1</span>
+      </div>
+      <div class="tui-cols">
+        <div class="tui-col">
+          <div class="tui-col-title">AI OUTPUT (50%) · SCROLLABLE</div>
+          <div class="tui-line stream">Planning Next.js 14 + Prisma + SQLite</div>
+          <div class="tui-line stream">Setting up JWT auth via API routes...</div>
+          <div class="tui-line ok">✓ src/api/auth.ts written · 89 lines</div>
+          <div class="tui-line ok">✓ prisma/schema.prisma — User, Product</div>
+          <div class="tui-line hi">▶ writing src/app/cart/page.tsx...</div>
+        </div>
+        <div class="tui-col">
+          <div class="tui-col-title">TOOL OUTPUT (30%) · FULL</div>
+          <div class="tui-line ok">✓ npx create-next-app</div>
+          <div class="tui-line ok">✓ npm install prisma</div>
+          <div class="tui-line warn">⚡ npx prisma generate</div>
+          <div class="tui-line ok">✓ git init · first commit</div>
+          <div class="tui-line" style="color:#333">total: 4 tools · 0 errors</div>
+        </div>
+        <div class="tui-col">
+          <div class="tui-col-title">STATS (20%)</div>
+          <div class="tui-stat">tokens <span>13.4k</span></div>
+          <div class="tui-stat">tpm <span>2.1k</span></div>
+          <div class="tui-stat">cost <span>$0.00</span></div>
+          <div class="tui-stat">model <span>glm-5.1</span></div>
+          <div class="tui-stat">iter <span>3/∞</span></div>
+        </div>
+      </div>
+      <div class="tui-input">
+        <span style="color:#76b900">▶</span> <span style="color:#888">add stripe payments integration</span><span class="cursor"></span>
+      </div>
+      <div class="tui-footer">
+        <span class="tui-key"><b>Enter</b> send</span>
+        <span class="tui-key"><b>↑↓</b> scroll AI</span>
+        <span class="tui-key"><b>W/S</b> scroll tools</span>
+        <span class="tui-key"><b>Q</b> quit</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="steps-section">
+    <div class="sec-label">// QUICK START · 4 COMMANDS</div>
+    <div class="steps-row">
+      <div class="step-cell">
+        <div class="step-n">// 01</div>
+        <div class="step-t">Clone</div>
+        <div class="step-d">Baixe o repo do BotCoder no GitHub.</div>
+        <div class="step-cmd">git clone GeneralBots/botcoder</div>
+      </div>
+      <div class="step-cell">
+        <div class="step-n">// 02</div>
+        <div class="step-t">Configure</div>
+        <div class="step-d">Aponte para o NVIDIA NIM no .env.</div>
+        <div class="step-cmd">cp .env.example .env</div>
+      </div>
+      <div class="step-cell">
+        <div class="step-n">// 03</div>
+        <div class="step-t">Build</div>
+        <div class="step-d">Compila o binary Rust otimizado.</div>
+        <div class="step-cmd">cargo build --release</div>
+      </div>
+      <div class="step-cell">
+        <div class="step-n">// 04</div>
+        <div class="step-t">Vibe</div>
+        <div class="step-d">Seus Mantis trabalham. De graça.</div>
+        <div class="step-cmd">cargo run</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="f-logo">Mantis<span class="f-logo-dot">.</span>farm</div>
+    <a class="f-gh" href="https://github.com/GeneralBots/botcoder">github.com/GeneralBots/botcoder</a>
+    <div class="f-meta">OPEN SOURCE · LGPD NATIVE · MADE IN BRAZIL · MIT</div>
+  </div>
+
+</div>
