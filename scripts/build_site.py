@@ -9,9 +9,9 @@ it works from any static host and from the proxy container's file_server.
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
-import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -21,6 +21,15 @@ SOURCES = json.loads((ROOT / "data/competitor-sources.json").read_text())
 TODAY = DATA["updated"]
 ORIGIN = "https://sites.pragmatismo.com.br/gb7features"
 GB_REPO = "https://github.com/generalbots/generalbots"
+
+def asset_ver(*names: str) -> str:
+    h = hashlib.sha256()
+    for name in names:
+        h.update((SITE / "assets" / name).read_bytes())
+    return h.hexdigest()[:10]
+
+
+VER = asset_ver("styles.css", "app.js")
 
 LANGS = [
     ("en", "English"),
@@ -101,12 +110,12 @@ def head(title: str, desc: str, root: str, path: str, extra: str = "") -> str:
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{ORIGIN}/assets/og.png">
+<meta property="og:image" content="{ORIGIN}/assets/og.png?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{E(title)}">
 <meta name="twitter:description" content="{E(desc)}">
-<meta name="twitter:image" content="{ORIGIN}/assets/og.png">
-<link rel="stylesheet" href="{root}assets/styles.css">
+<meta name="twitter:image" content="{ORIGIN}/assets/og.png?v=1">
+<link rel="stylesheet" href="{root}assets/styles.css?v={VER}">
 <script>
 (function(){{try{{var t=localStorage.getItem('gbf-theme')||'dark';document.documentElement.dataset.theme=t==='light'?'light':(t==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('gbf-lang')||'en';document.documentElement.dataset.lang=l;document.documentElement.lang=(l==='pt'?'pt-BR':(l==='zh-cn'?'zh-CN':(l==='ja'?'ja':(l==='ko'?'ko':l))));}}catch(e){{}}}})();
 </script>
@@ -155,7 +164,7 @@ def footer(root: str) -> str:
   </div>
 </footer>
 <script>window.__GBF__ = {{root:{json.dumps(root)}, updated:{json.dumps(TODAY)}}};</script>
-<script src="{root}assets/app.js" defer></script>
+<script src="{root}assets/app.js?v={VER}" defer></script>
 </body>
 </html>'''
 
