@@ -262,7 +262,7 @@
     const count = $("#appCount");
     const draw = () => {
       const list = app.rows.filter((r) => {
-        if (pos !== "all" && r.p !== pos) return false;
+        if (pos === "partial" ? r.s !== "partial" : (pos !== "all" && r.p !== pos)) return false;
         if (tags.size && !tags.has(r.t)) return false;
         if (q && !(`${r.n} ${r.d}`.toLowerCase().includes(q.toLowerCase()))) return false;
         return true;
