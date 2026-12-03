@@ -540,7 +540,7 @@ def methodology_page() -> str:
     </section>
 
     <h2 id="sources">1. Data sources</h2>
-    <p>Every General Bots row points at one of two authorities in the open-source repository:</p>
+    <p>Every General Bots row points at one of these authorities in the open-source repository:</p>
     <ul>
       <li><strong>App registry</strong> — <code>botserver/src/apps/registry/entries.rs</code> and <code>entries_extra.rs</code> define the app id, title, category, description and icon. This is the same catalog the product serves at <code>/api/apps/catalog</code>.</li>
       <li><strong>Per-app documentation</strong> — <code>botbook/src/07-user-interface/apps/*.md</code> documents the shipped surface, including explicit “local only / not implemented” notes. Those notes are surfaced as <em>Partial</em> rather than counted as shipped.</li>
@@ -602,8 +602,8 @@ def sources_page() -> str:
     for cid, c in sorted(DATA["competitors"].items(), key=lambda kv: (kv[1]["name"].lower())):
         src = SOURCES["sources"].get(cid, {})
         ok = src.get("ok")
-        badge = (state_pill("shipped") if ok else
-                 '<span class="state partial">Blocked</span>')
+        badge = ('<span class="badge ga"><span class="dot"></span>Reachable</span>' if ok else
+                 '<span class="badge preview"><span class="dot"></span>Blocked</span>')
         title = src.get("title") or "—"
         rows.append(f'''<tr>
   <td><span class="mark" style="display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--fill);font:700 11px/1 var(--font-head);color:var(--ink);vertical-align:middle;margin-right:8px">{E(c['mark'])}</span><strong style="color:var(--ink)">{E(c['name'])}</strong><div class="desc" style="color:var(--faint);font-size:11px">{E(c['vendor'])} · {E(c['type'])}</div></td>
