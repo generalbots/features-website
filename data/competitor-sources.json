@@ -1,0 +1,977 @@
+{
+ "checked": "2026-12-03",
+ "reachable": 136,
+ "total": 158,
+ "sources": {
+  "chatgpt": {
+   "status": 200,
+   "final": "https://chatgpt.com/",
+   "title": "ChatGPT",
+   "ok": true
+  },
+  "claude": {
+   "status": 200,
+   "final": "https://claude.com/product/overview",
+   "title": "Claude | The AI assistant for work",
+   "ok": true
+  },
+  "gemini": {
+   "status": 200,
+   "final": "https://gemini.google.com/",
+   "title": "",
+   "ok": true
+  },
+  "copilot": {
+   "status": 200,
+   "final": "https://copilot.com/",
+   "title": "Microsoft Copilot | Sign in",
+   "ok": true
+  },
+  "perplexity": {
+   "status": null,
+   "final": "https://www.perplexity.ai/",
+   "title": "",
+   "ok": false,
+   "error": "HTTPError"
+  },
+  "superhuman": {
+   "status": 200,
+   "final": "https://superhuman.com/",
+   "title": "Superhuman: Docs, Mail, and AI That Work Everywhere",
+   "ok": true
+  },
+  "mem0": {
+   "status": 200,
+   "final": "https://mem0.ai/",
+   "title": "Mem0: AI Memory Layer for Agents | Persistent User Context",
+   "ok": true
+  },
+  "gdocs": {
+   "status": 200,
+   "final": "https://workspace.google.com/products/docs/",
+   "title": "Documentos Google: editor de documentos e PDFs on-line | Google Workspace",
+   "ok": true
+  },
+  "gdrive": {
+   "status": 200,
+   "final": "https://workspace.google.com/products/drive/",
+   "title": "Google Drive: compartilhe arquivos on-line com armazenamento em nuvem seguro | Google Workspace",
+   "ok": true
+  },
+  "gsheets": {
+   "status": 200,
+   "final": "https://workspace.google.com/products/sheets/",
+   "title": "Planilhas Google: planilhas on-line e modelos | Google Workspace",
+   "ok": true
+  },
+  "gslides": {
+   "status": 200,
+   "final": "https://workspace.google.com/products/slides/",
+   "title": "Apresenta\u00e7\u00f5es Google: criador de apresenta\u00e7\u00f5es de slides | Google Workspace",
+   "ok": true
+  },
+  "gmail": {
+   "status": 200,
+   "final": "https://workspace.google.com/products/gmail/",
+   "title": "Gmail: e-mail particular e seguro para uso pessoal ou profissional | Google Workspace",
+   "ok": true
+  },
+  "gcal": {
+   "status": 200,
+   "final": "https://workspace.google.com/products/calendar/",
+   "title": "Google Agenda: compromissos e agendas on-line compartilh\u00e1veis",
+   "ok": true
+  },
+  "gmeet": {
+   "status": 200,
+   "final": "https://workspace.google.com/products/meet/",
+   "title": "Google Meet: videoconfer\u00eancias e liga\u00e7\u00f5es na Web | Google Workspace",
+   "ok": true
+  },
+  "word": {
+   "status": 200,
+   "final": "https://www.microsoft.com/pt-br/microsoft-365/word",
+   "title": "Your request has been blocked. This could be due to several reasons.",
+   "ok": true
+  },
+  "excel": {
+   "status": 200,
+   "final": "https://www.microsoft.com/pt-br/microsoft-365/excel",
+   "title": "Your request has been blocked. This could be due to several reasons.",
+   "ok": true
+  },
+  "powerpoint": {
+   "status": 200,
+   "final": "https://www.microsoft.com/pt-br/microsoft-365/powerpoint",
+   "title": "Your request has been blocked. This could be due to several reasons.",
+   "ok": true
+  },
+  "outlook": {
+   "status": 200,
+   "final": "https://www.microsoft.com/pt-br/microsoft-365/outlook/",
+   "title": "Your request has been blocked. This could be due to several reasons.",
+   "ok": true
+  },
+  "onedrive": {
+   "status": 200,
+   "final": "https://www.microsoft.com/pt-br/microsoft-365/onedrive/",
+   "title": "Your request has been blocked. This could be due to several reasons.",
+   "ok": true
+  },
+  "teams": {
+   "status": 200,
+   "final": "https://www.microsoft.com/pt-br/microsoft-teams/",
+   "title": "Your request has been blocked. This could be due to several reasons.",
+   "ok": true
+  },
+  "m365": {
+   "status": 200,
+   "final": "https://www.microsoft.com/pt-br/microsoft-365",
+   "title": "Your request has been blocked. This could be due to several reasons.",
+   "ok": true
+  },
+  "gworkspace": {
+   "status": 200,
+   "final": "https://workspace.google.com/",
+   "title": "Apps Para Empresas e Ferramentas Colaborativas | Google Workspace",
+   "ok": true
+  },
+  "zoho": {
+   "status": 200,
+   "final": "https://www.zoho.com/pt-br/workplace/?sredirect=true",
+   "title": "Colabora\u00e7\u00e3o de empresa e suite de produtividade \u2013 Zoho Workplace",
+   "ok": true
+  },
+  "notion": {
+   "status": 200,
+   "final": "https://www.notion.com/",
+   "title": "A shared brain for your team and agents | Notion",
+   "ok": true
+  },
+  "confluence": {
+   "status": 200,
+   "final": "https://www.atlassian.com/software/confluence",
+   "title": "Confluence | AI Workspace for Knowledge & Collaboration",
+   "ok": true
+  },
+  "coda": {
+   "status": 200,
+   "final": "https://coda.io/",
+   "title": "Coda: Your all-in-one collaborative workspace.",
+   "ok": true
+  },
+  "airtable": {
+   "status": 200,
+   "final": "https://www.airtable.com/",
+   "title": "Airtable: Build Enterprise-ready AI Workflows, Apps & Agents | Airtable",
+   "ok": true
+  },
+  "canva": {
+   "status": null,
+   "final": "https://www.canva.com/",
+   "title": "",
+   "ok": false,
+   "error": "HTTPError"
+  },
+  "figma": {
+   "status": 200,
+   "final": "https://www.figma.com/",
+   "title": "Figma: The collaborative canvas for design, code, and AI",
+   "ok": true
+  },
+  "miro": {
+   "status": 200,
+   "final": "https://miro.com/",
+   "title": "AI Innovation Workspace | Miro",
+   "ok": true
+  },
+  "lucid": {
+   "status": null,
+   "final": "https://www.lucidchart.com/",
+   "title": "",
+   "ok": false,
+   "error": "HTTPError"
+  },
+  "dropbox": {
+   "status": 200,
+   "final": "https://www.dropbox.com/",
+   "title": "Dropbox: Secure cloud storage, file sharing, and more",
+   "ok": true
+  },
+  "box": {
+   "status": 200,
+   "final": "https://www.box.com/",
+   "title": "",
+   "ok": true
+  },
+  "salesforce": {
+   "status": 200,
+   "final": "https://www.salesforce.com/br/?ir=1&bc=OTH",
+   "title": "Salesforce: o CRM com IA n\u00ba 1 | Salesforce BR",
+   "ok": true
+  },
+  "hubspot": {
+   "status": 200,
+   "final": "https://www.hubspot.com/",
+   "title": "HubSpot | Software & Tools for your Business - Homepage",
+   "ok": true
+  },
+  "pipedrive": {
+   "status": 200,
+   "final": "https://www.pipedrive.com/",
+   "title": "Sales CRM & Pipeline Management Software | Pipedrive",
+   "ok": true
+  },
+  "zendesk": {
+   "status": 200,
+   "final": "https://www.zendesk.com.br/#georedirect",
+   "title": "Plataforma de atendimento ao cliente com IA | Zendesk",
+   "ok": true
+  },
+  "freshdesk": {
+   "status": 200,
+   "final": "https://www.freshworks.com/freshdesk/",
+   "title": "AI-Powered Customer Service Software | Freshdesk | Freshworks",
+   "ok": true
+  },
+  "intercom": {
+   "status": 200,
+   "final": "https://www.intercom.com/",
+   "title": "",
+   "ok": true
+  },
+  "asana": {
+   "status": 200,
+   "final": "https://asana.com/",
+   "title": "Work & Project Management for Human-Agent Teams \u2022 Asana",
+   "ok": true
+  },
+  "jira": {
+   "status": 200,
+   "final": "https://www.atlassian.com/software/jira",
+   "title": "Jira | Project Management for the AI Era | Atlassian",
+   "ok": true
+  },
+  "monday": {
+   "status": 200,
+   "final": "https://monday.com/",
+   "title": "The AI Workspace for People & Agents | monday.com",
+   "ok": true
+  },
+  "clickup": {
+   "status": 200,
+   "final": "https://clickup.com/",
+   "title": "ClickUp\u2122 | Maximize productivity \u2022 Software, AI, and humans converge",
+   "ok": true
+  },
+  "smartsheet": {
+   "status": 200,
+   "final": "https://www.smartsheet.com/",
+   "title": "The Execution Hub for Enterprise Work | Smartsheet",
+   "ok": true
+  },
+  "servicenow": {
+   "status": null,
+   "final": "https://www.servicenow.com/",
+   "title": "",
+   "ok": false,
+   "error": "TimeoutError"
+  },
+  "lattice": {
+   "status": 200,
+   "final": "https://lattice.com/",
+   "title": "Lattice | The HR platform that people love",
+   "ok": true
+  },
+  "betterworks": {
+   "status": 200,
+   "final": "https://www.betterworks.com/",
+   "title": "Real-Time Performance Management & Talent Intelligence | Betterworks",
+   "ok": true
+  },
+  "15five": {
+   "status": 200,
+   "final": "https://www.15five.com/",
+   "title": "Continuous Performance Management Software | 15Five",
+   "ok": true
+  },
+  "aha": {
+   "status": 200,
+   "final": "https://www.aha.io/",
+   "title": "The World's #1 Product Management Software",
+   "ok": true
+  },
+  "productboard": {
+   "status": 200,
+   "final": "https://www.productboard.com/",
+   "title": "The Agentic Product Management System | Productboard",
+   "ok": true
+  },
+  "otter": {
+   "status": 200,
+   "final": "https://otter.ai/",
+   "title": "Otter Meeting Agent - AI Notetaker, Transcription, Insights",
+   "ok": true
+  },
+  "fireflies": {
+   "status": 200,
+   "final": "https://fireflies.ai/",
+   "title": "",
+   "ok": true
+  },
+  "granola": {
+   "status": 200,
+   "final": "https://www.granola.ai/",
+   "title": "Granola \u2014 The AI Notepad for back-to-back meetings",
+   "ok": true
+  },
+  "calendly": {
+   "status": 200,
+   "final": "https://calendly.com/",
+   "title": "Meeting Scheduling Software and AI Meeting Tools | Calendly",
+   "ok": true
+  },
+  "zoom": {
+   "status": 200,
+   "final": "https://www.zoom.com/",
+   "title": "One platform to connect | Zoom",
+   "ok": true
+  },
+  "mailchimp": {
+   "status": 200,
+   "final": "https://mailchimp.com/",
+   "title": "Email & SMS Marketing Platform | Mailchimp",
+   "ok": true
+  },
+  "klaviyo": {
+   "status": 200,
+   "final": "https://www.klaviyo.com/",
+   "title": "Klaviyo: AI Email Marketing & SMS | B2C CRM",
+   "ok": true
+  },
+  "hootsuite": {
+   "status": 200,
+   "final": "https://www.hootsuite.com/",
+   "title": "Social Media Marketing and Management Tool | Hootsuite",
+   "ok": true
+  },
+  "buffer": {
+   "status": 200,
+   "final": "https://buffer.com/",
+   "title": "Buffer: Social media management for everyone",
+   "ok": true
+  },
+  "sprout": {
+   "status": 200,
+   "final": "https://sproutsocial.com/",
+   "title": "Sprout Social: Social Media Management Tool",
+   "ok": true
+  },
+  "quickbooks": {
+   "status": null,
+   "final": "https://quickbooks.intuit.com/",
+   "title": "",
+   "ok": false,
+   "error": "TimeoutError"
+  },
+  "stripe": {
+   "status": 200,
+   "final": "https://stripe.com/en-br",
+   "title": "Stripe | Financial Infrastructure to Grow Your Revenue",
+   "ok": true
+  },
+  "plaid": {
+   "status": 200,
+   "final": "https://plaid.com/",
+   "title": "Plaid: Enabling all companies to build fintech solutions",
+   "ok": true
+  },
+  "sap": {
+   "status": 200,
+   "final": "https://www.sap.com/index.html",
+   "title": "SAP Software Solutions | Business Applications and Technology",
+   "ok": true
+  },
+  "oracle": {
+   "status": null,
+   "final": "https://www.oracle.com/",
+   "title": "",
+   "ok": false,
+   "error": "HTTPError"
+  },
+  "square": {
+   "status": 200,
+   "final": "https://squareup.com/us/en",
+   "title": "Power your entire business | Square",
+   "ok": true
+  },
+  "shopify": {
+   "status": 200,
+   "final": "https://www.shopify.com/",
+   "title": "Shopify: The All-in-One Commerce Platform for Businesses - Shopify",
+   "ok": true
+  },
+  "lightspeed": {
+   "status": 200,
+   "final": "https://www.lightspeedhq.com/",
+   "title": "Lightspeed: Leading Point of Sale (POS) & Commerce Platform - Lightspeed",
+   "ok": true
+  },
+  "totvs": {
+   "status": 200,
+   "final": "https://www.totvs.com/",
+   "title": "TOTVS - A maior empresa de tecnologia do Brasil",
+   "ok": true
+  },
+  "questor": {
+   "status": 200,
+   "final": "https://www.questor.com.br/",
+   "title": "Sistema Cont\u00e1bil e ERP em Nuvem para Escrit\u00f3rios e Empresas | Questor Sistemas",
+   "ok": true
+  },
+  "onfido": {
+   "status": null,
+   "final": "https://onfido.com/",
+   "title": "",
+   "ok": false,
+   "error": "HTTPError"
+  },
+  "persona": {
+   "status": null,
+   "final": "https://withpersona.com/",
+   "title": "",
+   "ok": false,
+   "error": "HTTPError"
+  },
+  "jumio": {
+   "status": 200,
+   "final": "https://www.jumio.com/",
+   "title": "Leading Identity Verification & Intelligence Platform | Jumio",
+   "ok": true
+  },
+  "iproov": {
+   "status": 200,
+   "final": "https://www.iproov.com/",
+   "title": "iProov: Onboard & Authenticate Users | Biometric Identity Verification",
+   "ok": true
+  },
+  "facetec": {
+   "status": 200,
+   "final": "https://www.facetec.com/",
+   "title": "FaceTec | 3D Face Verification AI & UR Codes",
+   "ok": true
+  },
+  "stripe_radar": {
+   "status": 200,
+   "final": "https://stripe.com/en-br/radar",
+   "title": "Stripe Radar | AI-powered Fraud Detection Solution",
+   "ok": true
+  },
+  "sift": {
+   "status": 200,
+   "final": "https://sift.com/",
+   "title": "Fraud Prevention Platform for Digital Business | Sift",
+   "ok": true
+  },
+  "signifyd": {
+   "status": 200,
+   "final": "https://www.signifyd.com/",
+   "title": "Signifyd: Commerce Runs on Our Decisions",
+   "ok": true
+  },
+  "vanta": {
+   "status": 200,
+   "final": "https://www.vanta.com/",
+   "title": "SOC 2, HIPAA, ISO 27001, PCI, and GDPR Compliance",
+   "ok": true
+  },
+  "drata": {
+   "status": null,
+   "final": "https://drata.com/",
+   "title": "",
+   "ok": false,
+   "error": "HTTPError"
+  },
+  "onetrust": {
+   "status": 200,
+   "final": "https://www.onetrust.com/",
+   "title": "Responsible AI Governance & Compliance Solutions | OneTrust",
+   "ok": true
+  },
+  "bamboohr": {
+   "status": 200,
+   "final": "https://www.bamboohr.com/",
+   "title": "BambooHR: The Complete HR Software for People, Payroll & Benefits",
+   "ok": true
+  },
+  "workday": {
+   "status": 200,
+   "final": "https://www.workday.com/",
+   "title": "The Enterprise AI Platform for HR, Finance, and IT | Workday",
+   "ok": true
+  },
+  "gusto": {
+   "status": null,
+   "final": "https://gusto.com/",
+   "title": "",
+   "ok": false,
+   "error": "HTTPError"
+  },
+  "harvest": {
+   "status": 200,
+   "final": "https://www.getharvest.com/",
+   "title": "Time Tracking Software With Invoicing | Harvest",
+   "ok": true
+  },
+  "clockify": {
+   "status": 200,
+   "final": "https://clockify.me/",
+   "title": "Clockify\u2122 - Time Tracking Software",
+   "ok": true
+  },
+  "toggl": {
+   "status": 200,
+   "final": "https://toggl.com/",
+   "title": "Toggl: Time Tracking Software & Capacity Planning Tool",
+   "ok": true
+  },
+  "moodle": {
+   "status": null,
+   "final": "https://moodle.org/",
+   "title": "",
+   "ok": false,
+   "error": "HTTPError"
+  },
+  "docebo": {
+   "status": 200,
+   "final": "https://www.docebo.com/",
+   "title": "Workforce Readiness Platform and Skills Intelligence LMS | Docebo",
+   "ok": true
+  },
+  "talentlms": {
+   "status": 200,
+   "final": "https://www.talentlms.com/",
+   "title": "TalentLMS: The #1 Cloud LMS Software for Online Learning",
+   "ok": true
+  },
+  "powerbi": {
+   "status": null,
+   "final": "https://powerbi.microsoft.com/",
+   "title": "",
+   "ok": false,
+   "error": "HTTPError"
+  },
+  "tableau": {
+   "status": null,
+   "final": "https://www.tableau.com/",
+   "title": "",
+   "ok": false,
+   "error": "HTTPError"
+  },
+  "looker": {
+   "status": 200,
+   "final": "https://datastudio.google.com/overview",
+   "title": "Data Studio Overview",
+   "ok": true
+  },
+  "supabase": {
+   "status": 200,
+   "final": "https://supabase.com/",
+   "title": "Supabase | The Postgres Development Platform",
+   "ok": true
+  },
+  "retool": {
+   "status": 200,
+   "final": "https://retool.com/",
+   "title": "Build internal software better, with AI. | Retool",
+   "ok": true
+  },
+  "vscode": {
+   "status": 200,
+   "final": "https://code.visualstudio.com/",
+   "title": "Visual Studio Code - Build what comes next",
+   "ok": true
+  },
+  "cursor": {
+   "status": 200,
+   "final": "https://cursor.com/",
+   "title": "AI Coding Agent for Building Ambitious Software | Cursor",
+   "ok": true
+  },
+  "replit": {
+   "status": 200,
+   "final": "https://replit.com/",
+   "title": "Transform your business and become a Self-Driving Company | Replit",
+   "ok": true
+  },
+  "lovable": {
+   "status": null,
+   "final": "https://lovable.dev/",
+   "title": "",
+   "ok": false,
+   "error": "HTTPError"
+  },
+  "framer": {
+   "status": 200,
+   "final": "https://www.framer.com/",
+   "title": "Framer: Free website builder and AI design agent",
+   "ok": true
+  },
+  "webflow": {
+   "status": 200,
+   "final": "https://webflow.com/",
+   "title": "Webflow: The agentic web platform for modern businesses",
+   "ok": true
+  },
+  "zapier": {
+   "status": 200,
+   "final": "https://zapier.com/",
+   "title": "Zapier: Automate AI Workflows, Agents, and Apps",
+   "ok": true
+  },
+  "make": {
+   "status": 200,
+   "final": "https://www.make.com/",
+   "title": "AI Workflow Automation Software & Tools | Make",
+   "ok": true
+  },
+  "n8n": {
+   "status": 200,
+   "final": "https://n8n.io/",
+   "title": "AI Workflow Automation Platform - n8n",
+   "ok": true
+  },
+  "workato": {
+   "status": 200,
+   "final": "https://www.workato.com/",
+   "title": "Govern & Scale Enterprise AI on the #1 iPaaS | Workato",
+   "ok": true
+  },
+  "warp": {
+   "status": 200,
+   "final": "https://www.warp.dev/",
+   "title": "Warp \u2014 Open Infrastructure for Cloud Software Factories",
+   "ok": true
+  },
+  "iterm": {
+   "status": 200,
+   "final": "https://iterm2.com/",
+   "title": "iTerm2 - macOS Terminal Replacement",
+   "ok": true
+  },
+  "sublime": {
+   "status": 200,
+   "final": "https://www.sublimetext.com/",
+   "title": "Sublime Text - Text Editing, Done Right",
+   "ok": true
+  },
+  "windows365": {
+   "status": 200,
+   "final": "https://www.microsoft.com/pt-br/windows-365",
+   "title": "Conhe\u00e7a o PC na nuvem do Windows 365 | Windows 365",
+   "ok": true
+  },
+  "citrix": {
+   "status": 200,
+   "final": "https://www.citrix.com/",
+   "title": "Explore the Enhanced Citrix Platform: Secure, Scalable, and High-Performing IT Solutions - Citrix",
+   "ok": true
+  },
+  "vmware": {
+   "status": null,
+   "final": "https://www.vmware.com/products/horizon.html",
+   "title": "",
+   "ok": false,
+   "error": "HTTPError"
+  },
+  "datadog": {
+   "status": 200,
+   "final": "https://www.datadoghq.com/",
+   "title": "Cloud Monitoring as a Service | Datadog",
+   "ok": true
+  },
+  "grafana": {
+   "status": 200,
+   "final": "https://grafana.com/",
+   "title": "Full-stack observability for the agentic era | Grafana Labs",
+   "ok": true
+  },
+  "newrelic": {
+   "status": 200,
+   "final": "https://newrelic.com/",
+   "title": "AI-powered Observability",
+   "ok": true
+  },
+  "verkada": {
+   "status": 200,
+   "final": "https://www.verkada.com/",
+   "title": "Security Systems for the Modern Enterprise | Verkada",
+   "ok": true
+  },
+  "milestone": {
+   "status": 200,
+   "final": "https://www.milestonesys.com/",
+   "title": "Milestone Systems | Global leading video management software | Milestone Systems",
+   "ok": true
+  },
+  "frigate": {
+   "status": 200,
+   "final": "https://frigate.video/",
+   "title": "Frigate NVR",
+   "ok": true
+  },
+  "gvision": {
+   "status": 200,
+   "final": "https://cloud.google.com/vision",
+   "title": "Vision AI: Image and visual AI tools | Google Cloud",
+   "ok": true
+  },
+  "azurevision": {
+   "status": 200,
+   "final": "https://azure.microsoft.com/en-us/products/ai-foundry/tools/vision",
+   "title": "Azure Vision in Foundry Tools| Microsoft Azure",
+   "ok": true
+  },
+  "rekognition": {
+   "status": 200,
+   "final": "https://aws.amazon.com/rekognition/",
+   "title": "Image recognition software, ML image analysis, and video analysis \u2013 Amazon Rekognition \u2013 AWS",
+   "ok": true
+  },
+  "okta": {
+   "status": 200,
+   "final": "https://www.okta.com/",
+   "title": "Secure Identity for Employees, Customers, and AI | Okta",
+   "ok": true
+  },
+  "entra": {
+   "status": 200,
+   "final": "https://www.microsoft.com/pt-br/security/business/identity-access/microsoft-entra-id",
+   "title": "Microsoft Entra ID (anteriormente Azure AD) | Seguran\u00e7a da Microsoft",
+   "ok": true
+  },
+  "eventbrite": {
+   "status": 200,
+   "final": "https://www.eventbrite.com/",
+   "title": "Eventbrite - Discover the Best Local Events & Things to Do",
+   "ok": true
+  },
+  "cvent": {
+   "status": 200,
+   "final": "https://www.cvent.com/",
+   "title": "Cvent | Event Platform for In-person, Virtual, and Hybrid Events & Webinars",
+   "ok": true
+  },
+  "spotify": {
+   "status": 200,
+   "final": "https://open.spotify.com/",
+   "title": "Spotify \u2013 Web Player",
+   "ok": true
+  },
+  "ytmusic": {
+   "status": 200,
+   "final": "https://music.youtube.com/",
+   "title": "YouTube Music",
+   "ok": true
+  },
+  "applemusic": {
+   "status": 200,
+   "final": "https://www.apple.com/apple-music/",
+   "title": "Apple Music - Apple",
+   "ok": true
+  },
+  "vlc": {
+   "status": 200,
+   "final": "https://www.videolan.org/vlc/",
+   "title": "Official download of VLC media player, the best Open Source player - VideoLAN",
+   "ok": true
+  },
+  "quicktime": {
+   "status": 200,
+   "final": "https://support.apple.com/guide/quicktime-player/welcome/mac",
+   "title": "QuickTime Player User Guide for Mac - Apple Support",
+   "ok": true
+  },
+  "gphotos": {
+   "status": 200,
+   "final": "https://www.google.com/photos/about/",
+   "title": "Google Photos: Edit, Organize, Search, and Backup Your Photos",
+   "ok": true
+  },
+  "aphotos": {
+   "status": 200,
+   "final": "https://support.apple.com/photos",
+   "title": "Photos - Official Apple Support",
+   "ok": true
+  },
+  "gcontacts": {
+   "status": 200,
+   "final": "https://accounts.google.com/v3/signin/identifier?continue=https://contacts.google.com/&followup=https://contacts.google.com/&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1794427243:1796306638824627",
+   "title": "",
+   "ok": true
+  },
+  "outlookpeople": {
+   "status": null,
+   "final": "https://outlook.live.com/people/",
+   "title": "",
+   "ok": false,
+   "error": "HTTPError"
+  },
+  "appleweather": {
+   "status": null,
+   "final": "https://www.apple.com/ios/weather/",
+   "title": "",
+   "ok": false,
+   "error": "HTTPError"
+  },
+  "accuweather": {
+   "status": null,
+   "final": "https://www.accuweather.com/",
+   "title": "",
+   "ok": false,
+   "error": "HTTPError"
+  },
+  "windowsclock": {
+   "status": null,
+   "final": "https://apps.microsoft.com/detail/9wzdncrfjjcx",
+   "title": "",
+   "ok": false,
+   "error": "HTTPError"
+  },
+  "appleclock": {
+   "status": null,
+   "final": "https://www.apple.com/ios/clock/",
+   "title": "",
+   "ok": false,
+   "error": "HTTPError"
+  },
+  "googleclock": {
+   "status": 200,
+   "final": "https://play.google.com/store/apps/details?id=com.google.android.deskclock",
+   "title": "",
+   "ok": true
+  },
+  "windowsnotepad": {
+   "status": 200,
+   "final": "https://apps.microsoft.com/detail/9msmlrh6lzf3?hl=en-US&gl=BR",
+   "title": "Windows Notepad - Free download and install on Windows | Microsoft Store",
+   "ok": true
+  },
+  "textedit": {
+   "status": 200,
+   "final": "https://support.apple.com/guide/textedit/welcome/mac",
+   "title": "TextEdit User Guide for Mac - Apple Support",
+   "ok": true
+  },
+  "obsidian": {
+   "status": 200,
+   "final": "https://obsidian.md/",
+   "title": "Obsidian - Sharpen your thinking",
+   "ok": true
+  },
+  "googlenotes": {
+   "status": 200,
+   "final": "https://accounts.google.com/v3/signin/identifier?continue=https://keep.google.com/&followup=https://keep.google.com/&ltmpl=keep&passive=1209600&service=memento&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1340532421:1796306639682515",
+   "title": "",
+   "ok": true
+  },
+  "applenotes": {
+   "status": null,
+   "final": "https://www.apple.com/ios/notes/",
+   "title": "",
+   "ok": false,
+   "error": "HTTPError"
+  },
+  "windows": {
+   "status": 200,
+   "final": "https://www.microsoft.com/en-us/windows/",
+   "title": "Experience the Windows difference with Windows 11 OS, Laptops, PCs & Apps | Microsoft Windows",
+   "ok": true
+  },
+  "chrome": {
+   "status": 200,
+   "final": "https://www.google.com/chrome/",
+   "title": "Google Chrome - The Fast & Secure Web Browser Built to be Yours",
+   "ok": true
+  },
+  "edge": {
+   "status": 200,
+   "final": "https://explore.microsoft.com/en-us/edge/?cs=2951982272&form=MA13FJ",
+   "title": "Get to Know Microsoft Edge",
+   "ok": true
+  },
+  "arc": {
+   "status": 200,
+   "final": "https://arc.net/",
+   "title": "A farewell to Arc",
+   "ok": true
+  },
+  "lovable2": {
+   "status": null,
+   "final": "https://lovable.dev/",
+   "title": "",
+   "ok": false,
+   "error": "HTTPError"
+  },
+  "wordpress": {
+   "status": 200,
+   "final": "https://wordpress.org/",
+   "title": "Blog Tool, Publishing Platform, and CMS | WordPress.org",
+   "ok": true
+  },
+  "shopifyapps": {
+   "status": 200,
+   "final": "https://apps.shopify.com/",
+   "title": "Shopify App Store",
+   "ok": true
+  },
+  "salesforceappexchange": {
+   "status": 200,
+   "final": "https://appexchange.salesforce.com/",
+   "title": "Salesforce AppExchange is now AgentExchange",
+   "ok": true
+  },
+  "msstore": {
+   "status": 200,
+   "final": "https://apps.microsoft.com/?hl=en-US&gl=BR",
+   "title": "Microsoft Store - Download apps, games & more for your Windows PC",
+   "ok": true
+  },
+  "vercel": {
+   "status": 200,
+   "final": "https://vercel.com/",
+   "title": "Agentic Infrastructure - Vercel",
+   "ok": true
+  },
+  "netlify": {
+   "status": 200,
+   "final": "https://www.netlify.com/",
+   "title": "Where apps come to life | Netlify",
+   "ok": true
+  },
+  "cloudflarepages": {
+   "status": 200,
+   "final": "https://www.cloudflare.com/products/pages/",
+   "title": "Cloudflare Pages - Serverless Full-Stack Platform",
+   "ok": true
+  },
+  "github": {
+   "status": 200,
+   "final": "https://github.com/",
+   "title": "GitHub \u00b7 Change is constant. GitHub keeps you ahead. \u00b7 GitHub \u00b7 GitHub",
+   "ok": true
+  },
+  "gitlab": {
+   "status": 200,
+   "final": "https://about.gitlab.com/",
+   "title": "GitLab - Speed with control for agentic software engineering",
+   "ok": true
+  },
+  "bitbucket": {
+   "status": 200,
+   "final": "https://bitbucket.org/",
+   "title": "Bitbucket Home Page",
+   "ok": true
+  }
+ }
+}

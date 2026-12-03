@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sites.pragmatismo.com.br/gb7features/sitemap.xml

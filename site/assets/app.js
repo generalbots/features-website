@@ -1,0 +1,297 @@
+/* General Bots — features & parity. No dependencies. */
+(() => {
+  "use strict";
+
+  const root = (window.__GBF__ && window.__GBF__.root) || "";
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+  const GB_REPO = "https://github.com/generalbots/generalbots/blob/main/";
+
+  /* ---------------- theme ---------------- */
+  const themeBtn = $("#themeToggle");
+  function paintTheme() {
+    const t = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    if (themeBtn) {
+      $(".i-sun", themeBtn).style.display = t === "light" ? "none" : "block";
+      $(".i-moon", themeBtn).style.display = t === "light" ? "block" : "none";
+      themeBtn.setAttribute("aria-label", t === "light" ? "Switch to dark theme" : "Switch to light theme");
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", t === "light" ? "#fff8f2" : "#050505");
+  }
+  paintTheme();
+  themeBtn?.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("gbf-theme", next); } catch (_) {}
+    paintTheme();
+  });
+
+  /* ---------------- language ---------------- */
+  const langSel = $("#langSelect");
+  const LANGS = ["en", "pt", "es", "fr", "de", "it", "ja", "zh-cn", "ko", "ru"];
+  let catalog = {};
+  const EN = {
+    "nav.overview": "Overview", "nav.apps": "All apps", "nav.method": "Methodology",
+    "filters.search": "Search capabilities, apps…", "filters.category": "Category",
+    "filters.state": "General Bots state", "filters.position": "Position",
+    "filters.tag": "Capability group", "filters.apps": "Apps",
+    "filters.reset": "Reset filters",
+    "filters.note": "Filters apply to the board. App cards follow category, state and search.",
+    "filters.noteApp": "Filters apply to this app's capability table.",
+    "table.capability": "Capability", "table.gb": "General Bots", "table.app": "App",
+    "table.best": "Best of market", "table.position": "Position", "table.source": "Source",
+    "table.more": "Show more capabilities",
+    "filter.all": "All", "filter.advantage": "Advantage", "filter.parity": "Parity",
+    "filter.gap": "Gap",
+    "stats.apps": "Apps mapped", "stats.features": "Documented capabilities",
+    "stats.advantages": "Advantages", "stats.gaps": "Open gaps",
+    "section.apps": "Pick an app", "section.appsHint": "Each app gets its own competitor line-up and table",
+    "section.board": "General board",
+    "i18n.notice": "Interface translated. Feature names and evidence are in English while the English edition is validated.",
+    "source.link": "source ↗", "shown": "shown", "showing": "Showing"
+  };
+
+  async function loadLang(code) {
+    if (code === "en") {
+      catalog = {};
+      document.documentElement.dataset.lang = "en";
+      document.documentElement.lang = "en";
+      applyLang();
+      return;
+    }
+    try {
+      const r = await fetch(`${root}lang/${code}.json`, { cache: "no-cache" });
+      if (!r.ok) throw new Error(r.status);
+      catalog = await r.json();
+    } catch (_) {
+      catalog = {};
+    }
+    document.documentElement.dataset.lang = code;
+    document.documentElement.lang = code === "pt" ? "pt-BR" : (code === "zh-cn" ? "zh-CN" : code);
+    applyLang();
+  }
+
+  function applyLang() {
+    const t = (k) => (catalog && catalog[k]) || EN[k];
+    $$("[data-i18n]").forEach((el) => {
+      const v = t(el.dataset.i18n);
+      if (v) el.textContent = v;
+    });
+    $$("[data-i18n-placeholder]").forEach((el) => {
+      const v = t(el.dataset.i18nPlaceholder);
+      if (v) el.setAttribute("placeholder", v);
+    });
+    if (langSel) langSel.value = document.documentElement.dataset.lang || "en";
+  }
+
+  const initialLang = document.documentElement.dataset.lang || "en";
+  if (langSel) langSel.value = initialLang;
+  loadLang(initialLang);
+  langSel?.addEventListener("change", () => {
+    const code = langSel.value;
+    try { localStorage.setItem("gbf-lang", code); } catch (_) {}
+    loadLang(code);
+    const u = new URL(location.href);
+    u.searchParams.set("lang", code);
+    history.replaceState(null, "", u);
+  });
+
+  /* ---------------- mobile rail ---------------- */
+  const rail = $("#rail");
+  const railToggle = $("#railToggle");
+  railToggle?.addEventListener("click", () => {
+    const open = rail.classList.toggle("open");
+    railToggle.setAttribute("aria-expanded", String(open));
+  });
+
+  /* ---------------- helpers ---------------- */
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+  const label = (s) => ({
+    ga: "GA", preview: "Preview", deprecated: "Deprecated", shipped: "Shipped",
+    partial: "Partial", yes: "Yes", no: "No", advantage: "Advantage",
+    parity: "Parity", gap: "Gap"
+  }[s] || s);
+  const pill = (s) => `<span class="state ${esc(s)}">${esc(label(s))}</span>`;
+  const ico = (s) => {
+    const ch = s === "yes" ? "✓" : s === "partial" ? "◐" : "—";
+    return `<span class="ico ${esc(s)}" title="${esc(label(s))}">${ch}</span>`;
+  };
+  const source = (e) => e
+    ? `<a class="evidence" href="${GB_REPO}${esc(e)}" target="_blank" rel="noopener" title="${esc(e)}">source ↗</a>`
+    : `<span class="evidence">—</span>`;
+
+  function appRow(r) {
+    const bestName = r.bn || "";
+    return `<tr data-app="${esc(r.a)}" data-pos="${esc(r.p)}" data-state="${esc(r.s)}" data-tag="${esc(r.t)}" data-cat="${esc(r.c)}" data-appstate="${esc(r.cs)}">
+  <td class="cap"><div class="appref">${esc(r.an)}</div><div class="name">${esc(r.n)}</div><div class="desc">${esc(r.d)}</div></td>
+  <td>${pill(r.s)}</td>
+  <td class="cell-center"><div class="ico-cell">${ico(r.b)}<span class="lbl">${esc(bestName)}</span></div></td>
+  <td>${pill(r.p)}</td>
+  <td>${source(r.e)}</td>
+</tr>`;
+  }
+
+  /* ---------------- general board ---------------- */
+  const rowsEl = $("#rows");
+  const rowsData = window.__ROWS__;
+  if (rowsData && rowsEl) {
+    const PAGE = 80;
+    let shown = PAGE;
+    let state = { q: "", cat: new Set(), appstate: new Set(), pos: new Set(),
+                  tag: new Set(), app: new Set() };
+
+    const counts = { cat: {}, appstate: {}, pos: {}, tag: {} };
+    rowsData.forEach((r) => {
+      counts.cat[r.c] = (counts.cat[r.c] || 0) + 1;
+      counts.appstate[r.cs] = (counts.appstate[r.cs] || 0) + 1;
+      counts.pos[r.p] = (counts.pos[r.p] || 0) + 1;
+      counts.tag[r.t] = (counts.tag[r.t] || 0) + 1;
+    });
+    counts.pos.partial = rowsData.filter((r) => r.s === "partial").length;
+    $$("[data-count]").forEach((el) => {
+      const [k, v] = el.dataset.count.split(":");
+      el.textContent = (counts[k] && counts[k][v]) || 0;
+    });
+
+    const filtered = () => {
+      const q = state.q.toLowerCase();
+      return rowsData.filter((r) => {
+        if (state.cat.size && !state.cat.has(r.c)) return false;
+        if (state.appstate.size && !state.appstate.has(r.cs)) return false;
+        if (state.pos.size) {
+          let match = state.pos.has(r.p);
+          if (!match && state.pos.has("partial") && r.s === "partial") match = true;
+          if (!match) return false;
+        }
+        if (state.tag.size && !state.tag.has(r.t)) return false;
+        if (state.app.size && !state.app.has(r.a)) return false;
+        if (q && !(`${r.n} ${r.d} ${r.an} ${r.bn}`.toLowerCase().includes(q))) return false;
+        return true;
+      });
+    };
+
+    const empty = $("#emptyState");
+    const more = $("#moreRows");
+    const countEl = $("#resultCount");
+    const totalEl = $("#resultTotal");
+
+    function render(reset = true) {
+      if (reset) shown = PAGE;
+      const list = filtered();
+      rowsEl.innerHTML = list.slice(0, shown).map(appRow).join("");
+      if (countEl) countEl.textContent = `Showing ${Math.min(shown, list.length)} of ${list.length}`;
+      if (totalEl) totalEl.textContent = list.length.toLocaleString();
+      if (more) more.parentElement.style.display = list.length > shown ? "" : "none";
+      empty.hidden = list.length > 0;
+      $("#boardWrap").style.display = list.length ? "" : "none";
+      filterCards();
+    }
+
+    more?.addEventListener("click", () => { shown += PAGE; render(false); });
+
+    function syncSeg() {
+      $$("[data-pos-filter]").forEach((b) => {
+        const v = b.dataset.posFilter;
+        b.setAttribute("aria-pressed", String(v === "all" ? state.pos.size === 0 : state.pos.has(v)));
+      });
+    }
+    $$("[data-pos-filter]").forEach((b) => b.addEventListener("click", () => {
+      const v = b.dataset.posFilter;
+      state.pos.clear();
+      if (v !== "all") state.pos.add(v);
+      $$('input[name="pos"]').forEach((i) => { i.checked = state.pos.has(i.value); });
+      syncSeg();
+      render();
+    }));
+
+    function bindChecks(name, setter) {
+      $$(`input[name="${name}"]`).forEach((inp) => inp.addEventListener("change", () => {
+        if (inp.checked) setter.add(inp.value); else setter.delete(inp.value);
+        if (name === "pos") syncSeg();
+        render();
+      }));
+    }
+    bindChecks("cat", state.cat);
+    bindChecks("appstate", state.appstate);
+    bindChecks("pos", state.pos);
+    bindChecks("tag", state.tag);
+    bindChecks("app", state.app);
+
+    let timer;
+    $("#q")?.addEventListener("input", (e) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => { state.q = e.target.value.trim(); render(); }, 120);
+    });
+    $("#resetFilters")?.addEventListener("click", () => {
+      state = { q: "", cat: new Set(), appstate: new Set(), pos: new Set(), tag: new Set(), app: new Set() };
+      $$("#railPanel input[type=checkbox]").forEach((i) => { i.checked = false; });
+      const q = $("#q"); if (q) q.value = "";
+      syncSeg();
+      render();
+    });
+
+    function filterCards() {
+      $$("#appGrid .app-card").forEach((card) => {
+        let ok = true;
+        if (state.cat.size && !state.cat.has(card.dataset.cat)) ok = false;
+        if (state.appstate.size && !state.appstate.has(card.dataset.state)) ok = false;
+        if (state.app.size && !state.app.has(card.dataset.id)) ok = false;
+        if (state.q && !card.dataset.name.includes(state.q.toLowerCase())) ok = false;
+        card.style.display = ok ? "" : "none";
+      });
+    }
+    render();
+    syncSeg();
+  }
+
+  /* ---------------- per-app table ---------------- */
+  const app = window.__APP__;
+  const appRows = $("#rows");
+  if (app && appRows && !rowsData) {
+    let pos = "all";
+    let q = "";
+    const tags = new Set();
+    // The category/state filters are not meaningful inside one app.
+    ["filters.category", "filters.state", "filters.apps"].forEach((k) => {
+      const el = document.querySelector(`[data-i18n="${k}"]`);
+      if (el && el.closest(".filter-group")) el.closest(".filter-group").remove();
+    });
+    const count = $("#appCount");
+    const draw = () => {
+      const list = app.rows.filter((r) => {
+        if (pos !== "all" && r.p !== pos) return false;
+        if (tags.size && !tags.has(r.t)) return false;
+        if (q && !(`${r.n} ${r.d}`.toLowerCase().includes(q.toLowerCase()))) return false;
+        return true;
+      });
+      appRows.innerHTML = list.map((r) => `<tr data-pos="${esc(r.p)}">
+  <td class="cap"><div class="name">${esc(r.n)}</div><div class="desc">${esc(r.d)}</div></td>
+  <td>${pill(r.s)}</td>
+  ${r.ps.map((s) => `<td class="cell-center">${ico(s)}</td>`).join("")}
+  <td>${pill(r.p)}</td>
+  <td>${source(r.e)}</td>
+</tr>`).join("");
+      if (count) count.textContent = `${list.length} shown`;
+    };
+    $$("[data-pos-filter]").forEach((b) => b.addEventListener("click", () => {
+      pos = b.dataset.posFilter;
+      $$("[data-pos-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      draw();
+    }));
+    $("#appQ")?.addEventListener("input", (e) => { q = e.target.value.trim(); draw(); });
+    $$('input[name="pos"]').forEach((inp) => inp.addEventListener("change", () => {
+      const checked = $$('input[name="pos"]:checked').map((i) => i.value);
+      pos = checked.length === 1 ? checked[0] : "all";
+      $$("[data-pos-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.posFilter === pos)));
+      draw();
+    }));
+    $$('input[name="tag"]').forEach((inp) => inp.addEventListener("change", () => {
+      if (inp.checked) tags.add(inp.value); else tags.delete(inp.value);
+      draw();
+    }));
+    draw();
+  }
+})();

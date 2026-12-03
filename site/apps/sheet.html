@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheets — feature parity · General Bots</title>
+<meta name="description" content="Sheets: Spreadsheets with formulas, charts, filtering, sorting, merge, freeze panes, validation and CSV/XLSX import/export. When the user asks for a chart, create it with sheet.chart.create — never ask the user to insert one by hand. Compare 35 documented capabilities with Google Sheets, Microsoft Excel, Airtable.">
+<meta name="theme-color" content="#050505">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="../assets/gb-favicon-v2.ico" sizes="any">
+<link rel="icon" href="../assets/gb-favicon-v2.ico" type="image/png">
+<link rel="canonical" href="https://sites.pragmatismo.com.br/gb7features/apps/sheet.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="General Bots">
+<meta property="og:title" content="Sheets — feature parity · General Bots">
+<meta property="og:description" content="Sheets: Spreadsheets with formulas, charts, filtering, sorting, merge, freeze panes, validation and CSV/XLSX import/export. When the user asks for a chart, create it with sheet.chart.create — never ask the user to insert one by hand. Compare 35 documented capabilities with Google Sheets, Microsoft Excel, Airtable.">
+<meta property="og:url" content="https://sites.pragmatismo.com.br/gb7features/apps/sheet.html">
+<meta property="og:image" content="https://sites.pragmatismo.com.br/gb7features/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sheets — feature parity · General Bots">
+<meta name="twitter:description" content="Sheets: Spreadsheets with formulas, charts, filtering, sorting, merge, freeze panes, validation and CSV/XLSX import/export. When the user asks for a chart, create it with sheet.chart.create — never ask the user to insert one by hand. Compare 35 documented capabilities with Google Sheets, Microsoft Excel, Airtable.">
+<meta name="twitter:image" content="https://sites.pragmatismo.com.br/gb7features/assets/og.png">
+<link rel="stylesheet" href="../assets/styles.css">
+<script>
+(function(){try{var t=localStorage.getItem('gbf-theme')||'dark';document.documentElement.dataset.theme=t==='light'?'light':(t==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('gbf-lang')||'en';document.documentElement.dataset.lang=l;document.documentElement.lang=(l==='pt'?'pt-BR':(l==='zh-cn'?'zh-CN':(l==='ja'?'ja':(l==='ko'?'ko':l))));}catch(e){}})();
+</script>
+<script>window.__APP__ = {id:"sheet", name:"Sheets", rows:[{"n": "Edit a cell", "d": "Double-click, F2 , or type over the selection", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "A1-style references", "d": "A1 , A1:C10", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "Number, currency, date and percentage formats", "d": "Format codes are read from .xlsx and applied server-side to the display value ( R$ 1.234,50 renders correctly)", "s": "shipped", "p": "parity", "t": "interop", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "Merge cells", "d": "The merge button merges the selected range; unmerge supported; merged regions render with the anchor spanning", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "Resize rows and columns", "d": "Imported widths and heights render; drag the column-header or row-gutter edge to resize, persisted via /api/sheet/resize", "s": "shipped", "p": "parity", "t": "interop", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "Range selection", "d": "Drag, Shift+click extend, Ctrl+A , row/column via header clicks; Ctrl +click / Ctrl +drag accumulate multi-ranges", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "Multi-range selection ( Ctrl +click)", "d": "Ctrl +click toggles a cell, Ctrl +drag sweeps a block, Ctrl +click on a row/column header adds the whole row/column; Esc clears", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "Freeze panes", "d": "Freeze top row / first column / both via the toolbar; sticky render", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "Cell comments and notes", "d": "Notes add/edit/clear via right-click; orange marker on noted cells; threaded comments via the sidebar panel", "s": "partial", "p": "gap", "t": "core", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "Protect / unprotect worksheet", "d": "Sidebar protection panel; a protected worksheet rejects cell writes until unprotected", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "Pivot table", "d": "Toolbar Pivot modal: source range, rows/cols, value field and aggregation; result is read-only", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "Print and reports", "d": "The Print and reports button opens a workspace covering print areas, page setup, a paginated preview, dashboards and scheduled reports. Print areas can be added or cleared per sheet; page setup controls orientation, paper size, margins, scale and header/footer text, and deterministic pagination honours\u2026", "s": "partial", "p": "gap", "t": "core", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "Enterprise controls", "d": "The Enterprise controls toolbar button opens a tabbed policy-preview workspace (protection, input ranges, range access, classification, external links, audit trail, snapshot). Protection can target a workbook, sheet or named range with password and granular allowances that gate toolbar actions locally\u2026", "s": "partial", "p": "gap", "t": "enterprise", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "Sparklines, slicer, Goal Seek and scenarios", "d": "Four toolbar tools kept in this browser and not saved to the workbook . Sparklines draw inline line/bar/win-loss trends from a source range with alt text. A slicer binds a column header and a filter value to show a subset of rows (\"Showing N of M rows\"), with All and Clear. Goal Seek takes a set cell\u2026", "s": "partial", "p": "gap", "t": "core", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "Import workbook", "d": "Toolbar Import accepts .xlsx , .xls and .ods and opens the imported workbook", "s": "shipped", "p": "parity", "t": "interop", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "Functions and calculation (local)", "d": "The Function wizard and calculation settings workspace adds a local formula engine. Financial (PMT, IPMT, PPMT, FV, PV, RATE, NPER, NPV, IRR, MIRR, XIRR, XNPV, SLN, SYD, DB, DDB, EFFECT, NOMINAL), date (NETWORKDAYS/INTL, WORKDAY/INTL, EOMONTH, EDATE, YEARFRAC, WEEKNUM, ISOWEEKNUM, DATEDIF), statistical\u2026", "s": "partial", "p": "gap", "t": "interop", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "Data connectivity and refresh", "d": "The Data connectivity and refresh workspace models reproducible workbook feeds over a deterministic local simulation. A connector gallery covers CSV/TSV URL, REST/JSON with pagination, PostgreSQL/MySQL (stored as a vault:// credential reference, never a value), Drive file and Google Sheets import, with a\u2026", "s": "partial", "p": "parity", "t": "ai", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["partial", "partial", "partial"]}, {"n": "Ingest review", "d": "The ingest review workspace turns an unstructured source into a reviewable grid over a deterministic in-browser parse fixture. It previews the parsed grid with table-structure tags (repeated headers, subtotals, merged cells), maps columns to text/number/date/currency and offers a bank-statement profile\u2026", "s": "partial", "p": "gap", "t": "core", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "Delete a chart", "d": "Charts panel shows a delete button per chart, addressed by worksheet and chart id", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "Edit a chart", "d": "Double-click a chart to change its type (bar/line/pie), title or source range in place; the edit rewrites the stored chart, re-resolves the range and keeps its position", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "Move / resize a chart", "d": "Drag the chart body to move it or the bottom-right handle to resize; the position is persisted per chart", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "Guardrail refusals and viewport reads", "d": "When the server refuses a cell edit (for example at the 1,000-cell recalculation cap), the previous value is restored in the grid and the formula bar, the server's message is shown as a toast and announced through a connected role=\"status\" aria-live=\"polite\" region, and the refused edit never\u2026", "s": "shipped", "p": "parity", "t": "enterprise", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "Formulas", "d": "Around 170 worksheet functions are implemented server-side, including the Microsoft 365 dynamic-array family. A representative sample:", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "Formula auditing", "d": "The toolbar's formula-auditing button opens a local-only panel with seven tabs: Trace , Evaluate , Watch , Errors , Circular refs , Formula text and Dependency map . It builds a precedent/dependent graph over in-memory cells with cycle detection, and a bounded local evaluator that handles nested\u2026", "s": "shipped", "p": "parity", "t": "enterprise", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "CSV", "d": "Available Exported values are unformatted", "s": "shipped", "p": "parity", "t": "interop", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "TSV", "d": "Available", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "JSON", "d": "Available Internal document shape", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": ".xlsx", "d": "Partial Values, formulas, number format codes, cell styles, merged cells, column widths, row heights, frozen panes, hidden rows/columns, defined names, per-sheet protection, tables, autofilter, hyperlinks, images, data validation, conditional formatting (with font/fill fidelity), rich-text runs\u2026", "s": "partial", "p": "gap", "t": "interop", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": ".xls / .xlsb", "d": "Cell values, typed cells and formulas are read via calamine; styles, merges, charts and layout are not (BIFF reader exposes values/formulas only).", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "Markdown", "d": "Available", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "PDF", "d": "Real PDF 1.4 export \u2014 one page set per worksheet, repeated header row, application/pdf content type", "s": "shipped", "p": "parity", "t": "interop", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "ODS", "d": "Complete ODF package (stored mimetype , content.xml , manifest); the Export menu offers CSV, XLSX, Markdown, ODS, PDF, HTML and JSON", "s": "shipped", "p": "parity", "t": "interop", "e": "botbook/src/07-user-interface/apps/sheet.md", "ps": ["yes", "yes", "yes"]}, {"n": "AI assistant can operate it", "d": "The same agent that chats can open this app and act on it through typed app actions, with the result returned to the conversation.", "s": "ga", "p": "advantage", "t": "ai", "e": "", "ps": ["partial", "partial", "partial"]}, {"n": "Single sign-on and role-based access", "d": "Shared identity, roles, consent scopes and per-tenant isolation from the platform, not a separate account per app.", "s": "ga", "p": "parity", "t": "enterprise", "e": "", "ps": ["yes", "yes", "yes"]}, {"n": "Self-hosted or managed deployment", "d": "The whole suite \u2014 this app included \u2014 runs on your own infrastructure or as a managed service.", "s": "ga", "p": "advantage", "t": "sovereignty", "e": "", "ps": ["no", "no", "partial"]}]};</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a><header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html" aria-label="General Bots Features home">
+      <img src="../assets/gb-logo.png" alt="General Bots">
+      <span class="slash">/</span>
+      <span class="tag">Features</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html" data-i18n="nav.overview">Overview</a>
+      <a href="../apps/index.html" aria-current="page" data-i18n="nav.apps">All apps</a>
+      <a href="../methodology.html" data-i18n="nav.method">Methodology</a>
+      <a href="../sources.html" data-i18n="nav.sources">Sources</a>
+    </nav>
+    <div class="top-actions">
+  <button class="control icon mobile-only" id="railToggle" aria-label="Filters" aria-expanded="false" title="Filters">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+  </button>
+  <select class="control lang-select" id="langSelect" aria-label="Language"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="zh-cn">简体中文</option><option value="ko">한국어</option><option value="ru">Русский</option></select>
+  <button class="control icon" id="themeToggle" aria-label="Switch theme" title="Switch theme">
+    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="display:none"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+  </button>
+  <a class="control gh-link" href="https://github.com/generalbots/features-website" target="_blank" rel="noopener">GitHub ↗</a>
+</div>
+  </div>
+</header>
+<main class="shell" id="main">
+  <div class="rail" id="rail"><div class="translation-banner" role="status"><span>🌐</span><span data-i18n="i18n.notice">Interface translated. Feature names and evidence are in English while the English edition is validated.</span></div>
+    <div class="rail-panel" id="railPanel">
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+    <input class="search-input" id="q" type="search" placeholder="Search capabilities, apps…" aria-label="Search capabilities and apps" data-i18n-placeholder="filters.search">
+  </div>
+  <details class="filter-group" open><summary data-i18n="filters.category">Category</summary><div class="filter-list"><label class="check"><input type="checkbox" name="cat" value="ai"><span>AI &amp; Assistants</span><span class="c" data-count="cat:ai"></span></label><label class="check"><input type="checkbox" name="cat" value="business"><span>Business</span><span class="c" data-count="cat:business"></span></label><label class="check"><input type="checkbox" name="cat" value="office"><span>Office &amp; Productivity</span><span class="c" data-count="cat:office"></span></label><label class="check"><input type="checkbox" name="cat" value="dev"><span>Development</span><span class="c" data-count="cat:dev"></span></label><label class="check"><input type="checkbox" name="cat" value="system"><span>System &amp; Tools</span><span class="c" data-count="cat:system"></span></label></div></details>
+  <details class="filter-group" open><summary data-i18n="filters.state">General Bots state</summary><div class="filter-list"><label class="check"><input type="checkbox" name="appstate" value="ga"><span>Supported</span><span class="c" data-count="appstate:ga"></span></label><label class="check"><input type="checkbox" name="appstate" value="preview"><span>Preview</span><span class="c" data-count="appstate:preview"></span></label><label class="check"><input type="checkbox" name="appstate" value="deprecated"><span>Deprecated</span><span class="c" data-count="appstate:deprecated"></span></label></div></details>
+  <details class="filter-group" open><summary data-i18n="filters.position">Position</summary><div class="filter-list"><label class="check"><input type="checkbox" name="pos" value="advantage"><span>Advantage</span><span class="c" data-count="pos:advantage"></span></label><label class="check"><input type="checkbox" name="pos" value="parity"><span>Parity</span><span class="c" data-count="pos:parity"></span></label><label class="check"><input type="checkbox" name="pos" value="gap"><span>Gap</span><span class="c" data-count="pos:gap"></span></label><label class="check"><input type="checkbox" name="pos" value="partial"><span>Partial / local-only</span><span class="c" data-count="pos:partial"></span></label></div></details>
+  <details class="filter-group"><summary data-i18n="filters.tag">Capability group</summary><div class="filter-list"><label class="check"><input type="checkbox" name="tag" value="ai"><span>AI &amp; agents</span><span class="c" data-count="tag:ai"></span></label><label class="check"><input type="checkbox" name="tag" value="enterprise"><span>Enterprise &amp; security</span><span class="c" data-count="tag:enterprise"></span></label><label class="check"><input type="checkbox" name="tag" value="interop"><span>Interoperability &amp; files</span><span class="c" data-count="tag:interop"></span></label><label class="check"><input type="checkbox" name="tag" value="sovereignty"><span>Sovereignty</span><span class="c" data-count="tag:sovereignty"></span></label><label class="check"><input type="checkbox" name="tag" value="local"><span>Local / offline</span><span class="c" data-count="tag:local"></span></label><label class="check"><input type="checkbox" name="tag" value="core"><span>Core workflow</span><span class="c" data-count="tag:core"></span></label></div></details>
+  
+  <div class="rail-actions">
+    <button class="btn" id="resetFilters" data-i18n="filters.reset">Reset filters</button>
+  </div>
+  <p class="rail-note" data-i18n="filters.noteApp">Filters apply to the board. App cards follow category, state and search.</p>
+</div>
+  </div>
+  <div class="main">
+    <div class="breadcrumb"><a href="../index.html">Overview</a><span class="sep">/</span><a href="index.html">Apps</a><span class="sep">/</span><span>Sheets</span></div>
+    <section class="hero">
+      <div class="app-hero">
+        <div>
+          <p class="eyebrow"><span class="dot"></span><span>Office &amp; Productivity · Preview</span></p>
+          <h1><span class="app-icon" style="--app-color:#0f9d58;display:inline-grid;vertical-align:-4px;margin-right:12px;width:52px;height:52px"><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></span>Sheets</h1>
+          <p class="app-lede">Spreadsheets with formulas, charts, filtering, sorting, merge, freeze panes, validation and CSV/XLSX import/export. When the user asks for a chart, create it with sheet.chart.create — never ask the user to insert one by hand.</p>
+          <div class="app-meta">
+            <span class="badge preview"><span class="dot"></span>Preview</span>
+            <span class="badge">35 capabilities</span>
+            <span class="badge">3 competitors</span>
+            <span class="badge" title="Documented in the General Bots source tree">source-backed</span>
+          </div>
+        </div>
+        <div class="app-side">
+          <div class="score-card"><div class="k">Parity picture</div><div class="v">2 <span style="color:var(--accent-text)">advantage</span> · 26 parity</div>
+            <div class="s">7 gaps · 8 partial / local-only</div></div>
+          <div class="score-card"><div class="k">Compared with</div><div class="v" style="font-size:15px;line-height:1.5">Google Sheets · Microsoft Excel · Airtable</div>
+            <div class="s">Best products for this kind of app, based on publicly documented capability.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head"><h2>Line-up</h2><span class="hint">General Bots and the best product in this category</span><span class="line"></span></div>
+    <div class="lineup"><div class="who gb">
+      <div class="top"><span class="mark">GB</span><div><div class="nm">General Bots</div><div class="vd">This edition</div></div></div>
+      <div class="type">Open-source · self-hosted</div>
+      <div class="bar"><span class="a" style="width:5.7%"></span><span class="p" style="width:74.3%"></span><span class="g" style="width:20.0%"></span></div>
+      <div class="sub"><span>2 advantages</span><span>26 at parity</span></div>
+    </div><div class="who">
+      <div class="top"><span class="mark">S</span><div><div class="nm">Google Sheets</div><div class="vd">Google</div></div></div>
+      <div class="type">office</div>
+      <div class="bar"><span class="p" style="width:91.4%"></span><span class="g" style="width:5.7%"></span></div>
+      <div class="sub"><span>32 matched</span><span>2 partial</span></div>
+      <div class="sub" style="margin-top:4px"><a href="https://workspace.google.com/products/sheets/" target="_blank" rel="noopener nofollow">official page ↗</a></div>
+    </div><div class="who">
+      <div class="top"><span class="mark">X</span><div><div class="nm">Microsoft Excel</div><div class="vd">Microsoft</div></div></div>
+      <div class="type">office</div>
+      <div class="bar"><span class="p" style="width:91.4%"></span><span class="g" style="width:5.7%"></span></div>
+      <div class="sub"><span>32 matched</span><span>2 partial</span></div>
+      <div class="sub" style="margin-top:4px"><a href="https://www.microsoft.com/microsoft-365/excel" target="_blank" rel="noopener nofollow">official page ↗</a></div>
+    </div><div class="who">
+      <div class="top"><span class="mark">At</span><div><div class="nm">Airtable</div><div class="vd">Airtable</div></div></div>
+      <div class="type">vertical</div>
+      <div class="bar"><span class="p" style="width:91.4%"></span><span class="g" style="width:8.6%"></span></div>
+      <div class="sub"><span>32 matched</span><span>3 partial</span></div>
+      <div class="sub" style="margin-top:4px"><a href="https://www.airtable.com/" target="_blank" rel="noopener nofollow">official page ↗</a></div>
+    </div></div>
+
+    <div class="section-head"><h2>Capability table</h2><span class="hint">35 documented rows</span><span class="line"></span></div>
+    <div class="toolbar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
+      <div class="seg" role="group" aria-label="Filter by position">
+        <button data-pos-filter="all" aria-pressed="true">All</button>
+        <button data-pos-filter="advantage" aria-pressed="false">Advantage</button>
+        <button data-pos-filter="parity" aria-pressed="false">Parity</button>
+        <button data-pos-filter="gap" aria-pressed="false">Gap</button>
+        <button data-pos-filter="partial" aria-pressed="false">Partial</button>
+      </div>
+      <div class="search-wrap" style="max-width:280px;flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><input class="search-input" id="appQ" type="search" placeholder="Filter this app…" aria-label="Filter this app"></div>
+      <span class="result-count" id="appCount">35 shown</span>
+    </div>
+    <div class="table-wrap">
+<table class="features" style="min-width:980px">
+  <caption class="sr-only">General Bots capability comparison</caption>
+  <thead><tr>
+    <th scope="col" data-i18n="table.capability">Capability</th>
+    <th scope="col" data-i18n="table.gb">General Bots</th>
+    <th class="cell-center" scope="col"><span title="Google">Google Sheets</span></th><th class="cell-center" scope="col"><span title="Microsoft">Microsoft Excel</span></th><th class="cell-center" scope="col"><span title="Airtable">Airtable</span></th>
+    <th scope="col" data-i18n="table.position">Position</th>
+    <th scope="col" data-i18n="table.source">Source</th>
+  </tr></thead>
+  <tbody id="rows"><tr data-app="sheet" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Edit a cell</div><div class="desc">Double-click, F2 , or type over the selection</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">A1-style references</div><div class="desc">A1 , A1:C10</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="parity" data-state="shipped" data-tag="interop" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Number, currency, date and percentage formats</div><div class="desc">Format codes are read from .xlsx and applied server-side to the display value ( R$ 1.234,50 renders correctly)</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Merge cells</div><div class="desc">The merge button merges the selected range; unmerge supported; merged regions render with the anchor spanning</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="parity" data-state="shipped" data-tag="interop" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Resize rows and columns</div><div class="desc">Imported widths and heights render; drag the column-header or row-gutter edge to resize, persisted via /api/sheet/resize</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Range selection</div><div class="desc">Drag, Shift+click extend, Ctrl+A , row/column via header clicks; Ctrl +click / Ctrl +drag accumulate multi-ranges</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Multi-range selection ( Ctrl +click)</div><div class="desc">Ctrl +click toggles a cell, Ctrl +drag sweeps a block, Ctrl +click on a row/column header adds the whole row/column; Esc clears</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Freeze panes</div><div class="desc">Freeze top row / first column / both via the toolbar; sticky render</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="gap" data-state="partial" data-tag="core" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Cell comments and notes</div><div class="desc">Notes add/edit/clear via right-click; orange marker on noted cells; threaded comments via the sidebar panel</div></td>
+  <td><span class="state partial">Partial</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state gap">Gap</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Protect / unprotect worksheet</div><div class="desc">Sidebar protection panel; a protected worksheet rejects cell writes until unprotected</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Pivot table</div><div class="desc">Toolbar Pivot modal: source range, rows/cols, value field and aggregation; result is read-only</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="gap" data-state="partial" data-tag="core" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Print and reports</div><div class="desc">The Print and reports button opens a workspace covering print areas, page setup, a paginated preview, dashboards and scheduled reports. Print areas can be added or cleared per sheet; page setup controls orientation, paper size, margins, scale and header/footer text, and deterministic pagination honours…</div></td>
+  <td><span class="state partial">Partial</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state gap">Gap</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="gap" data-state="partial" data-tag="enterprise" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Enterprise controls</div><div class="desc">The Enterprise controls toolbar button opens a tabbed policy-preview workspace (protection, input ranges, range access, classification, external links, audit trail, snapshot). Protection can target a workbook, sheet or named range with password and granular allowances that gate toolbar actions locally…</div></td>
+  <td><span class="state partial">Partial</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state gap">Gap</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="gap" data-state="partial" data-tag="core" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Sparklines, slicer, Goal Seek and scenarios</div><div class="desc">Four toolbar tools kept in this browser and not saved to the workbook . Sparklines draw inline line/bar/win-loss trends from a source range with alt text. A slicer binds a column header and a filter value to show a subset of rows (&quot;Showing N of M rows&quot;), with All and Clear. Goal Seek takes a set cell…</div></td>
+  <td><span class="state partial">Partial</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state gap">Gap</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="parity" data-state="shipped" data-tag="interop" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Import workbook</div><div class="desc">Toolbar Import accepts .xlsx , .xls and .ods and opens the imported workbook</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="gap" data-state="partial" data-tag="interop" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Functions and calculation (local)</div><div class="desc">The Function wizard and calculation settings workspace adds a local formula engine. Financial (PMT, IPMT, PPMT, FV, PV, RATE, NPER, NPV, IRR, MIRR, XIRR, XNPV, SLN, SYD, DB, DDB, EFFECT, NOMINAL), date (NETWORKDAYS/INTL, WORKDAY/INTL, EOMONTH, EDATE, YEARFRAC, WEEKNUM, ISOWEEKNUM, DATEDIF), statistical…</div></td>
+  <td><span class="state partial">Partial</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state gap">Gap</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="parity" data-state="partial" data-tag="ai" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Data connectivity and refresh</div><div class="desc">The Data connectivity and refresh workspace models reproducible workbook feeds over a deterministic local simulation. A connector gallery covers CSV/TSV URL, REST/JSON with pagination, PostgreSQL/MySQL (stored as a vault:// credential reference, never a value), Drive file and Google Sheets import, with a…</div></td>
+  <td><span class="state partial">Partial</span></td>
+  <td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="gap" data-state="partial" data-tag="core" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Ingest review</div><div class="desc">The ingest review workspace turns an unstructured source into a reviewable grid over a deterministic in-browser parse fixture. It previews the parsed grid with table-structure tags (repeated headers, subtotals, merged cells), maps columns to text/number/date/currency and offers a bank-statement profile…</div></td>
+  <td><span class="state partial">Partial</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state gap">Gap</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Delete a chart</div><div class="desc">Charts panel shows a delete button per chart, addressed by worksheet and chart id</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Edit a chart</div><div class="desc">Double-click a chart to change its type (bar/line/pie), title or source range in place; the edit rewrites the stored chart, re-resolves the range and keeps its position</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Move / resize a chart</div><div class="desc">Drag the chart body to move it or the bottom-right handle to resize; the position is persisted per chart</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="parity" data-state="shipped" data-tag="enterprise" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Guardrail refusals and viewport reads</div><div class="desc">When the server refuses a cell edit (for example at the 1,000-cell recalculation cap), the previous value is restored in the grid and the formula bar, the server&#x27;s message is shown as a toast and announced through a connected role=&quot;status&quot; aria-live=&quot;polite&quot; region, and the refused edit never…</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Formulas</div><div class="desc">Around 170 worksheet functions are implemented server-side, including the Microsoft 365 dynamic-array family. A representative sample:</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="parity" data-state="shipped" data-tag="enterprise" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Formula auditing</div><div class="desc">The toolbar&#x27;s formula-auditing button opens a local-only panel with seven tabs: Trace , Evaluate , Watch , Errors , Circular refs , Formula text and Dependency map . It builds a precedent/dependent graph over in-memory cells with cycle detection, and a bounded local evaluator that handles nested…</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="parity" data-state="shipped" data-tag="interop" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">CSV</div><div class="desc">Available Exported values are unformatted</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">TSV</div><div class="desc">Available</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">JSON</div><div class="desc">Available Internal document shape</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="gap" data-state="partial" data-tag="interop" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">.xlsx</div><div class="desc">Partial Values, formulas, number format codes, cell styles, merged cells, column widths, row heights, frozen panes, hidden rows/columns, defined names, per-sheet protection, tables, autofilter, hyperlinks, images, data validation, conditional formatting (with font/fill fidelity), rich-text runs…</div></td>
+  <td><span class="state partial">Partial</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state gap">Gap</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">.xls / .xlsb</div><div class="desc">Cell values, typed cells and formulas are read via calamine; styles, merges, charts and layout are not (BIFF reader exposes values/formulas only).</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Markdown</div><div class="desc">Available</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="parity" data-state="shipped" data-tag="interop" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">PDF</div><div class="desc">Real PDF 1.4 export — one page set per worksheet, repeated header row, application/pdf content type</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="parity" data-state="shipped" data-tag="interop" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">ODS</div><div class="desc">Complete ODF package (stored mimetype , content.xml , manifest); the Export menu offers CSV, XLSX, Markdown, ODS, PDF, HTML and JSON</div></td>
+  <td><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/sheet.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/sheet.md">source ↗</a></td>
+</tr><tr data-app="sheet" data-pos="advantage" data-state="ga" data-tag="ai" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">AI assistant can operate it</div><div class="desc">The same agent that chats can open this app and act on it through typed app actions, with the result returned to the conversation.</div></td>
+  <td><span class="state ga">GA</span></td>
+  <td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td>
+  <td><span class="state advantage">Advantage</span></td>
+  <td><span class="evidence">—</span></td>
+</tr><tr data-app="sheet" data-pos="parity" data-state="ga" data-tag="enterprise" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Single sign-on and role-based access</div><div class="desc">Shared identity, roles, consent scopes and per-tenant isolation from the platform, not a separate account per app.</div></td>
+  <td><span class="state ga">GA</span></td>
+  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="state parity">Parity</span></td>
+  <td><span class="evidence">—</span></td>
+</tr><tr data-app="sheet" data-pos="advantage" data-state="ga" data-tag="sovereignty" data-cat="office" data-appstate="preview">
+  <td class="cap"><div class="name">Self-hosted or managed deployment</div><div class="desc">The whole suite — this app included — runs on your own infrastructure or as a managed service.</div></td>
+  <td><span class="state ga">GA</span></td>
+  <td class="cell-center"><span class="ico no" title="No">—</span></td><td class="cell-center"><span class="ico no" title="No">—</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td>
+  <td><span class="state advantage">Advantage</span></td>
+  <td><span class="evidence">—</span></td>
+</tr></tbody>
+</table>
+</div>
+    <div class="legend">
+      <span class="it"><span class="ico yes" title="Yes">✓</span> included</span>
+      <span class="it"><span class="ico partial" title="Partial">◐</span> limited by plan, region, storage or setup</span>
+      <span class="it"><span class="ico no" title="No">—</span> not part of the standard offering</span>
+      <span class="it"><span class="state advantage">Advantage</span> General Bots does more</span>
+      <span class="it"><span class="state parity">Parity</span> matches the best</span>
+      <span class="it"><span class="state gap">Gap</span> best product does more</span>
+    </div>
+    <div class="note"><strong>How to read this.</strong> General Bots rows are documented capabilities from the source tree (evidence link on every row). Competitor rows reflect publicly documented product capability at product level, not every plan, add-on or region; they were checked on 2026-12-03. Sheets is marked Preview in the General Bots support matrix. <a href="../methodology.html">Read the methodology</a>.</div>
+    <nav class="pager" aria-label="App navigation">
+      <a href="docs.html"><div class="dir">← Previous app</div><div class="nm">Docs</div></a>
+      <a class="next" href="slides.html"><div class="dir">Next app →</div><div class="nm">Slides</div></a>
+    </nav>
+  </div>
+</main><footer class="footer">
+  <div class="prism-line"></div>
+  <div class="footer-inner">
+    <div class="left">
+      <img src="../assets/gb-logo.png" alt="General Bots">
+      <span>Feature parity index · refreshed 2026-12-03 · built in Brazil</span>
+    </div>
+    <div class="links">
+      <a href="../methodology.html">Methodology</a>
+      <a href="../sources.html">Competitor sources</a>
+      <a href="https://generalbots.org" target="_blank" rel="noopener">generalbots.org</a>
+      <a href="https://github.com/generalbots/generalbots" target="_blank" rel="noopener">Source code (MIT)</a>
+      <a href="https://github.com/generalbots/features-website" target="_blank" rel="noopener">This repo</a>
+    </div>
+  </div>
+</footer>
+<script>window.__GBF__ = {root:"../", updated:"2026-12-03"};</script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

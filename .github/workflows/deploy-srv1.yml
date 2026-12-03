@@ -1,0 +1,68 @@
+name: Deploy features site to SRV1 proxy
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: features-srv1-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install sshpass
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq sshpass
+
+      - name: Package site
+        run: tar czf /tmp/gb7features.tar.gz -C site .
+
+      - name: Build remote deploy script
+        run: |
+          cat > /tmp/remote-deploy.sh <<'REMOTE'
+          #!/bin/bash
+          set -e
+          sudo incus file push /tmp/gb7features.tar.gz proxy/tmp/gb7features.tar.gz >/dev/null
+          sudo incus exec proxy -- bash -lc 'set -e
+            STAMP=$(date +%Y%m%d-%H%M%S)
+            DOC=/opt/gbo/data/websites/sites.pragmatismo.com.br/gb7features
+            S=/tmp/gb7features-stage
+            rm -rf "$S"; mkdir -p "$S"
+            tar xzf /tmp/gb7features.tar.gz -C "$S"
+            if [ -d "$DOC" ]; then cp -a "$DOC" "/tmp/gb7features.bak-$STAMP"; fi
+            rm -rf "$DOC"; mv "$S" "$DOC"
+            chown -R gbuser:gbuser "$DOC"
+            echo "DEPLOYED stamp=$STAMP files=$(find "$DOC" -type f | wc -l)"'
+          REMOTE
+          chmod +x /tmp/remote-deploy.sh
+
+      - name: Upload tarball and deploy script
+        env:
+          SRV1_HOST: ${{ secrets.SRV1_HOST }}
+          SRV1_USER: ${{ secrets.SRV1_USER }}
+          SRV1_PASS: ${{ secrets.SRV1_PASS }}
+        run: |
+          sshpass -p "$SRV1_PASS" scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+            /tmp/gb7features.tar.gz "$SRV1_USER@$SRV1_HOST:/tmp/gb7features.tar.gz"
+          sshpass -p "$SRV1_PASS" scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+            /tmp/remote-deploy.sh "$SRV1_USER@$SRV1_HOST:/tmp/remote-deploy.sh"
+
+      - name: Run deploy on SRV1
+        env:
+          SRV1_HOST: ${{ secrets.SRV1_HOST }}
+          SRV1_USER: ${{ secrets.SRV1_USER }}
+          SRV1_PASS: ${{ secrets.SRV1_PASS }}
+        run: |
+          sshpass -p "$SRV1_PASS" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+            "$SRV1_USER@$SRV1_HOST" "bash /tmp/remote-deploy.sh"
+
+      - name: Verify
+        run: |
+          base=https://sites.pragmatismo.com.br/gb7features
+          for path in / /apps/ /apps/chat.html /apps/sheet.html /methodology.html /sources.html /sitemap.xml /assets/styles.css /assets/app.js /lang/pt.json; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 "$base$path")
+            echo "$path -> $code"; test "$code" = "200"
+          done
+          curl -sf --max-time 30 "$base/" | grep -q "Every app. Every capability."
