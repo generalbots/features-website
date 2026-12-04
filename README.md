@@ -2,8 +2,10 @@
 
 A source-backed, app-by-app feature comparison for the **General Bots** suite.
 
-**Live site:** https://sites.pragmatismo.com.br/gb7features/
+**Live site:** https://features.generalbots.org/
 (also published from this repository through GitHub Pages)
+
+DNS: `*.generalbots.org` wildcard → `173.249.36.192`; Caddy site block and deploy notes in [`deploy/`](deploy/).
 
 ![Home, dark](docs/screenshot-home-dark.png)
 
@@ -100,8 +102,8 @@ Production is the proxy container on SRV1:
 /opt/gbo/data/websites/sites.pragmatismo.com.br/gb7features
 ```
 
-No Caddy change is needed — the existing `sites.pragmatismo.com.br` site block
-serves the directory. Publish `site/` there (see
+The host has its own `features.generalbots.org` Caddy site block, so future
+deploys only need to replace the directory. Publish `site/` there (see
 `.github/workflows/deploy-srv1.yml`; it uses the same `SRV1_*` secrets as the
 website repository). `site/` is also deployable to any static host or GitHub
 Pages.

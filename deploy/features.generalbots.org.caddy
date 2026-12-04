@@ -1,0 +1,17 @@
+# features.generalbots.org — standalone General Bots features & parity site.
+# Add this block to /opt/gbo/config/Caddyfile in the proxy container.
+# The running Caddy is /opt/gbo/bin/caddy (v2.10), never /usr/bin/caddy.
+features.generalbots.org {
+	import tls_config
+	root * /opt/gbo/data/websites/features.generalbots.org
+	file_server
+	try_files {path} {path}/ /index.html
+	@static {
+		path *.jpg *.jpeg *.png *.gif *.ico *.css *.js *.woff *.woff2 *.ttf *.eot *.svg *.webp *.avif
+	}
+	header @static Cache-Control "public, max-age=31536000, immutable"
+	encode zstd gzip
+}
+
+# Legacy path redirect, inside the existing sites.pragmatismo.com.br block:
+#   redir /gb7features* https://features.generalbots.org/ 301

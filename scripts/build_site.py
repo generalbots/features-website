@@ -19,7 +19,7 @@ SITE = ROOT / "site"
 DATA = json.loads((ROOT / "data/site.json").read_text())
 SOURCES = json.loads((ROOT / "data/competitor-sources.json").read_text())
 TODAY = DATA["updated"]
-ORIGIN = "https://sites.pragmatismo.com.br/gb7features"
+ORIGIN = "https://features.generalbots.org"
 GB_REPO = "https://github.com/generalbots/generalbots"
 
 def asset_ver(*names: str) -> str:
