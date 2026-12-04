@@ -3210,5 +3210,6 @@
  "botbook/src/07-user-interface/apps/weather.md": "botbook/src/07-user-interface/apps/weather.md",
  "botbook/src/07-user-interface/apps/calendar.md": "botbook/src/07-user-interface/apps/calendar.md",
  "botbook/src/07-user-interface/apps/database.md": "botbook/src/07-user-interface/apps/database.md",
- "botbook/src/07-user-interface/apps/designer.md": "botbook/src/07-user-interface/apps/designer.md"
+ "botbook/src/07-user-interface/apps/designer.md": "botbook/src/07-user-interface/apps/designer.md",
+ "Every page is available in ten languages: English, Portuguese, Spanish, French, German, Italian, Japanese, Simplified Chinese, Korean and Russian. The English edition is the source of truth: non-English pages are machine-translated from it and cached per locale, while technical names, product names and evidence links are preserved. Review the English wording when a translation matters commercially. The language switcher is in the header and the choice is remembered.": "Ogni pagina è disponibile in dieci lingue: inglese, portoghese, spagnolo, francese, tedesco, italiano, giapponese, cinese semplificato, coreano e russo. L'edizione inglese è la fonte della verità: le pagine non inglesi vengono tradotte automaticamente da essa e memorizzate nella cache per locale, mentre i nomi tecnici, i nomi dei prodotti e i collegamenti alle prove vengono preservati. Rivedi la formulazione inglese quando una traduzione è importante dal punto di vista commerciale. Il selettore della lingua è nell'intestazione e la scelta viene ricordata."
 }

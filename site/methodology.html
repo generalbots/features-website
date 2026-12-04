@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="Methodology — how the parity tables are built · General Bots">
 <meta name="twitter:description" content="How General Bots builds its feature parity tables: source extraction, app registry, competitor selection, status definitions, limitations and trademark policy.">
 <meta name="twitter:image" content="https://features.generalbots.org/assets/og.png?v=1">
-<link rel="stylesheet" href="assets/styles.css?v=dc2a688d39">
+<link rel="stylesheet" href="assets/styles.css?v=3e2861a784">
 <noscript><style>html.i18n-pending body{visibility:visible !important}</style></noscript>
 <script>
 (function(){try{var t=localStorage.getItem('gbf-theme')||'dark';document.documentElement.dataset.theme=t==='light'?'light':(t==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('gbf-lang')||'en';var seg=location.pathname.split('/');for(var i=0;i<seg.length;i++){if(['en','pt','es','fr','de','it','ja','zh-cn','ko','ru'].indexOf(seg[i])>=0){if(!q)l=seg[i];break;}}document.documentElement.dataset.lang=l;if(l!=='en')document.documentElement.classList.add('i18n-pending');document.documentElement.lang=(l==='pt'?'pt-BR':(l==='zh-cn'?'zh-CN':(l==='ja'?'ja':(l==='ko'?'ko':l))));}catch(e){}})();
@@ -120,7 +120,7 @@
     <p>This site reproduces no competitor copy, screenshots, logos or marketing text. Competitor names and product names are trademarks of their respective owners and are used nominatively, only to identify the product being compared. Descriptions are original summaries written for this site. General Bots itself is open source under the MIT license; the feature data is generated from that repository.</p>
 
     <h2 id="i18n">6. Languages</h2>
-    <p>The interface ships in ten languages: English, Portuguese, Spanish, French, German, Italian, Japanese, Simplified Chinese, Korean and Russian. The English edition is the validation edition: feature names, descriptions and evidence remain in English in every language until the English table is approved, so translations cannot drift from the source. The language switcher is in the header and the choice is remembered.</p>
+    <p>Every page is available in ten languages: English, Portuguese, Spanish, French, German, Italian, Japanese, Simplified Chinese, Korean and Russian. The English edition is the source of truth: non-English pages are machine-translated from it and cached per locale, while technical names, product names and evidence links are preserved. Review the English wording when a translation matters commercially. The language switcher is in the header and the choice is remembered.</p>
 
     <h2 id="design">7. Design system</h2>
     <p>The surface follows <code>DESIGN-SYSTEM.md</code> from the General Bots repository: the <code>--id-*</code> token language (orange accent <code>#F28C28</code>, 4px spacing scale, 12/20px radii, shared shadows, motion and focus ring), Fira Sans headings and Inter body text. The near-black paper, glass panels and prism edge follow generalbots.org. Light mode uses the design system's paper tone (<code>#FFF8F2</code>), not a generic white.</p>
@@ -150,6 +150,6 @@ python3 scripts/check_sources.py   # refresh the vendor source checks</pre>
   </div>
 </footer>
 <script>window.__GBF__ = {root:"", updated:"2026-12-03"};</script>
-<script src="assets/app.js?v=dc2a688d39" defer></script>
+<script src="assets/app.js?v=3e2861a784" defer></script>
 </body>
 </html>

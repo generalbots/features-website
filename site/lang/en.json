@@ -35,7 +35,7 @@
  "section.apps": "Pick an app",
  "section.appsHint": "Each app gets its own competitor line-up and table",
  "section.board": "General board",
- "i18n.notice": "Interface translated. Feature names and evidence are in English while the English edition is validated.",
+ "i18n.notice": "Machine-translated edition. The English page is the authoritative wording; technical names and evidence links are preserved.",
  "source.link": "source ↗",
  "shown": "shown",
  "showing": "Showing",

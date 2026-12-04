@@ -40,8 +40,9 @@ open-source repository.
   Japanese, Simplified Chinese, Korean and Russian. Locale paths (`/pt/`,
   `/ja/apps/chat.html`, …) redirect to the canonical `?lang=` URL in production
   and also work as static redirects on GitHub Pages. The English edition is the
-  validation edition; feature text and evidence stay in English until it is
-  approved.
+  source of truth; non-English content is machine-translated and cached per
+  locale (`data/i18n/content-<lang>.json`), with technical names and evidence
+  links preserved.
 - **White / dark theme**, responsive down to 360 px, reduced-motion and keyboard
   support, print styles.
 

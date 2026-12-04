@@ -35,7 +35,7 @@
  "section.apps": "Scegli un’app",
  "section.appsHint": "Ogni app ha il proprio confronto tra concorrenti e una tabella",
  "section.board": "Tabella generale",
- "i18n.notice": "Interfaccia tradotta. Nomi delle funzioni e prove restano in inglese finché l’edizione inglese non è validata.",
+ "i18n.notice": "Edizione tradotta automaticamente. La pagina inglese è la formulazione autorevole; nomi tecnici e link alle prove sono conservati.",
  "source.link": "fonte ↗",
  "shown": "mostrate",
  "showing": "Visualizzazione",

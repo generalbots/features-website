@@ -3210,5 +3210,6 @@
  "botbook/src/07-user-interface/apps/fraud.md": "botbook/src/07-user-interface/apps/fraud.md",
  "botbook/src/07-user-interface/apps/goals.md": "botbook/src/07-user-interface/apps/goals.md",
  "botbook/src/07-user-interface/apps/learn.md": "botbook/src/07-user-interface/apps/learn.md",
- "botbook/src/07-user-interface/apps/lists.md": "botbook/src/07-user-interface/apps/lists.md"
+ "botbook/src/07-user-interface/apps/lists.md": "botbook/src/07-user-interface/apps/lists.md",
+ "Every page is available in ten languages: English, Portuguese, Spanish, French, German, Italian, Japanese, Simplified Chinese, Korean and Russian. The English edition is the source of truth: non-English pages are machine-translated from it and cached per locale, while technical names, product names and evidence links are preserved. Review the English wording when a translation matters commercially. The language switcher is in the header and the choice is remembered.": "Каждая страница доступна на десяти языках: английском, португальском, испанском, французском, немецком, итальянском, японском, китайском (упрощенное письмо), корейском и русском. Английское издание является источником истины: страницы, не являющиеся английскими, переводятся из него машинным способом и кэшируются для каждой локали, при этом технические названия, названия продуктов и ссылки на доказательства сохраняются. Просмотрите английскую формулировку, если перевод имеет коммерческое значение. Переключатель языка есть в шапке и выбор запоминается."
 }

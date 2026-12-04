@@ -74,9 +74,9 @@ and ships plain HTML/CSS with no framework or CDN, which is what the proxy
 ## Multilingual
 
 The UI catalogues are `site/lang/<code>.json`; the header switch stores the
-choice and sets `<html lang>`. The English edition is the validation edition, so
-feature names, descriptions and evidence stay in English in every language until
-the English table is approved. A banner states this explicitly in non-English
-locales. Adding translated feature text later only requires a parallel
-`data/site.<lang>.json` and a lookup in `app.js`; the layout and filters do not
-change.
+choice and sets `<html lang>`. Page content — hero copy, app descriptions,
+feature names/descriptions, methodology and sources — is translated into the
+nine non-English locales by `scripts/translate_content.py` and cached in
+`data/i18n/content-<lang>.json`. The browser applies the dictionary by exact
+text-node match, including after table re-renders. English remains the source of
+truth; a banner says so in non-English locales.

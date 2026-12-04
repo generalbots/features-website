@@ -3210,5 +3210,6 @@
  "botbook/src/07-user-interface/apps/compliance.md": "botbook/src/07-user-interface/apps/compliance.md",
  "botbook/src/07-user-interface/apps/automations.md": "botbook/src/07-user-interface/apps/automations.md",
  "botbook/src/07-user-interface/apps/clock-widget.md": "botbook/src/07-user-interface/apps/clock-widget.md",
- "botbook/src/07-user-interface/apps/integrations.md": "botbook/src/07-user-interface/apps/integrations.md"
+ "botbook/src/07-user-interface/apps/integrations.md": "botbook/src/07-user-interface/apps/integrations.md",
+ "Every page is available in ten languages: English, Portuguese, Spanish, French, German, Italian, Japanese, Simplified Chinese, Korean and Russian. The English edition is the source of truth: non-English pages are machine-translated from it and cached per locale, while technical names, product names and evidence links are preserved. Review the English wording when a translation matters commercially. The language switcher is in the header and the choice is remembered.": "Chaque page est disponible en dix langues : anglais, portugais, espagnol, français, allemand, italien, japonais, chinois simplifié, coréen et russe. L'édition anglaise est la source de vérité : les pages non anglaises en sont traduites automatiquement et mises en cache par langue, tandis que les noms techniques, les noms de produits et les liens vers des preuves sont préservés. Révisez le libellé anglais lorsqu’une traduction est importante sur le plan commercial. Le sélecteur de langue se trouve dans l'en-tête et le choix est mémorisé."
 }
