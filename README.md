@@ -54,6 +54,7 @@ python3 scripts/extract_catalog.py   # registry + botbook -> data/catalog.json
 python3 scripts/build_data.py        # competitors + positions -> data/site.json
 python3 scripts/check_sources.py     # vendor pages -> data/competitor-sources.json
 python3 scripts/build_site.py        # -> site/
+python3 scripts/check_i18n.py        # 10 locale routes + catalogs
 ```
 
 Inputs are read from a checkout of
