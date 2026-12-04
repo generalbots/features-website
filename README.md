@@ -37,7 +37,9 @@ open-source repository.
 - **Sources** — every vendor product page used, with HTTP check result and page
   title recorded at check time.
 - **10 languages** — English, Portuguese, Spanish, French, German, Italian,
-  Japanese, Simplified Chinese, Korean and Russian. Locale paths (`/pt/`,
+  Japanese, Simplified Chinese, Korean and Russian. See
+  [`docs/TRANSLATIONS.md`](docs/TRANSLATIONS.md) for the translation/review
+  workflow. Locale paths (`/pt/`,
   `/ja/apps/chat.html`, …) redirect to the canonical `?lang=` URL in production
   and also work as static redirects on GitHub Pages. The English edition is the
   source of truth; non-English content is machine-translated and cached per
