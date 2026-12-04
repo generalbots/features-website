@@ -104,6 +104,8 @@
   }
 
   const initialLang = document.documentElement.dataset.lang || "en";
+  // Arriving through /pt/ or ?lang=pt must survive the next internal link.
+  try { localStorage.setItem("gbf-lang", initialLang); } catch (_) {}
   if (langSel) langSel.value = initialLang;
   loadLang(initialLang);
   langSel?.addEventListener("change", () => {
