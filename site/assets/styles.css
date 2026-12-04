@@ -145,6 +145,7 @@ html[data-theme="light"] {
                radial-gradient(50% 55% at 88% 8%, rgb(26 92 255 / .07), transparent 70%);
 }
 
+html.i18n-pending body { visibility: hidden !important; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 body {

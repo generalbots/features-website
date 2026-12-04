@@ -20,9 +20,10 @@
 <meta name="twitter:title" content="Monitoring — feature parity · General Bots">
 <meta name="twitter:description" content="Monitoring: System monitoring: health, resources, alerts and logs. Compare 7 documented capabilities with Datadog, Grafana, New Relic.">
 <meta name="twitter:image" content="https://features.generalbots.org/assets/og.png?v=1">
-<link rel="stylesheet" href="../assets/styles.css?v=001dd0719a">
+<link rel="stylesheet" href="../assets/styles.css?v=fdacc7f943">
+<noscript><style>html.i18n-pending body{visibility:visible !important}</style></noscript>
 <script>
-(function(){try{var t=localStorage.getItem('gbf-theme')||'dark';document.documentElement.dataset.theme=t==='light'?'light':(t==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('gbf-lang')||'en';var seg=location.pathname.split('/');for(var i=0;i<seg.length;i++){if(['en','pt','es','fr','de','it','ja','zh-cn','ko','ru'].indexOf(seg[i])>=0){if(!q)l=seg[i];break;}}document.documentElement.dataset.lang=l;document.documentElement.lang=(l==='pt'?'pt-BR':(l==='zh-cn'?'zh-CN':(l==='ja'?'ja':(l==='ko'?'ko':l))));}catch(e){}})();
+(function(){try{var t=localStorage.getItem('gbf-theme')||'dark';document.documentElement.dataset.theme=t==='light'?'light':(t==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('gbf-lang')||'en';var seg=location.pathname.split('/');for(var i=0;i<seg.length;i++){if(['en','pt','es','fr','de','it','ja','zh-cn','ko','ru'].indexOf(seg[i])>=0){if(!q)l=seg[i];break;}}document.documentElement.dataset.lang=l;if(l!=='en')document.documentElement.classList.add('i18n-pending');document.documentElement.lang=(l==='pt'?'pt-BR':(l==='zh-cn'?'zh-CN':(l==='ja'?'ja':(l==='ko'?'ko':l))));}catch(e){}})();
 </script>
 <script>window.__APP__ = {id:"monitoring", name:"Monitoring", rows:[{"n": "Live topology", "d": "Services, sessions, messages and response time as a live SVG topology.", "s": "shipped", "p": "parity", "t": "core", "e": "botui/ui/suite/monitoring/monitoring.html", "ps": ["yes", "yes", "yes"]}, {"n": "Grid view", "d": "The same deployment data as resource and service panels.", "s": "shipped", "p": "parity", "t": "core", "e": "botui/ui/suite/monitoring/monitoring.html", "ps": ["yes", "yes", "yes"]}, {"n": "Alerts and health", "d": "Health state and alert history for the deployment.", "s": "shipped", "p": "parity", "t": "core", "e": "botui/ui/suite/monitoring/alerts.html", "ps": ["yes", "yes", "yes"]}, {"n": "Logs", "d": "Log list with level filtering and a clear action.", "s": "shipped", "p": "parity", "t": "core", "e": "botserver/src/apps/registry/entries_extra.rs", "ps": ["yes", "yes", "yes"]}, {"n": "AI assistant can operate it", "d": "The same agent that chats can open this app and act on it through typed app actions, with the result returned to the conversation.", "s": "ga", "p": "advantage", "t": "ai", "e": "", "ps": ["partial", "partial", "partial"]}, {"n": "Single sign-on and role-based access", "d": "Shared identity, roles, consent scopes and per-tenant isolation from the platform, not a separate account per app.", "s": "ga", "p": "parity", "t": "enterprise", "e": "", "ps": ["yes", "partial", "yes"]}, {"n": "Self-hosted or managed deployment", "d": "The whole suite \u2014 this app included \u2014 runs on your own infrastructure or as a managed service.", "s": "ga", "p": "parity", "t": "sovereignty", "e": "", "ps": ["partial", "yes", "partial"]}]};</script>
 </head>
@@ -219,6 +220,6 @@
   </div>
 </footer>
 <script>window.__GBF__ = {root:"../", updated:"2026-12-03"};</script>
-<script src="../assets/app.js?v=001dd0719a" defer></script>
+<script src="../assets/app.js?v=fdacc7f943" defer></script>
 </body>
 </html>

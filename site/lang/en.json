@@ -56,5 +56,10 @@
  "app.partialWord": "partial / local-only",
  "app.capabilities": "capabilities",
  "app.competitors": "competitors",
- "app.sourceBacked": "source-backed"
+ "app.sourceBacked": "source-backed",
+ "table.showing": "Showing",
+ "table.of": "of",
+ "home.rowsAcross": "rows across every app",
+ "app.shown": "shown",
+ "filters.noteApp": "Filters apply to this app's capability table."
 }

@@ -33,7 +33,7 @@
  "stats.advantages": "Ventajas",
  "stats.gaps": "Brechas abiertas",
  "section.apps": "Elige una app",
- "section.appsHint": "Cada app tiene su propio line-up de competidores y tabla",
+ "section.appsHint": "Cada app tiene su propio comparativo de competidores y tabla",
  "section.board": "Tablero general",
  "i18n.notice": "Interfaz traducida. Los nombres de funciones y la evidencia permanecen en inglés mientras se valida la edición en inglés.",
  "source.link": "fuente ↗",
@@ -56,5 +56,10 @@
  "app.partialWord": "parcial / solo local",
  "app.capabilities": "capacidades",
  "app.competitors": "competidores",
- "app.sourceBacked": "con fuentes"
+ "app.sourceBacked": "con fuentes",
+ "table.showing": "Mostrando",
+ "table.of": "de",
+ "home.rowsAcross": "filas en todas las apps",
+ "app.shown": "mostradas",
+ "filters.noteApp": "Los filtros se aplican a la tabla de capacidades de esta app."
 }

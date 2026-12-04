@@ -117,8 +117,9 @@ def head(title: str, desc: str, root: str, path: str, extra: str = "") -> str:
 <meta name="twitter:description" content="{E(desc)}">
 <meta name="twitter:image" content="{ORIGIN}/assets/og.png?v=1">
 <link rel="stylesheet" href="{root}assets/styles.css?v={VER}">
+<noscript><style>html.i18n-pending body{{visibility:visible !important}}</style></noscript>
 <script>
-(function(){{try{{var t=localStorage.getItem('gbf-theme')||'dark';document.documentElement.dataset.theme=t==='light'?'light':(t==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('gbf-lang')||'en';var seg=location.pathname.split('/');for(var i=0;i<seg.length;i++){{if(['en','pt','es','fr','de','it','ja','zh-cn','ko','ru'].indexOf(seg[i])>=0){{if(!q)l=seg[i];break;}}}}document.documentElement.dataset.lang=l;document.documentElement.lang=(l==='pt'?'pt-BR':(l==='zh-cn'?'zh-CN':(l==='ja'?'ja':(l==='ko'?'ko':l))));}}catch(e){{}}}})();
+(function(){{try{{var t=localStorage.getItem('gbf-theme')||'dark';document.documentElement.dataset.theme=t==='light'?'light':(t==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('gbf-lang')||'en';var seg=location.pathname.split('/');for(var i=0;i<seg.length;i++){{if(['en','pt','es','fr','de','it','ja','zh-cn','ko','ru'].indexOf(seg[i])>=0){{if(!q)l=seg[i];break;}}}}document.documentElement.dataset.lang=l;if(l!=='en')document.documentElement.classList.add('i18n-pending');document.documentElement.lang=(l==='pt'?'pt-BR':(l==='zh-cn'?'zh-CN':(l==='ja'?'ja':(l==='ko'?'ko':l))));}}catch(e){{}}}})();
 </script>
 {extra}
 </head>
@@ -676,6 +677,11 @@ def main():
     (SITE / "404.html").write_text(not_found())
     for i, app in enumerate(APPS):
         (SITE / "apps" / f"{app['id']}.html").write_text(app_page(app, i))
+    # Full-content translation dictionaries (English is the source pages).
+    i18n = SITE / "i18n"
+    i18n.mkdir(exist_ok=True)
+    for src in (ROOT / "data" / "i18n").glob("content-*.json"):
+        shutil.copyfile(src, i18n / src.name)
     # Language-prefixed entry points. Production redirects these in Caddy;
     # these files make /pt/, /pt/apps/chat.html, ... work on GitHub Pages and
     # any plain static host too.

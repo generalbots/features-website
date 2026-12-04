@@ -31,6 +31,11 @@
   const langSel = $("#langSelect");
   const LANGS = ["en", "pt", "es", "fr", "de", "it", "ja", "zh-cn", "ko", "ru"];
   let catalog = {};
+  let content = {};
+  let langSeq = 0;
+  const textOriginals = new WeakMap();
+  const textLast = new WeakMap();
+  const attrOriginals = new WeakMap();
   const EN = {
     "nav.overview": "Overview", "nav.apps": "All apps", "nav.method": "Methodology",
     "filters.search": "Search capabilities, apps…", "filters.category": "Category",
@@ -57,6 +62,10 @@
     "app.capabilities": "capabilities",
     "app.competitors": "competitors",
     "app.sourceBacked": "source-backed",
+    "table.showing": "Showing",
+    "table.of": "of",
+    "home.rowsAcross": "rows across every app",
+    "app.shown": "shown",
     "table.capability": "Capability", "table.gb": "General Bots", "table.app": "App",
     "table.best": "Best of market", "table.position": "Position", "table.source": "Source",
     "table.more": "Show more capabilities",
@@ -71,23 +80,91 @@
   };
 
   async function loadLang(code) {
+    const seq = ++langSeq;
+    if (code !== "en") {
+      document.documentElement.classList.add("i18n-pending");
+      setTimeout(() => document.documentElement.classList.remove("i18n-pending"), 8000);
+    }
     if (code === "en") {
       catalog = {};
+      content = {};
       document.documentElement.dataset.lang = "en";
       document.documentElement.lang = "en";
       applyLang();
+      applyContent(document);
+      document.documentElement.classList.remove("i18n-pending");
       return;
     }
+    let nextCatalog = {};
     try {
       const r = await fetch(`${root}lang/${code}.json`, { cache: "no-cache" });
-      if (!r.ok) throw new Error(r.status);
-      catalog = await r.json();
-    } catch (_) {
-      catalog = {};
-    }
+      if (r.ok) nextCatalog = await r.json();
+    } catch (_) {}
+    let nextContent = {};
+    try {
+      const r = await fetch(`${root}i18n/content-${code}.json`, { cache: "no-cache" });
+      if (r.ok) nextContent = await r.json();
+    } catch (_) {}
+    if (seq !== langSeq) return;
+    catalog = nextCatalog;
+    content = nextContent;
     document.documentElement.dataset.lang = code;
     document.documentElement.lang = code === "pt" ? "pt-BR" : (code === "zh-cn" ? "zh-CN" : code);
     applyLang();
+    applyContent(document);
+    document.documentElement.classList.remove("i18n-pending");
+  }
+
+  function applyContent(scope) {
+    const dict = content || {};
+    const tr = (k, fallback) => (catalog && catalog[k]) || fallback;
+    const dynamic = (v) => {
+      let out = v;
+      out = out.replace(/^(\s*)Showing (\d[\d,]*) of (\d[\d,]*)(\s*)$/,
+        (m, a, b, c, d) => `${a}${tr("table.showing", "Showing")} ${b} ${tr("table.of", "of")} ${c}${d}`);
+      out = out.replace(/^(\s*)(\d[\d,]*) shown(\s*)$/,
+        (m, a, n, b) => `${a}${n} ${tr("app.shown", "shown")}${b}`);
+      out = out.replace(/^(\s*)(\d[\d,]*) rows across every app(\s*)$/,
+        (m, a, n, b) => `${a}${n} ${tr("home.rowsAcross", "rows across every app")}${b}`);
+      return out;
+    };
+    const rootNode = scope || document;
+    const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const el = node.parentElement;
+      if (!el || el.closest("script,style,svg,noscript")) continue;
+      const current = node.nodeValue;
+      let orig = textOriginals.get(node);
+      const last = textLast.get(node);
+      if (orig === undefined || (last !== undefined && current !== last)) {
+        orig = current;
+        textOriginals.set(node, current);
+      }
+      const key = orig.trim();
+      const dynamicKey = /^(Showing \d[\d,]* of \d[\d,]*|\d[\d,]* shown|\d[\d,]* rows across every app)$/.test(key);
+      let value = dynamicKey ? dynamic(key) : dict[key];
+      if (value == null) value = dynamic(key);
+      const rendered = value == null ? orig : orig.replace(key, value);
+      node.nodeValue = rendered;
+      textLast.set(node, rendered);
+    }
+    (rootNode.querySelectorAll ? rootNode.querySelectorAll("[placeholder],[title],[aria-label]") : []).forEach((el) => {
+      const saved = attrOriginals.get(el) || {};
+      let changed = false;
+      for (const attr of ["placeholder", "title", "aria-label"]) {
+        const current = el.getAttribute(attr);
+        if (current == null || !current.trim()) continue;
+        if (!(attr in saved)) saved[attr] = current;
+        if (attr === "title" && /(botbook\/|botserver\/|\.md$)/.test(saved[attr])) continue;
+        const key = saved[attr].trim();
+        const value = dict[key];
+        if (value != null) { el.setAttribute(attr, saved[attr].replace(key, value)); changed = true; }
+        else el.setAttribute(attr, saved[attr]);
+      }
+      if (changed) attrOriginals.set(el, saved);
+      else attrOriginals.set(el, saved);
+    });
   }
 
   function applyLang() {
@@ -208,6 +285,8 @@
       empty.hidden = list.length > 0;
       $("#boardWrap").style.display = list.length ? "" : "none";
       filterCards();
+      applyContent(rowsEl);
+      if (countEl) applyContent(countEl);
     }
 
     more?.addEventListener("click", () => { shown += PAGE; render(false); });
@@ -295,6 +374,8 @@
   <td>${source(r.e)}</td>
 </tr>`).join("");
       if (count) count.textContent = `${list.length} shown`;
+      applyContent(appRows);
+      if (count) applyContent(count);
     };
     $$("[data-pos-filter]").forEach((b) => b.addEventListener("click", () => {
       pos = b.dataset.posFilter;

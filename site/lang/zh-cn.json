@@ -33,7 +33,7 @@
  "stats.advantages": "优势项",
  "stats.gaps": "未解决差距",
  "section.apps": "选择应用",
- "section.appsHint": "每个应用都有独立的竞品阵容和表格",
+ "section.appsHint": "每个应用都有独立的竞品对比和表格",
  "section.board": "总览表",
  "i18n.notice": "界面已翻译。在英文版验证期间，功能名称和证据仍以英文显示。",
  "source.link": "来源 ↗",
@@ -56,5 +56,10 @@
  "app.partialWord": "部分 / 仅本地",
  "app.capabilities": "功能",
  "app.competitors": "竞品",
- "app.sourceBacked": "有来源"
+ "app.sourceBacked": "有来源",
+ "table.showing": "显示",
+ "table.of": "共",
+ "home.rowsAcross": "所有应用中的条目",
+ "app.shown": "已显示",
+ "filters.noteApp": "筛选适用于此应用的功能表。"
 }

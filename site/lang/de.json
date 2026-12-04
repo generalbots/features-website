@@ -33,7 +33,7 @@
  "stats.advantages": "Vorteile",
  "stats.gaps": "Offene Lücken",
  "section.apps": "App wählen",
- "section.appsHint": "Jede App erhält ein eigenes Wettbewerber-Line-up und eine Tabelle",
+ "section.appsHint": "Jede App hat ihren eigenen Wettbewerbsvergleich und ihre Tabelle",
  "section.board": "Gesamtboard",
  "i18n.notice": "Oberfläche übersetzt. Funktionsnamen und Belege bleiben auf Englisch, bis die englische Ausgabe validiert ist.",
  "source.link": "Quelle ↗",
@@ -56,5 +56,10 @@
  "app.partialWord": "teilweise / nur lokal",
  "app.capabilities": "Funktionen",
  "app.competitors": "Wettbewerber",
- "app.sourceBacked": "quellenbasiert"
+ "app.sourceBacked": "quellenbasiert",
+ "table.showing": "Anzeige",
+ "table.of": "von",
+ "home.rowsAcross": "Zeilen über alle Apps",
+ "app.shown": "angezeigt",
+ "filters.noteApp": "Filter gelten für die Funktionstabelle dieser App."
 }

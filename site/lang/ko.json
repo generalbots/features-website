@@ -33,7 +33,7 @@
  "stats.advantages": "우위 항목",
  "stats.gaps": "미해결 격차",
  "section.apps": "앱 선택",
- "section.appsHint": "각 앱에는 자체 경쟁 라인업과 표가 있습니다",
+ "section.appsHint": "각 앱에는 자체 경쟁사 비교와 표가 있습니다",
  "section.board": "전체 보드",
  "i18n.notice": "인터페이스가 번역되었습니다. 영어판 검증 중에는 기능 이름과 근거가 영어로 표시됩니다.",
  "source.link": "출처 ↗",
@@ -56,5 +56,10 @@
  "app.partialWord": "부분 / 로컬 전용",
  "app.capabilities": "기능",
  "app.competitors": "경쟁사",
- "app.sourceBacked": "출처 기반"
+ "app.sourceBacked": "출처 기반",
+ "table.showing": "표시",
+ "table.of": "중",
+ "home.rowsAcross": "모든 앱의 행",
+ "app.shown": "표시",
+ "filters.noteApp": "필터는 이 앱의 기능 표에 적용됩니다."
 }
