@@ -12,6 +12,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -117,7 +118,7 @@ def head(title: str, desc: str, root: str, path: str, extra: str = "") -> str:
 <meta name="twitter:image" content="{ORIGIN}/assets/og.png?v=1">
 <link rel="stylesheet" href="{root}assets/styles.css?v={VER}">
 <script>
-(function(){{try{{var t=localStorage.getItem('gbf-theme')||'dark';document.documentElement.dataset.theme=t==='light'?'light':(t==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('gbf-lang')||'en';document.documentElement.dataset.lang=l;document.documentElement.lang=(l==='pt'?'pt-BR':(l==='zh-cn'?'zh-CN':(l==='ja'?'ja':(l==='ko'?'ko':l))));}}catch(e){{}}}})();
+(function(){{try{{var t=localStorage.getItem('gbf-theme')||'dark';document.documentElement.dataset.theme=t==='light'?'light':(t==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('gbf-lang')||'en';var seg=location.pathname.split('/');for(var i=0;i<seg.length;i++){{if(['en','pt','es','fr','de','it','ja','zh-cn','ko','ru'].indexOf(seg[i])>=0){{if(!q)l=seg[i];break;}}}}document.documentElement.dataset.lang=l;document.documentElement.lang=(l==='pt'?'pt-BR':(l==='zh-cn'?'zh-CN':(l==='ja'?'ja':(l==='ko'?'ko':l))));}}catch(e){{}}}})();
 </script>
 {extra}
 </head>
@@ -650,6 +651,17 @@ def not_found() -> str:
 </div></main>''' + footer(root)
 
 
+def locale_redirect(url: str, code: str) -> str:
+    return ('<!DOCTYPE html>\n<html lang="' + code + '">\n<head>\n'
+            '<meta charset="utf-8">\n<meta name="robots" content="noindex">\n'
+            '<meta http-equiv="refresh" content="0; url=' + url + '">\n'
+            '<link rel="canonical" href="' + ORIGIN + '/?lang=' + code + '">\n'
+            '<title>General Bots features</title>\n'
+            '<script>location.replace(' + json.dumps(url) + ')</script>\n'
+            '</head>\n<body><p>Redirecting to <a href="' + url + '">' + url +
+            '</a>…</p></body>\n</html>\n')
+
+
 def main():
     # clean generated html only, keep assets/lang
     for p in SITE.glob("*.html"):
@@ -664,6 +676,22 @@ def main():
     (SITE / "404.html").write_text(not_found())
     for i, app in enumerate(APPS):
         (SITE / "apps" / f"{app['id']}.html").write_text(app_page(app, i))
+    # Language-prefixed entry points. Production redirects these in Caddy;
+    # these files make /pt/, /pt/apps/chat.html, ... work on GitHub Pages and
+    # any plain static host too.
+    for code, _label in LANGS:
+        d = SITE / code
+        if d.exists():
+            shutil.rmtree(d)
+        (d / "apps").mkdir(parents=True)
+        (d / "index.html").write_text(locale_redirect(f"../?lang={code}", code))
+        for page in ("methodology.html", "sources.html"):
+            (d / page).write_text(locale_redirect(f"../{page}?lang={code}", code))
+        (d / "apps" / "index.html").write_text(
+            locale_redirect(f"../../apps/index.html?lang={code}", code))
+        for app in APPS:
+            (d / "apps" / f"{app['id']}.html").write_text(
+                locale_redirect(f"../../apps/{app['id']}.html?lang={code}", code))
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path, pri in [("", "1.0"), ("apps/", "0.9"), ("methodology.html", "0.8"),

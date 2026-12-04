@@ -37,7 +37,9 @@ open-source repository.
 - **Sources** — every vendor product page used, with HTTP check result and page
   title recorded at check time.
 - **10 languages** — English, Portuguese, Spanish, French, German, Italian,
-  Japanese, Simplified Chinese, Korean and Russian. The English edition is the
+  Japanese, Simplified Chinese, Korean and Russian. Locale paths (`/pt/`,
+  `/ja/apps/chat.html`, …) redirect to the canonical `?lang=` URL in production
+  and also work as static redirects on GitHub Pages. The English edition is the
   validation edition; feature text and evidence stay in English until it is
   approved.
 - **White / dark theme**, responsive down to 360 px, reduced-motion and keyboard

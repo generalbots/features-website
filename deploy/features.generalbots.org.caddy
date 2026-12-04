@@ -3,6 +3,11 @@
 # The running Caddy is /opt/gbo/bin/caddy (v2.10), never /usr/bin/caddy.
 features.generalbots.org {
 	import tls_config
+	# Locale paths are real URLs: /pt/ -> /?lang=pt, /pt/apps/chat.html -> /apps/chat.html?lang=pt
+	@localeRoot path_regexp localeRoot ^/(en|pt|es|fr|de|it|ja|zh-cn|ko|ru)/?$
+	redir @localeRoot /?lang={re.localeRoot.1} 301
+	@localePath path_regexp localePath ^/(en|pt|es|fr|de|it|ja|zh-cn|ko|ru)(/.*)$
+	redir @localePath {re.localePath.2}?lang={re.localePath.1} 301
 	root * /opt/gbo/data/websites/features.generalbots.org
 	file_server
 	try_files {path} {path}/ /index.html
