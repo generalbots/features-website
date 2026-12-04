@@ -44,3 +44,14 @@ Do not use `/usr/bin/caddy` (2.6) — the running binary is
 `sites.pragmatismo.com.br/gb7features` directory is no longer served; that URL
 301s to the new host. The 30 Nov 2026 edition is also served from
 `/archive/2026-11-30.html`.
+
+## One source of truth
+
+Keep `/opt/gbo/conf/config` symlinked to `/opt/gbo/config/Caddyfile`:
+
+```bash
+ln -sfn /opt/gbo/config/Caddyfile /opt/gbo/conf/config
+```
+
+botserver's reload path resolves `conf/config`; the symlink prevents the two
+files from drifting and dropping this host block on the next reload.
