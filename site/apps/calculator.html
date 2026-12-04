@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="Calculator — feature parity · General Bots">
 <meta name="twitter:description" content="Calculator: Basic and scientific calculator with unit conversion and history. Compare 6 documented capabilities with Windows, Apple Clock, Google Clock.">
 <meta name="twitter:image" content="https://features.generalbots.org/assets/og.png?v=1">
-<link rel="stylesheet" href="../assets/styles.css?v=2f56762efd">
+<link rel="stylesheet" href="../assets/styles.css?v=65b737ad24">
 <script>
 (function(){try{var t=localStorage.getItem('gbf-theme')||'dark';document.documentElement.dataset.theme=t==='light'?'light':(t==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('gbf-lang')||'en';var seg=location.pathname.split('/');for(var i=0;i<seg.length;i++){if(['en','pt','es','fr','de','it','ja','zh-cn','ko','ru'].indexOf(seg[i])>=0){if(!q)l=seg[i];break;}}document.documentElement.dataset.lang=l;document.documentElement.lang=(l==='pt'?'pt-BR':(l==='zh-cn'?'zh-CN':(l==='ja'?'ja':(l==='ko'?'ko':l))));}catch(e){}})();
 </script>
@@ -81,21 +81,21 @@
           <p class="app-lede">Basic and scientific calculator with unit conversion and history.</p>
           <div class="app-meta">
             <span class="badge ga"><span class="dot"></span>GA</span>
-            <span class="badge">6 capabilities</span>
-            <span class="badge">3 competitors</span>
-            <span class="badge" title="Documented in the General Bots source tree">source-backed</span>
+            <span class="badge">6 <span data-i18n="app.capabilities">capabilities</span></span>
+            <span class="badge">3 <span data-i18n="app.competitors">competitors</span></span>
+            <span class="badge" title="Documented in the General Bots source tree" data-i18n="app.sourceBacked">source-backed</span>
           </div>
         </div>
         <div class="app-side">
-          <div class="score-card"><div class="k">Parity picture</div><div class="v">2 <span style="color:var(--accent-text)">advantage</span> · 4 parity</div>
-            <div class="s">0 gaps · 0 partial / local-only</div></div>
-          <div class="score-card"><div class="k">Compared with</div><div class="v" style="font-size:15px;line-height:1.5">Windows · Apple Clock · Google Clock</div>
+          <div class="score-card"><div class="k" data-i18n="app.parityPicture">Parity picture</div><div class="v">2 <span style="color:var(--accent-text)" data-i18n="app.adv">advantage</span> · 4 <span data-i18n="app.parityWord">parity</span></div>
+            <div class="s">0 <span data-i18n="app.gapWord">gaps</span> · 0 <span data-i18n="app.partialWord">partial / local-only</span></div></div>
+          <div class="score-card"><div class="k" data-i18n="app.comparedWith">Compared with</div><div class="v" style="font-size:15px;line-height:1.5">Windows · Apple Clock · Google Clock</div>
             <div class="s">Best products for this kind of app, based on publicly documented capability.</div></div>
         </div>
       </div>
     </section>
 
-    <div class="section-head"><h2>Line-up</h2><span class="hint">General Bots and the best product in this category</span><span class="line"></span></div>
+    <div class="section-head"><h2 data-i18n="app.lineup">Line-up</h2><span class="hint">General Bots and the best product in this category</span><span class="line"></span></div>
     <div class="lineup"><div class="who gb">
       <div class="top"><span class="mark">GB</span><div><div class="nm">General Bots</div><div class="vd">This edition</div></div></div>
       <div class="type">Open-source · self-hosted</div>
@@ -121,16 +121,16 @@
       <div class="sub" style="margin-top:4px"><a href="https://play.google.com/store/apps/details?id=com.google.android.deskclock" target="_blank" rel="noopener nofollow">official page ↗</a></div>
     </div></div>
 
-    <div class="section-head"><h2>Capability table</h2><span class="hint">6 documented rows</span><span class="line"></span></div>
+    <div class="section-head"><h2 data-i18n="app.capabilityTable">Capability table</h2><span class="hint">6 <span data-i18n="app.documentedRows">documented rows</span></span><span class="line"></span></div>
     <div class="toolbar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
       <div class="seg" role="group" aria-label="Filter by position">
-        <button data-pos-filter="all" aria-pressed="true">All</button>
-        <button data-pos-filter="advantage" aria-pressed="false">Advantage</button>
-        <button data-pos-filter="parity" aria-pressed="false">Parity</button>
-        <button data-pos-filter="gap" aria-pressed="false">Gap</button>
-        <button data-pos-filter="partial" aria-pressed="false">Partial</button>
+        <button data-pos-filter="all" aria-pressed="true" data-i18n="filter.all">All</button>
+        <button data-pos-filter="advantage" aria-pressed="false" data-i18n="filter.advantage">Advantage</button>
+        <button data-pos-filter="parity" aria-pressed="false" data-i18n="filter.parity">Parity</button>
+        <button data-pos-filter="gap" aria-pressed="false" data-i18n="filter.gap">Gap</button>
+        <button data-pos-filter="partial" aria-pressed="false" data-i18n="filter.partial">Partial</button>
       </div>
-      <div class="search-wrap" style="max-width:280px;flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><input class="search-input" id="appQ" type="search" placeholder="Filter this app…" aria-label="Filter this app"></div>
+      <div class="search-wrap" style="max-width:280px;flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><input class="search-input" id="appQ" type="search" placeholder="Filter this app…" aria-label="Filter this app" data-i18n-placeholder="app.filterPlaceholder"></div>
       <span class="result-count" id="appCount">6 shown</span>
     </div>
     <div class="table-wrap">
@@ -190,10 +190,10 @@
       <span class="it"><span class="state parity">Parity</span> matches the best</span>
       <span class="it"><span class="state gap">Gap</span> best product does more</span>
     </div>
-    <div class="note"><strong>How to read this.</strong> General Bots rows are documented capabilities from the source tree (evidence link on every row). Competitor rows reflect publicly documented product capability at product level, not every plan, add-on or region; they were checked on 2026-12-03. Calculator is marked GA in the General Bots support matrix. <a href="../methodology.html">Read the methodology</a>.</div>
+    <div class="note"><strong data-i18n="app.howToRead">How to read this.</strong> General Bots rows are documented capabilities from the source tree (evidence link on every row). Competitor rows reflect publicly documented product capability at product level, not every plan, add-on or region; they were checked on 2026-12-03. Calculator is marked GA in the General Bots support matrix. <a href="../methodology.html" data-i18n="app.readMethod">Read the methodology</a>.</div>
     <nav class="pager" aria-label="App navigation">
-      <a href="store.html"><div class="dir">← Previous app</div><div class="nm">App Store</div></a>
-      <a class="next" href="clock-widget.html"><div class="dir">Next app →</div><div class="nm">Clock Widget</div></a>
+      <a href="store.html"><div class="dir" data-i18n="app.prev">← Previous app</div><div class="nm">App Store</div></a>
+      <a class="next" href="clock-widget.html"><div class="dir" data-i18n="app.next">Next app →</div><div class="nm">Clock Widget</div></a>
     </nav>
   </div>
 </main><footer class="footer">
@@ -213,6 +213,6 @@
   </div>
 </footer>
 <script>window.__GBF__ = {root:"../", updated:"2026-12-03"};</script>
-<script src="../assets/app.js?v=2f56762efd" defer></script>
+<script src="../assets/app.js?v=65b737ad24" defer></script>
 </body>
 </html>

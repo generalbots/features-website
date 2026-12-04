@@ -369,33 +369,33 @@ def app_page(app: dict, idx: int) -> str:
           <p class="app-lede">{E(app['description'])}</p>
           <div class="app-meta">
             <span class="badge {esc(app['status'])}"><span class="dot"></span>{E(state_label(app['status']))}</span>
-            <span class="badge">{s['total']} capabilities</span>
-            <span class="badge">{len(comps)} competitors</span>
-            <span class="badge" title="Documented in the General Bots source tree">source-backed</span>
+            <span class="badge">{s['total']} <span data-i18n="app.capabilities">capabilities</span></span>
+            <span class="badge">{len(comps)} <span data-i18n="app.competitors">competitors</span></span>
+            <span class="badge" title="Documented in the General Bots source tree" data-i18n="app.sourceBacked">source-backed</span>
           </div>
         </div>
         <div class="app-side">
-          <div class="score-card"><div class="k">Parity picture</div><div class="v">{s['advantages']} <span style="color:var(--accent-text)">advantage</span> · {s['parity']} parity</div>
-            <div class="s">{s['gaps']} gap{s['gaps'] != 1 and 's' or ''} · {s['partial']} partial / local-only</div></div>
-          <div class="score-card"><div class="k">Compared with</div><div class="v" style="font-size:15px;line-height:1.5">{E(' · '.join(c['name'] for c in comps))}</div>
+          <div class="score-card"><div class="k" data-i18n="app.parityPicture">Parity picture</div><div class="v">{s['advantages']} <span style="color:var(--accent-text)" data-i18n="app.adv">advantage</span> · {s['parity']} <span data-i18n="app.parityWord">parity</span></div>
+            <div class="s">{s['gaps']} <span data-i18n="app.gapWord">gaps</span> · {s['partial']} <span data-i18n="app.partialWord">partial / local-only</span></div></div>
+          <div class="score-card"><div class="k" data-i18n="app.comparedWith">Compared with</div><div class="v" style="font-size:15px;line-height:1.5">{E(' · '.join(c['name'] for c in comps))}</div>
             <div class="s">Best products for this kind of app, based on publicly documented capability.</div></div>
         </div>
       </div>
     </section>
 
-    <div class="section-head"><h2>Line-up</h2><span class="hint">General Bots and the best product in this category</span><span class="line"></span></div>
+    <div class="section-head"><h2 data-i18n="app.lineup">Line-up</h2><span class="hint">General Bots and the best product in this category</span><span class="line"></span></div>
     <div class="lineup">{''.join(who)}</div>
 
-    <div class="section-head"><h2>Capability table</h2><span class="hint">{s['total']} documented rows</span><span class="line"></span></div>
+    <div class="section-head"><h2 data-i18n="app.capabilityTable">Capability table</h2><span class="hint">{s['total']} <span data-i18n="app.documentedRows">documented rows</span></span><span class="line"></span></div>
     <div class="toolbar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
       <div class="seg" role="group" aria-label="Filter by position">
-        <button data-pos-filter="all" aria-pressed="true">All</button>
-        <button data-pos-filter="advantage" aria-pressed="false">Advantage</button>
-        <button data-pos-filter="parity" aria-pressed="false">Parity</button>
-        <button data-pos-filter="gap" aria-pressed="false">Gap</button>
-        <button data-pos-filter="partial" aria-pressed="false">Partial</button>
+        <button data-pos-filter="all" aria-pressed="true" data-i18n="filter.all">All</button>
+        <button data-pos-filter="advantage" aria-pressed="false" data-i18n="filter.advantage">Advantage</button>
+        <button data-pos-filter="parity" aria-pressed="false" data-i18n="filter.parity">Parity</button>
+        <button data-pos-filter="gap" aria-pressed="false" data-i18n="filter.gap">Gap</button>
+        <button data-pos-filter="partial" aria-pressed="false" data-i18n="filter.partial">Partial</button>
       </div>
-      <div class="search-wrap" style="max-width:280px;flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><input class="search-input" id="appQ" type="search" placeholder="Filter this app…" aria-label="Filter this app"></div>
+      <div class="search-wrap" style="max-width:280px;flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><input class="search-input" id="appQ" type="search" placeholder="Filter this app…" aria-label="Filter this app" data-i18n-placeholder="app.filterPlaceholder"></div>
       <span class="result-count" id="appCount">{s['total']} shown</span>
     </div>
     {feature_table(rows, comps=comps)}
@@ -407,10 +407,10 @@ def app_page(app: dict, idx: int) -> str:
       <span class="it">{state_pill('parity')} matches the best</span>
       <span class="it">{state_pill('gap')} best product does more</span>
     </div>
-    <div class="note"><strong>How to read this.</strong> General Bots rows are documented capabilities from the source tree (evidence link on every row). Competitor rows reflect publicly documented product capability at product level, not every plan, add-on or region; they were checked on {E(TODAY)}. {E(app['name'])} is marked {E(state_label(app['status']))} in the General Bots support matrix. <a href="../methodology.html">Read the methodology</a>.</div>
+    <div class="note"><strong data-i18n="app.howToRead">How to read this.</strong> General Bots rows are documented capabilities from the source tree (evidence link on every row). Competitor rows reflect publicly documented product capability at product level, not every plan, add-on or region; they were checked on {E(TODAY)}. {E(app['name'])} is marked {E(state_label(app['status']))} in the General Bots support matrix. <a href="../methodology.html" data-i18n="app.readMethod">Read the methodology</a>.</div>
     <nav class="pager" aria-label="App navigation">
-      <a href="{esc(prev_app['id'])}.html"><div class="dir">← Previous app</div><div class="nm">{E(prev_app['name'])}</div></a>
-      <a class="next" href="{esc(next_app['id'])}.html"><div class="dir">Next app →</div><div class="nm">{E(next_app['name'])}</div></a>
+      <a href="{esc(prev_app['id'])}.html"><div class="dir" data-i18n="app.prev">← Previous app</div><div class="nm">{E(prev_app['name'])}</div></a>
+      <a class="next" href="{esc(next_app['id'])}.html"><div class="dir" data-i18n="app.next">Next app →</div><div class="nm">{E(next_app['name'])}</div></a>
     </nav>
   </div>
 </main>''' + footer(root)
