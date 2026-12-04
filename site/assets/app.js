@@ -133,7 +133,7 @@
     let node;
     while ((node = walker.nextNode())) {
       const el = node.parentElement;
-      if (!el || el.closest("script,style,svg,noscript")) continue;
+      if (!el || el.closest("script,style,svg,noscript,code,pre,kbd,samp,[data-i18n]")) continue;
       const current = node.nodeValue;
       let orig = textOriginals.get(node);
       const last = textLast.get(node);
@@ -150,6 +150,7 @@
       textLast.set(node, rendered);
     }
     (rootNode.querySelectorAll ? rootNode.querySelectorAll("[placeholder],[title],[aria-label]") : []).forEach((el) => {
+      if (el.hasAttribute("data-i18n-placeholder")) return;
       const saved = attrOriginals.get(el) || {};
       let changed = false;
       for (const attr of ["placeholder", "title", "aria-label"]) {

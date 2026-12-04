@@ -61,5 +61,9 @@
  "table.of": "中",
  "home.rowsAcross": "すべてのアプリの行",
  "app.shown": "表示",
- "filters.noteApp": "フィルターはこのアプリの機能テーブルに適用されます。"
+ "filters.noteApp": "フィルターはこのアプリの機能テーブルに適用されます。",
+ "method.titleA": "根拠のある",
+ "method.titleB": "主張。",
+ "sources.titleA": "すべての列に",
+ "sources.titleB": "根拠があります。"
 }

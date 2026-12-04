@@ -61,5 +61,9 @@
  "table.of": "de",
  "home.rowsAcross": "linhas em todos os apps",
  "app.shown": "exibidos",
- "filters.noteApp": "Os filtros se aplicam à tabela de capacidades deste app."
+ "filters.noteApp": "Os filtros se aplicam à tabela de capacidades deste app.",
+ "method.titleA": "Afirmações com uma",
+ "method.titleB": "fonte.",
+ "sources.titleA": "Cada coluna tem um",
+ "sources.titleB": "recibo."
 }

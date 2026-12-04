@@ -61,5 +61,9 @@
  "table.of": "共",
  "home.rowsAcross": "所有应用中的条目",
  "app.shown": "已显示",
- "filters.noteApp": "筛选适用于此应用的功能表。"
+ "filters.noteApp": "筛选适用于此应用的功能表。",
+ "method.titleA": "有来源的",
+ "method.titleB": "论断。",
+ "sources.titleA": "每一列都有",
+ "sources.titleB": "依据。"
 }

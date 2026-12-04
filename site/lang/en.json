@@ -61,5 +61,9 @@
  "table.of": "of",
  "home.rowsAcross": "rows across every app",
  "app.shown": "shown",
- "filters.noteApp": "Filters apply to this app's capability table."
+ "filters.noteApp": "Filters apply to this app's capability table.",
+ "method.titleA": "Claims with a",
+ "method.titleB": "source line.",
+ "sources.titleA": "Every column has a",
+ "sources.titleB": "receipt."
 }

@@ -61,5 +61,9 @@
  "table.of": "중",
  "home.rowsAcross": "모든 앱의 행",
  "app.shown": "표시",
- "filters.noteApp": "필터는 이 앱의 기능 표에 적용됩니다."
+ "filters.noteApp": "필터는 이 앱의 기능 표에 적용됩니다.",
+ "method.titleA": "출처가 있는",
+ "method.titleB": "주장.",
+ "sources.titleA": "모든 열에는",
+ "sources.titleB": "근거가 있습니다."
 }

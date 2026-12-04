@@ -61,5 +61,9 @@
  "table.of": "di",
  "home.rowsAcross": "righe in tutte le app",
  "app.shown": "mostrate",
- "filters.noteApp": "I filtri si applicano alla tabella delle capacità di questa app."
+ "filters.noteApp": "I filtri si applicano alla tabella delle capacità di questa app.",
+ "method.titleA": "Affermazioni con una",
+ "method.titleB": "fonte.",
+ "sources.titleA": "Ogni colonna ha una",
+ "sources.titleB": "ricevuta."
 }

@@ -61,5 +61,9 @@
  "table.of": "von",
  "home.rowsAcross": "Zeilen über alle Apps",
  "app.shown": "angezeigt",
- "filters.noteApp": "Filter gelten für die Funktionstabelle dieser App."
+ "filters.noteApp": "Filter gelten für die Funktionstabelle dieser App.",
+ "method.titleA": "Aussagen mit einem",
+ "method.titleB": "Quellenbeleg.",
+ "sources.titleA": "Jede Spalte hat einen",
+ "sources.titleB": "Beleg."
 }

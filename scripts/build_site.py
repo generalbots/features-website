@@ -537,7 +537,7 @@ def methodology_page() -> str:
     <div class="breadcrumb"><a href="index.html">Overview</a><span class="sep">/</span><span>Methodology</span></div>
     <section class="hero">
       <p class="eyebrow"><span class="dot"></span>Methodology</p>
-      <h1>Claims with a <span class="prism-text">source line.</span></h1>
+      <h1><span data-i18n="method.titleA">Claims with a</span> <span class="prism-text" data-i18n="method.titleB">source line.</span></h1>
       <p class="lede">This site is a parity map, not a scoreboard built from marketing pages. General Bots capabilities are extracted from the product's own registry and documentation; competitor capabilities are a conservative reading of their public product pages, checked on {E(TODAY)}.</p>
     </section>
 
@@ -626,7 +626,7 @@ def sources_page() -> str:
   <div class="main">
     <section class="hero">
       <p class="eyebrow"><span class="dot"></span>Evidence · {SOURCES['reachable']}/{SOURCES['total']} reachable</p>
-      <h1>Every column has a <span class="prism-text">receipt.</span></h1>
+      <h1><span data-i18n="sources.titleA">Every column has a</span> <span class="prism-text" data-i18n="sources.titleB">receipt.</span></h1>
       <p class="lede">These are the official vendor product pages used to place each competitor column. We record the HTTP result and page title at check time, link the source, and never reproduce vendor copy, screenshots or logos.</p>
     </section>
     <div class="table-wrap">
