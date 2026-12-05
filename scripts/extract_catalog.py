@@ -11,12 +11,13 @@ Output: data/catalog.json
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 
 from extra_features import EXTRA
 
-GB = Path("/home/rodriguez/src/generalbots")
+GB = Path(os.environ.get("GB_ROOT", "/home/rodriguez/src/generalbots"))
 REG = GB / "botserver/src/apps/registry"
 DOCS = GB / "botbook/src/07-user-interface/apps"
 OUT = Path(__file__).resolve().parent.parent / "data/catalog.json"

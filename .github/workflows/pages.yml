@@ -15,7 +15,45 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout features site
+        uses: actions/checkout@v4
+
+      - name: Checkout General Bots source
+        uses: actions/checkout@v4
+        with:
+          repository: generalbots/generalbots
+          path: _generalbots
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild catalog and site from source
+        env:
+          GB_ROOT: ${{ github.workspace }}/_generalbots
+        run: |
+          python3 scripts/extract_catalog.py
+          python3 scripts/build_data.py
+          python3 scripts/build_site.py
+          python3 scripts/check_i18n.py
+
+      - name: Check internal links and anchors
+        run: python3 scripts/check_site.py
+
+      - name: Fail when committed data or site drift from source
+        run: |
+          if ! git diff --exit-code -- data site; then
+            echo "::error::Generated data/site is out of date. Run the four scripts locally and commit the result."
+            git diff --stat -- data site
+            exit 1
+          fi
+
   deploy:
+    needs: verify
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

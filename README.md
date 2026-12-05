@@ -58,10 +58,28 @@ python3 scripts/build_data.py        # competitors + positions -> data/site.json
 python3 scripts/check_sources.py     # vendor pages -> data/competitor-sources.json
 python3 scripts/build_site.py        # -> site/
 python3 scripts/check_i18n.py        # 10 locale routes + catalogs
+python3 scripts/check_site.py        # internal links and anchors
 ```
 
+## CI and deploy
+
+Every path to production runs the same verification: rebuild from
+`generalbots/generalbots` `main`, check i18n, check internal links and anchors,
+and fail if the committed `data/` or `site/` differs from the rebuild.
+
+| Workflow | Trigger | What it does |
+|---|---|---|
+| `ci.yml` | pull request, manual | verify only |
+| `deploy-srv1.yml` | push to `main`, manual | verify → deploy to the `proxy` container → curl the live URLs |
+| `pages.yml` | push to `main`, manual | verify → GitHub Pages mirror |
+
+The SRV1 deploy needs the `SRV1_HOST`, `SRV1_USER` and `SRV1_PASS` secrets.
+A push that changes generated output without committing the rebuild fails
+before anything is deployed.
+
 Inputs are read from a checkout of
-[`generalbots/generalbots`](https://github.com/generalbots/generalbots):
+[`generalbots/generalbots`](https://github.com/generalbots/generalbots)
+(set `GB_ROOT` to its path; CI clones it into `_generalbots`):
 
 - `botserver/src/apps/registry/entries*.rs` — the app registry served at
   `/api/apps/catalog` (id, title, category, description, icon).
