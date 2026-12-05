@@ -155,13 +155,16 @@ def footer(root: str) -> str:
     <div class="left">
       <img src="{root}assets/gb-logo.png" alt="General Bots">
       <span>Feature parity index · refreshed {E(TODAY)} · built in Brazil</span>
+      <span class="tagline-it">Ogni app. Ogni capacità. Fianco a fianco.</span>
     </div>
     <div class="links">
       <a href="{root}methodology.html">Methodology</a>
       <a href="{root}sources.html">Competitor sources</a>
       <a href="https://generalbots.org" target="_blank" rel="noopener">generalbots.org</a>
+      <a href="https://generalbots.org/privacy/" target="_blank" rel="noopener">Privacy</a>
+      <a href="https://generalbots.org/terms/" target="_blank" rel="noopener">Terms</a>
+      <a href="https://generalbots.org/magazine/" target="_blank" rel="noopener">Magazine</a>
       <a href="{GB_REPO}" target="_blank" rel="noopener">Source code (MIT)</a>
-      <a href="https://github.com/generalbots/features-website" target="_blank" rel="noopener">This repo</a>
     </div>
   </div>
 </footer>
@@ -175,6 +178,8 @@ def translation_banner() -> str:
     return ('<div class="translation-banner" role="status">'
             '<span>🌐</span><span data-i18n="i18n.notice">Interface translated. '
             'Feature names and evidence are in English while the English edition is validated.</span>'
+            '<button type="button" class="banner-close" data-close-banner '
+            'aria-label="Dismiss translation notice" title="Dismiss">×</button>'
             '</div>')
 
 
@@ -189,7 +194,7 @@ def app_card(app: dict, root: str) -> str:
     color = app.get("color") or "#f28c28"
     return f'''<a class="app-card" href="{root}apps/{esc(app['id'])}.html"
    data-id="{esc(app['id'])}" data-name="{esc(app['name'].lower())}" data-cat="{esc(app['category'])}"
-   data-state="{esc(app['status'])}" style="--app-color:{esc(color)}">
+   data-state="{esc(app['status'])}" data-edition="{esc(app.get('edition','standard'))}" style="--app-color:{esc(color)}">
   <div class="app-card-top">
     <span class="app-icon">{svg_icon(app['icon'])}</span>
     <div>
@@ -241,7 +246,8 @@ def filters(include_apps=True) -> str:
       <summary>Apps</summary>
       <div class="filter-list app-filter-list">{app_html}</div>
     </details>''' if include_apps else ""
-    return f'''<div class="rail-panel" id="railPanel">
+    return f'''{pane_toggle("rail", "rail")}
+<div class="rail-panel" id="railPanel">
   <div class="search-wrap">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
     <input class="search-input" id="q" type="search" placeholder="Search capabilities, apps…" aria-label="Search capabilities and apps" data-i18n-placeholder="filters.search">
@@ -261,6 +267,7 @@ def filters(include_apps=True) -> str:
 def row_payload(app, f):
     return {
         "a": app["id"], "an": app["name"], "c": app["category"], "cs": app["status"],
+        "ed": app.get("edition", "standard"),
         "n": f["name"], "d": f["description"], "s": f["status"], "p": f["position"],
         "t": f.get("tag", "core"), "e": f.get("evidence", ""),
         "b": max(f["positions"]) if f.get("positions") else "no",
@@ -307,7 +314,7 @@ def app_row(app: dict, f: dict, comps: list[dict] | None = None, show_app=True) 
     src = f.get("evidence", "")
     ev = (f'<a class="evidence" href="{GB_REPO}/blob/main/{esc(src)}" target="_blank" rel="noopener" '
           f'title="{esc(src)}">source ↗</a>') if src else '<span class="evidence">—</span>'
-    return f'''<tr data-app="{esc(app['id'])}" data-pos="{esc(f['position'])}" data-state="{esc(f['status'])}" data-tag="{esc(f.get('tag','core'))}" data-cat="{esc(app['category'])}" data-appstate="{esc(app['status'])}">
+    return f'''<tr data-app="{esc(app['id'])}" data-edition="{esc(app.get('edition','standard'))}" data-pos="{esc(f['position'])}" data-state="{esc(f['status'])}" data-tag="{esc(f.get('tag','core'))}" data-cat="{esc(app['category'])}" data-appstate="{esc(app['status'])}">
   <td class="cap">{appref}<div class="name">{E(f['name'])}</div><div class="desc">{E(f['description'])}</div></td>
   <td>{state_pill(f['status'])}</td>
   {comp_cells}
@@ -370,6 +377,7 @@ def app_page(app: dict, idx: int) -> str:
           <p class="app-lede">{E(app['description'])}</p>
           <div class="app-meta">
             <span class="badge {esc(app['status'])}"><span class="dot"></span>{E(state_label(app['status']))}</span>
+            <span class="badge" title="Product edition">{E(app.get('edition','standard').title())} edition</span>
             <span class="badge">{s['total']} <span data-i18n="app.capabilities">capabilities</span></span>
             <span class="badge">{len(comps)} <span data-i18n="app.competitors">competitors</span></span>
             <span class="badge" title="Documented in the General Bots source tree" data-i18n="app.sourceBacked">source-backed</span>
@@ -384,10 +392,20 @@ def app_page(app: dict, idx: int) -> str:
       </div>
     </section>
 
-    <div class="section-head"><h2 data-i18n="app.lineup">Line-up</h2><span class="hint">General Bots and the best product in this category</span><span class="line"></span></div>
-    <div class="lineup">{''.join(who)}</div>
-
-    <div class="section-head"><h2 data-i18n="app.capabilityTable">Capability table</h2><span class="hint">{s['total']} <span data-i18n="app.documentedRows">documented rows</span></span><span class="line"></span></div>
+    <section class="workspace workspace-app" aria-label="Line-up and capability table">
+      <div class="pane pane-cards" id="paneCards">
+        <div class="pane-head">
+          <div><h2 data-i18n="app.lineup">Line-up</h2><span class="hint">General Bots and the best product in this category</span></div>
+          {pane_toggle("cards", "paneCards")}
+        </div>
+        <div class="pane-body"><div class="lineup">{''.join(who)}</div></div>
+      </div>
+      <div class="pane pane-table" id="paneTable">
+        <div class="pane-head">
+          <div><h2 data-i18n="app.capabilityTable">Capability table</h2><span class="hint">{s['total']} <span data-i18n="app.documentedRows">documented rows</span></span></div>
+          {pane_toggle("table", "paneTable")}
+        </div>
+        <div class="pane-body">
     <div class="toolbar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
       <div class="seg" role="group" aria-label="Filter by position">
         <button data-pos-filter="all" aria-pressed="true" data-i18n="filter.all">All</button>
@@ -409,12 +427,54 @@ def app_page(app: dict, idx: int) -> str:
       <span class="it">{state_pill('gap')} best product does more</span>
     </div>
     <div class="note"><strong data-i18n="app.howToRead">How to read this.</strong> General Bots rows are documented capabilities from the source tree (evidence link on every row). Competitor rows reflect publicly documented product capability at product level, not every plan, add-on or region; they were checked on {E(TODAY)}. {E(app['name'])} is marked {E(state_label(app['status']))} in the General Bots support matrix. <a href="../methodology.html" data-i18n="app.readMethod">Read the methodology</a>.</div>
+        </div>
+      </div>
+    </section>
     <nav class="pager" aria-label="App navigation">
       <a href="{esc(prev_app['id'])}.html"><div class="dir" data-i18n="app.prev">← Previous app</div><div class="nm">{E(prev_app['name'])}</div></a>
       <a class="next" href="{esc(next_app['id'])}.html"><div class="dir" data-i18n="app.next">Next app →</div><div class="nm">{E(next_app['name'])}</div></a>
     </nav>
   </div>
 </main>''' + footer(root)
+
+
+def pane_toggle(key: str, target: str) -> str:
+    return (f'<button class="pane-toggle" type="button" data-pane-toggle="{key}" '
+            f'aria-expanded="true" aria-controls="{target}" title="Collapse panel">'
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            '<path d="m6 9 6 6 6-6"/></svg>'
+            f'<span class="sr-only">Collapse panel</span></button>')
+
+
+def edition_switch() -> str:
+    lite = [a for a in APPS if a.get("edition") == "lite"]
+    lite_rows = sum(a["stats"]["total"] for a in lite)
+    return f'''<div class="edition-switch" role="group" aria-label="Product edition">
+  <button class="edition-option" type="button" data-edition="lite" aria-pressed="false">
+    <span class="ed-top"><span class="ed-name">Lite</span><span class="ed-badge">Desktop</span></span>
+    <span class="ed-meta">{len(lite)} apps · {lite_rows} capabilities</span>
+    <span class="ed-desc">Chat, Drive and core settings on one machine.</span>
+  </button>
+  <button class="edition-option" type="button" data-edition="standard" aria-pressed="true">
+    <span class="ed-top"><span class="ed-name">Standard</span><span class="ed-badge">Cloud / self-hosted</span></span>
+    <span class="ed-meta">{len(APPS)} apps · {TOTALS["features"]:,} capabilities</span>
+    <span class="ed-desc">The complete suite, every app and every category.</span>
+  </button>
+</div>'''
+
+
+def edition_modal() -> str:
+    return f'''<div class="edition-modal" id="editionModal" hidden>
+  <div class="edition-dialog" role="dialog" aria-modal="true" aria-labelledby="editionTitle">
+    <button type="button" class="edition-close" data-edition-close aria-label="Close edition chooser" title="Close">×</button>
+    <p class="eyebrow"><span class="dot"></span>Choose what you want to see</p>
+    <h2 id="editionTitle">Lite or Standard?</h2>
+    <p class="edition-lede">Filter the whole site by the product edition. Change it at any time; closing this window keeps your choice and it will not open again.</p>
+    {edition_switch()}
+    <p class="edition-foot">Lite is Chat, Drive and core settings on one machine. Standard is the complete suite.</p>
+  </div>
+</div>'''
 
 
 def index_page() -> str:
@@ -430,7 +490,7 @@ def index_page() -> str:
     adv, par, gap = TOTALS["advantages"], TOTALS["parity"], TOTALS["gaps"]
     return head("General Bots — features & parity, app by app",
                 f"A living map of {TOTALS['apps']} General Bots apps and {TOTALS['features']} documented capabilities, compared with the best product in each category. Source-backed, self-hosted, open source.",
-                root, "", extra) + topbar(root, "home") + f'''
+                root, "", extra) + topbar(root, "home") + edition_modal() + f'''
 <main class="shell" id="main">
   <aside class="rail" id="rail" aria-label="Filters">{translation_banner()}{filters()}</aside>
   <div class="main">
@@ -438,6 +498,7 @@ def index_page() -> str:
       <p class="eyebrow"><span class="dot"></span>Feature parity · GB7 · refreshed {E(TODAY)}</p>
       <h1>Every app. Every capability. <span class="prism-text">Side by side.</span></h1>
       <p class="lede">A living map of the General Bots suite: what each app does today, what the best product in that category does, and exactly where the parity stands. Every General Bots row links to the source that proves it.</p>
+      {edition_switch()}
       <div class="hero-actions">
         <a class="btn primary" href="#board">Explore the board {svg_icon('<path d="M12 5v14M5 12l7 7 7-7"/>')}</a>
         <a class="btn" href="apps/index.html">Browse all {TOTALS['apps']} apps</a>
@@ -451,10 +512,20 @@ def index_page() -> str:
       </div>
     </section>
 
-    <div class="section-head"><h2 data-i18n="section.apps">Pick an app</h2><span class="hint" data-i18n="section.appsHint">Each app gets its own competitor line-up and table</span><span class="line"></span></div>
-    <div class="app-grid" id="appGrid">{cards}</div>
-
-    <div class="section-head" id="board"><h2 data-i18n="section.board">General board</h2><span class="hint"><span id="resultTotal">{len(rows):,}</span> rows across every app</span><span class="line"></span></div>
+    <section class="workspace" aria-label="Apps and capability board">
+      <div class="pane pane-cards" id="paneCards">
+        <div class="pane-head">
+          <div><h2 data-i18n="section.apps">Pick an app</h2><span class="hint" data-i18n="section.appsHint">Each app gets its own competitor line-up and table</span></div>
+          {pane_toggle("cards", "paneCards")}
+        </div>
+        <div class="pane-body"><div class="app-grid" id="appGrid">{cards}</div></div>
+      </div>
+      <div class="pane pane-table" id="paneTable">
+        <div class="pane-head">
+          <div><h2 id="board" data-i18n="section.board">General board</h2><span class="hint"><span id="resultTotal">{len(rows):,}</span> rows across every app</span></div>
+          {pane_toggle("table", "paneTable")}
+        </div>
+        <div class="pane-body">
     <div class="table-toolbar">
       <div class="seg" role="group" aria-label="Filter by position">
         <button data-pos-filter="all" aria-pressed="true" data-i18n="filter.all">All</button>
@@ -480,6 +551,9 @@ def index_page() -> str:
     </div>
     <div class="empty" id="emptyState" hidden><strong>No capabilities match these filters.</strong>Try clearing one filter group or the search box.</div>
     <div class="note"><strong>What “best of market” means.</strong> For each app we pick the strongest products for that specific kind of work — an assistant for chat, an office suite for documents, a vertical SaaS for CRM — and compare the capability, not the marketing. <a href="methodology.html">Methodology, sources and limitations</a>. Competitor names are trademarks of their owners and are used only for factual comparison.</div>
+        </div>
+      </div>
+    </section>
   </div>
 </main>''' + footer(root)
 
@@ -494,7 +568,7 @@ def apps_index_page() -> str:
         by_cat.append('<div class="app-grid wide">' + "".join(app_card(a, root) for a in subset) + '</div>')
     return head("All apps — General Bots feature parity",
                 f"All {TOTALS['apps']} General Bots apps mapped capability by capability, with the best competitor in each category.",
-                root, "apps/index.html") + topbar(root, "apps") + f'''
+                root, "apps/index.html") + topbar(root, "apps") + edition_modal() + f'''
 <main class="shell" id="main">
   <aside class="rail" id="rail" aria-label="Filters">{translation_banner()}{filters(include_apps=False)}</aside>
   <div class="main">
@@ -502,6 +576,7 @@ def apps_index_page() -> str:
       <p class="eyebrow"><span class="dot"></span>{TOTALS['apps']} apps · {TOTALS['features']} capabilities</p>
       <h1>One suite.<br><span class="prism-text">Every kind of work.</span></h1>
       <p class="lede">Browse the whole General Bots product surface. Each card opens a source-backed capability table with the strongest competitors for that app's category.</p>
+      {edition_switch()}
       <div class="hero-actions"><a class="btn primary" href="../index.html#board">Open the general board</a><a class="btn" href="../methodology.html">Methodology</a></div>
     </section>
     {''.join(by_cat)}

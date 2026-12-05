@@ -232,6 +232,79 @@
 </tr>`;
   }
 
+  /* ---------------- edition switch ---------------- */
+  const ED_KEY = "gbf-edition";
+  function currentEdition() {
+    try { return localStorage.getItem(ED_KEY) === "lite" ? "lite" : "standard"; }
+    catch (e) { return "standard"; }
+  }
+  function paintEdition(ed) {
+    $$(".edition-option").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.edition === ed)));
+  }
+  function filterCardsByEdition(ed) {
+    $$(".app-card").forEach((card) => {
+      if (ed === "lite" && card.dataset.edition !== "lite") card.style.display = "none";
+    });
+  }
+  paintEdition(currentEdition());
+  filterCardsByEdition(currentEdition());
+
+  /* first visit: choose an edition; the large X closes it for good */
+  const editionModal = $("#editionModal");
+  if (editionModal) {
+    let seen = false;
+    try { seen = localStorage.getItem("gbf-edition-seen") === "1"; } catch (e) { seen = false; }
+    if (!seen) {
+      editionModal.hidden = false;
+      document.body.classList.add("modal-open");
+    }
+    function closeEdition() {
+      editionModal.hidden = true;
+      document.body.classList.remove("modal-open");
+      try { localStorage.setItem("gbf-edition-seen", "1"); } catch (e) { /* ignore */ }
+    }
+    $$("[data-edition-close]").forEach((b) => b.addEventListener("click", closeEdition));
+    $$(".edition-option").forEach((b) => b.addEventListener("click", () => {
+      if (!editionModal.hidden) closeEdition();
+    }));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !editionModal.hidden) closeEdition();
+    });
+  }
+
+  /* ---------------- collapsible panels ---------------- */
+  $$("[data-pane-toggle]").forEach((btn) => {
+    const key = btn.dataset.paneToggle;
+    const pane = key === "rail" ? $("#rail") : btn.closest(".pane");
+    if (!pane) return;
+    const store = `gbf-pane-${key}`;
+    let closed = false;
+    try { closed = localStorage.getItem(store) === "1"; } catch (e) { closed = false; }
+    function apply() {
+      pane.classList.toggle("is-collapsed", closed);
+      if (key === "rail") $(".shell")?.classList.toggle("rail-collapsed", closed);
+      btn.setAttribute("aria-expanded", String(!closed));
+    }
+    apply();
+    btn.addEventListener("click", () => {
+      closed = !closed;
+      try { localStorage.setItem(store, closed ? "1" : "0"); } catch (e) { /* private mode */ }
+      apply();
+    });
+  });
+
+  /* ---------------- dismissible translation banner ---------------- */
+  try {
+    if (localStorage.getItem("gbf-i18n-dismissed") === "1") {
+      $$(".translation-banner").forEach((b) => { b.hidden = true; });
+    }
+  } catch (e) { /* ignore */ }
+  $$("[data-close-banner]").forEach((btn) => btn.addEventListener("click", () => {
+    const banner = btn.closest(".translation-banner");
+    if (banner) banner.hidden = true;
+    try { localStorage.setItem("gbf-i18n-dismissed", "1"); } catch (e) { /* ignore */ }
+  }));
+
   /* ---------------- general board ---------------- */
   const rowsEl = $("#rows");
   const rowsData = window.__ROWS__;
@@ -239,7 +312,7 @@
     const PAGE = 80;
     let shown = PAGE;
     let state = { q: "", cat: new Set(), appstate: new Set(), pos: new Set(),
-                  tag: new Set(), app: new Set() };
+                  tag: new Set(), app: new Set(), edition: currentEdition() };
 
     const counts = { cat: {}, appstate: {}, pos: {}, tag: {} };
     rowsData.forEach((r) => {
@@ -257,6 +330,7 @@
     const filtered = () => {
       const q = state.q.toLowerCase();
       return rowsData.filter((r) => {
+        if (state.edition === "lite" && r.ed !== "lite") return false;
         if (state.cat.size && !state.cat.has(r.c)) return false;
         if (state.appstate.size && !state.appstate.has(r.cs)) return false;
         if (state.pos.size) {
@@ -326,7 +400,7 @@
       timer = setTimeout(() => { state.q = e.target.value.trim(); render(); }, 120);
     });
     $("#resetFilters")?.addEventListener("click", () => {
-      state = { q: "", cat: new Set(), appstate: new Set(), pos: new Set(), tag: new Set(), app: new Set() };
+      state = { q: "", cat: new Set(), appstate: new Set(), pos: new Set(), tag: new Set(), app: new Set(), edition: currentEdition() };
       $$("#railPanel input[type=checkbox]").forEach((i) => { i.checked = false; });
       const q = $("#q"); if (q) q.value = "";
       syncSeg();
@@ -336,6 +410,7 @@
     function filterCards() {
       $$("#appGrid .app-card").forEach((card) => {
         let ok = true;
+        if (state.edition === "lite" && card.dataset.edition !== "lite") ok = false;
         if (state.cat.size && !state.cat.has(card.dataset.cat)) ok = false;
         if (state.appstate.size && !state.appstate.has(card.dataset.state)) ok = false;
         if (state.app.size && !state.app.has(card.dataset.id)) ok = false;
@@ -343,8 +418,27 @@
         card.style.display = ok ? "" : "none";
       });
     }
+    $$(".edition-option").forEach((b) => b.addEventListener("click", () => {
+      state.edition = b.dataset.edition === "lite" ? "lite" : "standard";
+      try { localStorage.setItem(ED_KEY, state.edition); } catch (e) { /* ignore */ }
+      paintEdition(state.edition);
+      render();
+    }));
+
     render();
     syncSeg();
+  }
+
+  /* edition switch on pages without the board (apps index) */
+  if (!rowsData) {
+    $$(".edition-option").forEach((b) => b.addEventListener("click", () => {
+      const ed = b.dataset.edition === "lite" ? "lite" : "standard";
+      try { localStorage.setItem(ED_KEY, ed); } catch (e) { /* ignore */ }
+      paintEdition(ed);
+      $$(".app-card").forEach((card) => {
+        card.style.display = (ed === "lite" && card.dataset.edition !== "lite") ? "none" : "";
+      });
+    }));
   }
 
   /* ---------------- per-app table ---------------- */

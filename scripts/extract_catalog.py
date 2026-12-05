@@ -79,6 +79,20 @@ PLATFORM_FEATURES = [
 ]
 
 
+def lite_edition_apps() -> set[str]:
+    """Apps shipped by the GB Lite / government desktop product file."""
+    cfg = GB / "botserver/.product.gblite"
+    try:
+        text = cfg.read_text()
+    except OSError:
+        return {"chat", "drive"}
+    for line in text.splitlines():
+        line = line.strip()
+        if line.startswith("apps="):
+            return {a.strip() for a in line.split("=", 1)[1].split(",") if a.strip()}
+    return {"chat", "drive"}
+
+
 def parse_registry():
     apps = {}
     for path in [REG / "entries.rs", REG / "entries_extra.rs"]:
@@ -297,10 +311,12 @@ def app_status(app_id: str) -> str:
 
 def main():
     registry = parse_registry()
+    lite = lite_edition_apps() | {"about", "settings"}
     catalog = []
     for app_id, app in registry.items():
         doc_name = DOC_ALIAS.get(app_id, f"{app_id}.md")
         doc = DOCS / doc_name
+        app["edition"] = "lite" if app_id in lite else "standard"
         feats = extract_features(doc, app)
         base = app_status(app_id)
         for f in feats:

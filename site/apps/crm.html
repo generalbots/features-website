@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="CRM — feature parity · General Bots">
 <meta name="twitter:description" content="CRM: Customer relationship management with pipeline and deals. Compare 8 documented capabilities with Salesforce, HubSpot, Pipedrive.">
 <meta name="twitter:image" content="https://features.generalbots.org/assets/og.png?v=1">
-<link rel="stylesheet" href="../assets/styles.css?v=3e2861a784">
+<link rel="stylesheet" href="../assets/styles.css?v=43aee27cc1">
 <noscript><style>html.i18n-pending body{visibility:visible !important}</style></noscript>
 <script>
 (function(){try{var t=localStorage.getItem('gbf-theme')||'dark';document.documentElement.dataset.theme=t==='light'?'light':(t==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('gbf-lang')||'en';var seg=location.pathname.split('/');for(var i=0;i<seg.length;i++){if(['en','pt','es','fr','de','it','ja','zh-cn','ko','ru'].indexOf(seg[i])>=0){if(!q)l=seg[i];break;}}document.documentElement.dataset.lang=l;if(l!=='en')document.documentElement.classList.add('i18n-pending');document.documentElement.lang=(l==='pt'?'pt-BR':(l==='zh-cn'?'zh-CN':(l==='ja'?'ja':(l==='ko'?'ko':l))));}catch(e){}})();
@@ -55,8 +55,9 @@
   </div>
 </header>
 <main class="shell" id="main">
-  <div class="rail" id="rail"><div class="translation-banner" role="status"><span>🌐</span><span data-i18n="i18n.notice">Interface translated. Feature names and evidence are in English while the English edition is validated.</span></div>
-    <div class="rail-panel" id="railPanel">
+  <div class="rail" id="rail"><div class="translation-banner" role="status"><span>🌐</span><span data-i18n="i18n.notice">Interface translated. Feature names and evidence are in English while the English edition is validated.</span><button type="button" class="banner-close" data-close-banner aria-label="Dismiss translation notice" title="Dismiss">×</button></div>
+    <button class="pane-toggle" type="button" data-pane-toggle="rail" aria-expanded="true" aria-controls="rail" title="Collapse panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="sr-only">Collapse panel</span></button>
+<div class="rail-panel" id="railPanel">
   <div class="search-wrap">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
     <input class="search-input" id="q" type="search" placeholder="Search capabilities, apps…" aria-label="Search capabilities and apps" data-i18n-placeholder="filters.search">
@@ -82,6 +83,7 @@
           <p class="app-lede">Customer relationship management with pipeline and deals.</p>
           <div class="app-meta">
             <span class="badge preview"><span class="dot"></span>Preview</span>
+            <span class="badge" title="Product edition">Standard edition</span>
             <span class="badge">8 <span data-i18n="app.capabilities">capabilities</span></span>
             <span class="badge">3 <span data-i18n="app.competitors">competitors</span></span>
             <span class="badge" title="Documented in the General Bots source tree" data-i18n="app.sourceBacked">source-backed</span>
@@ -96,8 +98,13 @@
       </div>
     </section>
 
-    <div class="section-head"><h2 data-i18n="app.lineup">Line-up</h2><span class="hint">General Bots and the best product in this category</span><span class="line"></span></div>
-    <div class="lineup"><div class="who gb">
+    <section class="workspace workspace-app" aria-label="Line-up and capability table">
+      <div class="pane pane-cards" id="paneCards">
+        <div class="pane-head">
+          <div><h2 data-i18n="app.lineup">Line-up</h2><span class="hint">General Bots and the best product in this category</span></div>
+          <button class="pane-toggle" type="button" data-pane-toggle="cards" aria-expanded="true" aria-controls="paneCards" title="Collapse panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="sr-only">Collapse panel</span></button>
+        </div>
+        <div class="pane-body"><div class="lineup"><div class="who gb">
       <div class="top"><span class="mark">GB</span><div><div class="nm">General Bots</div><div class="vd">This edition</div></div></div>
       <div class="type">Open-source · self-hosted</div>
       <div class="bar"><span class="a" style="width:25.0%"></span><span class="p" style="width:75.0%"></span><span class="g" style="width:0.0%"></span></div>
@@ -120,9 +127,14 @@
       <div class="bar"><span class="p" style="width:75.0%"></span><span class="g" style="width:25.0%"></span></div>
       <div class="sub"><span>6 matched</span><span>2 partial</span></div>
       <div class="sub" style="margin-top:4px"><a href="https://www.pipedrive.com/" target="_blank" rel="noopener nofollow">official page ↗</a></div>
-    </div></div>
-
-    <div class="section-head"><h2 data-i18n="app.capabilityTable">Capability table</h2><span class="hint">8 <span data-i18n="app.documentedRows">documented rows</span></span><span class="line"></span></div>
+    </div></div></div>
+      </div>
+      <div class="pane pane-table" id="paneTable">
+        <div class="pane-head">
+          <div><h2 data-i18n="app.capabilityTable">Capability table</h2><span class="hint">8 <span data-i18n="app.documentedRows">documented rows</span></span></div>
+          <button class="pane-toggle" type="button" data-pane-toggle="table" aria-expanded="true" aria-controls="paneTable" title="Collapse panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="sr-only">Collapse panel</span></button>
+        </div>
+        <div class="pane-body">
     <div class="toolbar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
       <div class="seg" role="group" aria-label="Filter by position">
         <button data-pos-filter="all" aria-pressed="true" data-i18n="filter.all">All</button>
@@ -144,49 +156,49 @@
     <th scope="col" data-i18n="table.position">Position</th>
     <th scope="col" data-i18n="table.source">Source</th>
   </tr></thead>
-  <tbody id="rows"><tr data-app="crm" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
+  <tbody id="rows"><tr data-app="crm" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Pipeline View (Kanban)</div><div class="desc">The default view shows your sales pipeline as a Kanban board with drag-and-drop functionality:</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/crm.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/crm.md">source ↗</a></td>
-</tr><tr data-app="crm" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
+</tr><tr data-app="crm" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Leads Management</div><div class="desc">Track and qualify incoming prospects:</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/crm.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/crm.md">source ↗</a></td>
-</tr><tr data-app="crm" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
+</tr><tr data-app="crm" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Opportunities</div><div class="desc">Manage active sales deals:</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/crm.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/crm.md">source ↗</a></td>
-</tr><tr data-app="crm" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
+</tr><tr data-app="crm" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Accounts</div><div class="desc">Company records for your customers:</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/crm.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/crm.md">source ↗</a></td>
-</tr><tr data-app="crm" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
+</tr><tr data-app="crm" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Contacts</div><div class="desc">People at your customer accounts:</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/crm.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/crm.md">source ↗</a></td>
-</tr><tr data-app="crm" data-pos="advantage" data-state="ga" data-tag="ai" data-cat="business" data-appstate="preview">
+</tr><tr data-app="crm" data-edition="standard" data-pos="advantage" data-state="ga" data-tag="ai" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">AI assistant can operate it</div><div class="desc">The same agent that chats can open this app and act on it through typed app actions, with the result returned to the conversation.</div></td>
   <td><span class="state ga">GA</span></td>
   <td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td>
   <td><span class="state advantage">Advantage</span></td>
   <td><span class="evidence">—</span></td>
-</tr><tr data-app="crm" data-pos="parity" data-state="ga" data-tag="enterprise" data-cat="business" data-appstate="preview">
+</tr><tr data-app="crm" data-edition="standard" data-pos="parity" data-state="ga" data-tag="enterprise" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Single sign-on and role-based access</div><div class="desc">Shared identity, roles, consent scopes and per-tenant isolation from the platform, not a separate account per app.</div></td>
   <td><span class="state ga">GA</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><span class="evidence">—</span></td>
-</tr><tr data-app="crm" data-pos="advantage" data-state="ga" data-tag="sovereignty" data-cat="business" data-appstate="preview">
+</tr><tr data-app="crm" data-edition="standard" data-pos="advantage" data-state="ga" data-tag="sovereignty" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Self-hosted or managed deployment</div><div class="desc">The whole suite — this app included — runs on your own infrastructure or as a managed service.</div></td>
   <td><span class="state ga">GA</span></td>
   <td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td>
@@ -204,6 +216,9 @@
       <span class="it"><span class="state gap">Gap</span> best product does more</span>
     </div>
     <div class="note"><strong data-i18n="app.howToRead">How to read this.</strong> General Bots rows are documented capabilities from the source tree (evidence link on every row). Competitor rows reflect publicly documented product capability at product level, not every plan, add-on or region; they were checked on 2026-12-05. CRM is marked Preview in the General Bots support matrix. <a href="../methodology.html" data-i18n="app.readMethod">Read the methodology</a>.</div>
+        </div>
+      </div>
+    </section>
     <nav class="pager" aria-label="App navigation">
       <a href="tasks.html"><div class="dir" data-i18n="app.prev">← Previous app</div><div class="nm">Tasks</div></a>
       <a class="next" href="analytics.html"><div class="dir" data-i18n="app.next">Next app →</div><div class="nm">Analytics</div></a>
@@ -215,17 +230,20 @@
     <div class="left">
       <img src="../assets/gb-logo.png" alt="General Bots">
       <span>Feature parity index · refreshed 2026-12-05 · built in Brazil</span>
+      <span class="tagline-it">Ogni app. Ogni capacità. Fianco a fianco.</span>
     </div>
     <div class="links">
       <a href="../methodology.html">Methodology</a>
       <a href="../sources.html">Competitor sources</a>
       <a href="https://generalbots.org" target="_blank" rel="noopener">generalbots.org</a>
+      <a href="https://generalbots.org/privacy/" target="_blank" rel="noopener">Privacy</a>
+      <a href="https://generalbots.org/terms/" target="_blank" rel="noopener">Terms</a>
+      <a href="https://generalbots.org/magazine/" target="_blank" rel="noopener">Magazine</a>
       <a href="https://github.com/generalbots/generalbots" target="_blank" rel="noopener">Source code (MIT)</a>
-      <a href="https://github.com/generalbots/features-website" target="_blank" rel="noopener">This repo</a>
     </div>
   </div>
 </footer>
 <script>window.__GBF__ = {root:"../", updated:"2026-12-05"};</script>
-<script src="../assets/app.js?v=3e2861a784" defer></script>
+<script src="../assets/app.js?v=43aee27cc1" defer></script>
 </body>
 </html>

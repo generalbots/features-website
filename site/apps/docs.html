@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="Docs — feature parity · General Bots">
 <meta name="twitter:description" content="Docs: Collaborative document editor with AI assistance. Compare 32 documented capabilities with Google Docs, Microsoft Word, Notion.">
 <meta name="twitter:image" content="https://features.generalbots.org/assets/og.png?v=1">
-<link rel="stylesheet" href="../assets/styles.css?v=3e2861a784">
+<link rel="stylesheet" href="../assets/styles.css?v=43aee27cc1">
 <noscript><style>html.i18n-pending body{visibility:visible !important}</style></noscript>
 <script>
 (function(){try{var t=localStorage.getItem('gbf-theme')||'dark';document.documentElement.dataset.theme=t==='light'?'light':(t==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('gbf-lang')||'en';var seg=location.pathname.split('/');for(var i=0;i<seg.length;i++){if(['en','pt','es','fr','de','it','ja','zh-cn','ko','ru'].indexOf(seg[i])>=0){if(!q)l=seg[i];break;}}document.documentElement.dataset.lang=l;if(l!=='en')document.documentElement.classList.add('i18n-pending');document.documentElement.lang=(l==='pt'?'pt-BR':(l==='zh-cn'?'zh-CN':(l==='ja'?'ja':(l==='ko'?'ko':l))));}catch(e){}})();
@@ -55,8 +55,9 @@
   </div>
 </header>
 <main class="shell" id="main">
-  <div class="rail" id="rail"><div class="translation-banner" role="status"><span>🌐</span><span data-i18n="i18n.notice">Interface translated. Feature names and evidence are in English while the English edition is validated.</span></div>
-    <div class="rail-panel" id="railPanel">
+  <div class="rail" id="rail"><div class="translation-banner" role="status"><span>🌐</span><span data-i18n="i18n.notice">Interface translated. Feature names and evidence are in English while the English edition is validated.</span><button type="button" class="banner-close" data-close-banner aria-label="Dismiss translation notice" title="Dismiss">×</button></div>
+    <button class="pane-toggle" type="button" data-pane-toggle="rail" aria-expanded="true" aria-controls="rail" title="Collapse panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="sr-only">Collapse panel</span></button>
+<div class="rail-panel" id="railPanel">
   <div class="search-wrap">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
     <input class="search-input" id="q" type="search" placeholder="Search capabilities, apps…" aria-label="Search capabilities and apps" data-i18n-placeholder="filters.search">
@@ -82,6 +83,7 @@
           <p class="app-lede">Collaborative document editor with AI assistance.</p>
           <div class="app-meta">
             <span class="badge preview"><span class="dot"></span>Preview</span>
+            <span class="badge" title="Product edition">Standard edition</span>
             <span class="badge">32 <span data-i18n="app.capabilities">capabilities</span></span>
             <span class="badge">3 <span data-i18n="app.competitors">competitors</span></span>
             <span class="badge" title="Documented in the General Bots source tree" data-i18n="app.sourceBacked">source-backed</span>
@@ -96,8 +98,13 @@
       </div>
     </section>
 
-    <div class="section-head"><h2 data-i18n="app.lineup">Line-up</h2><span class="hint">General Bots and the best product in this category</span><span class="line"></span></div>
-    <div class="lineup"><div class="who gb">
+    <section class="workspace workspace-app" aria-label="Line-up and capability table">
+      <div class="pane pane-cards" id="paneCards">
+        <div class="pane-head">
+          <div><h2 data-i18n="app.lineup">Line-up</h2><span class="hint">General Bots and the best product in this category</span></div>
+          <button class="pane-toggle" type="button" data-pane-toggle="cards" aria-expanded="true" aria-controls="paneCards" title="Collapse panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="sr-only">Collapse panel</span></button>
+        </div>
+        <div class="pane-body"><div class="lineup"><div class="who gb">
       <div class="top"><span class="mark">GB</span><div><div class="nm">General Bots</div><div class="vd">This edition</div></div></div>
       <div class="type">Open-source · self-hosted</div>
       <div class="bar"><span class="a" style="width:15.6%"></span><span class="p" style="width:71.9%"></span><span class="g" style="width:12.5%"></span></div>
@@ -120,9 +127,14 @@
       <div class="bar"><span class="p" style="width:75.0%"></span><span class="g" style="width:21.9%"></span></div>
       <div class="sub"><span>24 matched</span><span>7 partial</span></div>
       <div class="sub" style="margin-top:4px"><a href="https://www.notion.com/" target="_blank" rel="noopener nofollow">official page ↗</a></div>
-    </div></div>
-
-    <div class="section-head"><h2 data-i18n="app.capabilityTable">Capability table</h2><span class="hint">32 <span data-i18n="app.documentedRows">documented rows</span></span><span class="line"></span></div>
+    </div></div></div>
+      </div>
+      <div class="pane pane-table" id="paneTable">
+        <div class="pane-head">
+          <div><h2 data-i18n="app.capabilityTable">Capability table</h2><span class="hint">32 <span data-i18n="app.documentedRows">documented rows</span></span></div>
+          <button class="pane-toggle" type="button" data-pane-toggle="table" aria-expanded="true" aria-controls="paneTable" title="Collapse panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="sr-only">Collapse panel</span></button>
+        </div>
+        <div class="pane-body">
     <div class="toolbar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
       <div class="seg" role="group" aria-label="Filter by position">
         <button data-pos-filter="all" aria-pressed="true" data-i18n="filter.all">All</button>
@@ -144,193 +156,193 @@
     <th scope="col" data-i18n="table.position">Position</th>
     <th scope="col" data-i18n="table.source">Source</th>
   </tr></thead>
-  <tbody id="rows"><tr data-app="docs" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+  <tbody id="rows"><tr data-app="docs" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Formatting</div><div class="desc">Rich text with headings, quotes, lists, inline code and links</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="parity" data-state="partial" data-tag="ai" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="parity" data-state="partial" data-tag="ai" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Large document load path</div><div class="desc">An experimental Large document load path workspace previews how big documents are handled in the browser. A generated fixture scales by block count for 5/10/20 MB, and viewport windowing mounts only the visible block range with stable ids and a scoped contenteditable , so the mounted count stays bounded as the…</div></td>
   <td><span class="state partial">Partial</span></td>
   <td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Find &amp; Replace</div><div class="desc">Search within the document, with regular-expression, formatting and scope options; replace-all is one undoable action</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Navigation pane</div><div class="desc">Heading tree with bookmarks and drag-to-reorder, opened from the Navigation pane control</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Quick parts and autotext</div><div class="desc">Reusable content blocks with variables and /shortcut expansion</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="advantage" data-state="shipped" data-tag="ai" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="advantage" data-state="shipped" data-tag="ai" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Language tools</div><div class="desc">Local-first spelling, style and readability review. Suggestions are accepted individually and reversed with one undo; no document text is sent to a server and AI assistance is off by default</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td>
   <td><span class="state advantage">Advantage</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="parity" data-state="shipped" data-tag="interop" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="interop" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Table editing</div><div class="desc">A contextual Table tools toolbar for insert/delete rows and columns, merge/split cells, header toggle, banding, borders/shading, padding, vertical alignment, width/autofit and column sort; text↔table conversion and Ctrl+Alt+T to reopen the tools. Structural edits keep valid table markup and are one undo step. An…</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Undo / Redo</div><div class="desc">Standard history</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="parity" data-state="shipped" data-tag="enterprise" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="enterprise" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Track Changes</div><div class="desc">Record edits as suggestions rather than applying them silently. Accepting or rejecting all changes is admin-only: non-admins receive a typed 403 docs acl denied with reason insufficient-role , and an unresolved role is denied as no-identity . The role is resolved by the server from RBAC group membership, never from…</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Compare Documents</div><div class="desc">Diff two documents against each other</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Version history</div><div class="desc">Browse and restore earlier states</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="parity" data-state="shipped" data-tag="interop" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="interop" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Activity log</div><div class="desc">What happened to the document, when, and from which address. GET /api/activity rows include a nullable ip taken from the request&#x27;s peer address; rows written before the field existed return null</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="parity" data-state="shipped" data-tag="enterprise" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="enterprise" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Export</div><div class="desc">Toolbar Export menu downloads the active document as .docx , .odt , .pdf , .html , Markdown or plain text; if the document has no stored copy the editor content is exported instead. Every format is authorized against the document&#x27;s object role before any content is loaded: a caller without sufficient role gets 403…</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="advantage" data-state="shipped" data-tag="ai" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="advantage" data-state="shipped" data-tag="ai" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Table of Contents</div><div class="desc">Generated navigation for the document</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td>
   <td><span class="state advantage">Advantage</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Header &amp; Footer</div><div class="desc">Page furniture</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Insert Table / Image</div><div class="desc">Structured and visual content</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="gap" data-state="partial" data-tag="core" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="gap" data-state="partial" data-tag="core" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Insert Equation</div><div class="desc">Equation editor opened from the toolbar&#x27;s equation button: a symbol palette and six templates (fraction, root, integral, sum, matrix, cases) with a LaTeX-style input and live MathML preview. Equations are inserted inline or as display blocks with an accessible description; display equations are numbered per section…</div></td>
   <td><span class="state partial">Partial</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state gap">Gap</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="parity" data-state="partial" data-tag="ai" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="parity" data-state="partial" data-tag="ai" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Document structure</div><div class="desc">The toolbar&#x27;s Document structure button opens a dialog with four panels. Numbering applies style-bound multilevel numbers (decimal or legal, with restart-per-higher-level and continue-previous options) as in-document attributes. Captions number figures and tables automatically and regenerate a Table of Figures and…</div></td>
   <td><span class="state partial">Partial</span></td>
   <td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="gap" data-state="partial" data-tag="core" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="gap" data-state="partial" data-tag="core" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Templates and forms</div><div class="desc">A toolbar workspace with four panels. Templates provides a searchable gallery of five built-in documents (blank, formal letter, meeting notes, project report, invoice) with a preview and local insertion. Content controls insert plain-text, dropdown, date, checkbox and repeating-section fields with an inspector for…</div></td>
   <td><span class="state partial">Partial</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state gap">Gap</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="gap" data-state="partial" data-tag="core" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="gap" data-state="partial" data-tag="core" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Pages and layout (computed)</div><div class="desc">An experimental Pages and layout workspace adds a local preview pagination engine. A deterministic pass maps line boxes to pages with y-offsets; editing repaginates while reusing unchanged page boxes. Page setup covers paper size, orientation, margins, gutter, mirrored margins and 1–3 columns, with section breaks that…</div></td>
   <td><span class="state partial">Partial</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state gap">Gap</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="parity" data-state="partial" data-tag="ai" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="parity" data-state="partial" data-tag="ai" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Document model inspector</div><div class="desc">An experimental Document model inspector (Ctrl+Alt+M) exposes a local, versioned structured projection of the document: eight typed block kinds and seven inline marks with stable IDs preserved across split/merge/paste and an explicit re-anchor on replace. Every edit goes through a single operation log carrying author…</div></td>
   <td><span class="state partial">Partial</span></td>
   <td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Insert Footnote / Endnote</div><div class="desc">Scholarly referencing</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Insert Page Break</div><div class="desc">Page control</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">From Template</div><div class="desc">Start from an existing template</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Collaborators &amp; follow</div><div class="desc">See who is in the document and follow their cursor</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Comments</div><div class="desc">Discussions attached to a position in the text</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="gap" data-state="partial" data-tag="core" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="gap" data-state="partial" data-tag="core" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Review workflow</div><div class="desc">The Review changes toolbar workspace provides in-context change balloons with author, time and insert/delete/format type. Accept or reject each change independently — neighbouring changes are untouched and the action is individually undoable — or act per author. Five view modes cover all markup, simple markup, no…</div></td>
   <td><span class="state partial">Partial</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state gap">Gap</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="advantage" data-state="shipped" data-tag="local" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="advantage" data-state="shipped" data-tag="local" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Presence</div><div class="desc">Collaborator indicators when a realtime collaboration endpoint is configured; the shipped server exposes REST presence/comments and no /ws/{app} collaboration socket, so the editor reports offline instead of retrying a missing route</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td>
   <td><span class="state advantage">Advantage</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Sharing</div><div class="desc">The Share control opens the shared access dialog (people grants, public links, ownership transfer). A public link is read-only by design:</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/docs.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/docs.md">source ↗</a></td>
-</tr><tr data-app="docs" data-pos="advantage" data-state="ga" data-tag="ai" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="advantage" data-state="ga" data-tag="ai" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">AI assistant can operate it</div><div class="desc">The same agent that chats can open this app and act on it through typed app actions, with the result returned to the conversation.</div></td>
   <td><span class="state ga">GA</span></td>
   <td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td>
   <td><span class="state advantage">Advantage</span></td>
   <td><span class="evidence">—</span></td>
-</tr><tr data-app="docs" data-pos="parity" data-state="ga" data-tag="enterprise" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="parity" data-state="ga" data-tag="enterprise" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Single sign-on and role-based access</div><div class="desc">Shared identity, roles, consent scopes and per-tenant isolation from the platform, not a separate account per app.</div></td>
   <td><span class="state ga">GA</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
   <td><span class="evidence">—</span></td>
-</tr><tr data-app="docs" data-pos="advantage" data-state="ga" data-tag="sovereignty" data-cat="office" data-appstate="preview">
+</tr><tr data-app="docs" data-edition="standard" data-pos="advantage" data-state="ga" data-tag="sovereignty" data-cat="office" data-appstate="preview">
   <td class="cap"><div class="name">Self-hosted or managed deployment</div><div class="desc">The whole suite — this app included — runs on your own infrastructure or as a managed service.</div></td>
   <td><span class="state ga">GA</span></td>
   <td class="cell-center"><span class="ico no" title="No">—</span></td><td class="cell-center"><span class="ico no" title="No">—</span></td><td class="cell-center"><span class="ico no" title="No">—</span></td>
@@ -348,6 +360,9 @@
       <span class="it"><span class="state gap">Gap</span> best product does more</span>
     </div>
     <div class="note"><strong data-i18n="app.howToRead">How to read this.</strong> General Bots rows are documented capabilities from the source tree (evidence link on every row). Competitor rows reflect publicly documented product capability at product level, not every plan, add-on or region; they were checked on 2026-12-05. Docs is marked Preview in the General Bots support matrix. <a href="../methodology.html" data-i18n="app.readMethod">Read the methodology</a>.</div>
+        </div>
+      </div>
+    </section>
     <nav class="pager" aria-label="App navigation">
       <a href="browser.html"><div class="dir" data-i18n="app.prev">← Previous app</div><div class="nm">Browser</div></a>
       <a class="next" href="sheet.html"><div class="dir" data-i18n="app.next">Next app →</div><div class="nm">Sheets</div></a>
@@ -359,17 +374,20 @@
     <div class="left">
       <img src="../assets/gb-logo.png" alt="General Bots">
       <span>Feature parity index · refreshed 2026-12-05 · built in Brazil</span>
+      <span class="tagline-it">Ogni app. Ogni capacità. Fianco a fianco.</span>
     </div>
     <div class="links">
       <a href="../methodology.html">Methodology</a>
       <a href="../sources.html">Competitor sources</a>
       <a href="https://generalbots.org" target="_blank" rel="noopener">generalbots.org</a>
+      <a href="https://generalbots.org/privacy/" target="_blank" rel="noopener">Privacy</a>
+      <a href="https://generalbots.org/terms/" target="_blank" rel="noopener">Terms</a>
+      <a href="https://generalbots.org/magazine/" target="_blank" rel="noopener">Magazine</a>
       <a href="https://github.com/generalbots/generalbots" target="_blank" rel="noopener">Source code (MIT)</a>
-      <a href="https://github.com/generalbots/features-website" target="_blank" rel="noopener">This repo</a>
     </div>
   </div>
 </footer>
 <script>window.__GBF__ = {root:"../", updated:"2026-12-05"};</script>
-<script src="../assets/app.js?v=3e2861a784" defer></script>
+<script src="../assets/app.js?v=43aee27cc1" defer></script>
 </body>
 </html>
