@@ -83,6 +83,10 @@ def lang_script(root: str) -> str:
   <button class="control icon mobile-only" id="railToggle" aria-label="Filters" aria-expanded="false" title="Filters">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
   </button>
+  <select class="control lang-select edition-select" id="editionSelect" aria-label="Product edition">
+    <option value="standard">Standard</option>
+    <option value="lite">Lite</option>
+  </select>
   <select class="control lang-select" id="langSelect" aria-label="Language">{options}</select>
   <button class="control icon" id="themeToggle" aria-label="Switch theme" title="Switch theme">
     <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -164,6 +168,7 @@ def footer(root: str) -> str:
       <a href="https://generalbots.org/privacy/" target="_blank" rel="noopener">Privacy</a>
       <a href="https://generalbots.org/terms/" target="_blank" rel="noopener">Terms</a>
       <a href="https://generalbots.org/magazine/" target="_blank" rel="noopener">Magazine</a>
+      <a href="{GB_REPO}/blob/main/TRADEMARKS.md" target="_blank" rel="noopener">Trademarks</a>
       <a href="{GB_REPO}" target="_blank" rel="noopener">Source code (MIT)</a>
     </div>
   </div>
@@ -443,38 +448,8 @@ def pane_toggle(key: str, target: str) -> str:
             f'aria-expanded="true" aria-controls="{target}" title="Collapse panel">'
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-            '<path d="m6 9 6 6 6-6"/></svg>'
+            '<path d="m15 18-6-6 6-6"/></svg>'
             f'<span class="sr-only">Collapse panel</span></button>')
-
-
-def edition_switch() -> str:
-    lite = [a for a in APPS if a.get("edition") == "lite"]
-    lite_rows = sum(a["stats"]["total"] for a in lite)
-    return f'''<div class="edition-switch" role="group" aria-label="Product edition">
-  <button class="edition-option" type="button" data-edition="lite" aria-pressed="false">
-    <span class="ed-top"><span class="ed-name">Lite</span><span class="ed-badge">Desktop</span></span>
-    <span class="ed-meta">{len(lite)} apps · {lite_rows} capabilities</span>
-    <span class="ed-desc">Chat, Drive and core settings on one machine.</span>
-  </button>
-  <button class="edition-option" type="button" data-edition="standard" aria-pressed="true">
-    <span class="ed-top"><span class="ed-name">Standard</span><span class="ed-badge">Cloud / self-hosted</span></span>
-    <span class="ed-meta">{len(APPS)} apps · {TOTALS["features"]:,} capabilities</span>
-    <span class="ed-desc">The complete suite, every app and every category.</span>
-  </button>
-</div>'''
-
-
-def edition_modal() -> str:
-    return f'''<div class="edition-modal" id="editionModal" hidden>
-  <div class="edition-dialog" role="dialog" aria-modal="true" aria-labelledby="editionTitle">
-    <button type="button" class="edition-close" data-edition-close aria-label="Close edition chooser" title="Close">×</button>
-    <p class="eyebrow"><span class="dot"></span>Choose what you want to see</p>
-    <h2 id="editionTitle">Lite or Standard?</h2>
-    <p class="edition-lede">Filter the whole site by the product edition. Change it at any time; closing this window keeps your choice and it will not open again.</p>
-    {edition_switch()}
-    <p class="edition-foot">Lite is Chat, Drive and core settings on one machine. Standard is the complete suite.</p>
-  </div>
-</div>'''
 
 
 def index_page() -> str:
@@ -490,7 +465,7 @@ def index_page() -> str:
     adv, par, gap = TOTALS["advantages"], TOTALS["parity"], TOTALS["gaps"]
     return head("General Bots — features & parity, app by app",
                 f"A living map of {TOTALS['apps']} General Bots apps and {TOTALS['features']} documented capabilities, compared with the best product in each category. Source-backed, self-hosted, open source.",
-                root, "", extra) + topbar(root, "home") + edition_modal() + f'''
+                root, "", extra) + topbar(root, "home") + f'''
 <main class="shell" id="main">
   <aside class="rail" id="rail" aria-label="Filters">{translation_banner()}{filters()}</aside>
   <div class="main">
@@ -498,7 +473,6 @@ def index_page() -> str:
       <p class="eyebrow"><span class="dot"></span>Feature parity · GB7 · refreshed {E(TODAY)}</p>
       <h1>Every app. Every capability. <span class="prism-text">Side by side.</span></h1>
       <p class="lede">A living map of the General Bots suite: what each app does today, what the best product in that category does, and exactly where the parity stands. Every General Bots row links to the source that proves it.</p>
-      {edition_switch()}
       <div class="hero-actions">
         <a class="btn primary" href="#board">Explore the board {svg_icon('<path d="M12 5v14M5 12l7 7 7-7"/>')}</a>
         <a class="btn" href="apps/index.html">Browse all {TOTALS['apps']} apps</a>
@@ -568,7 +542,7 @@ def apps_index_page() -> str:
         by_cat.append('<div class="app-grid wide">' + "".join(app_card(a, root) for a in subset) + '</div>')
     return head("All apps — General Bots feature parity",
                 f"All {TOTALS['apps']} General Bots apps mapped capability by capability, with the best competitor in each category.",
-                root, "apps/index.html") + topbar(root, "apps") + edition_modal() + f'''
+                root, "apps/index.html") + topbar(root, "apps") + f'''
 <main class="shell" id="main">
   <aside class="rail" id="rail" aria-label="Filters">{translation_banner()}{filters(include_apps=False)}</aside>
   <div class="main">
@@ -576,7 +550,6 @@ def apps_index_page() -> str:
       <p class="eyebrow"><span class="dot"></span>{TOTALS['apps']} apps · {TOTALS['features']} capabilities</p>
       <h1>One suite.<br><span class="prism-text">Every kind of work.</span></h1>
       <p class="lede">Browse the whole General Bots product surface. Each card opens a source-backed capability table with the strongest competitors for that app's category.</p>
-      {edition_switch()}
       <div class="hero-actions"><a class="btn primary" href="../index.html#board">Open the general board</a><a class="btn" href="../methodology.html">Methodology</a></div>
     </section>
     {''.join(by_cat)}

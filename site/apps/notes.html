@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="Sticky Notes — feature parity · General Bots">
 <meta name="twitter:description" content="Sticky Notes: Colorful sticky notes that persist on the desktop. Compare 7 documented capabilities with Apple Notes, Google Keep, Obsidian.">
 <meta name="twitter:image" content="https://features.generalbots.org/assets/og.png?v=1">
-<link rel="stylesheet" href="../assets/styles.css?v=af6b45f9ca">
+<link rel="stylesheet" href="../assets/styles.css?v=5b9865a2ae">
 <noscript><style>html.i18n-pending body{visibility:visible !important}</style></noscript>
 <script>
 (function(){try{var t=localStorage.getItem('gbf-theme')||'dark';document.documentElement.dataset.theme=t==='light'?'light':(t==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('gbf-lang')||'en';var seg=location.pathname.split('/');for(var i=0;i<seg.length;i++){if(['en','pt','es','fr','de','it','ja','zh-cn','ko','ru'].indexOf(seg[i])>=0){if(!q)l=seg[i];break;}}document.documentElement.dataset.lang=l;if(l!=='en')document.documentElement.classList.add('i18n-pending');document.documentElement.lang=(l==='pt'?'pt-BR':(l==='zh-cn'?'zh-CN':(l==='ja'?'ja':(l==='ko'?'ko':l))));}catch(e){}})();
@@ -45,6 +45,10 @@
   <button class="control icon mobile-only" id="railToggle" aria-label="Filters" aria-expanded="false" title="Filters">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
   </button>
+  <select class="control lang-select edition-select" id="editionSelect" aria-label="Product edition">
+    <option value="standard">Standard</option>
+    <option value="lite">Lite</option>
+  </select>
   <select class="control lang-select" id="langSelect" aria-label="Language"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="zh-cn">简体中文</option><option value="ko">한국어</option><option value="ru">Русский</option></select>
   <button class="control icon" id="themeToggle" aria-label="Switch theme" title="Switch theme">
     <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -56,7 +60,7 @@
 </header>
 <main class="shell" id="main">
   <div class="rail" id="rail"><div class="translation-banner" role="status"><span>🌐</span><span data-i18n="i18n.notice">Interface translated. Feature names and evidence are in English while the English edition is validated.</span><button type="button" class="banner-close" data-close-banner aria-label="Dismiss translation notice" title="Dismiss">×</button></div>
-    <button class="pane-toggle" type="button" data-pane-toggle="rail" aria-expanded="true" aria-controls="rail" title="Collapse panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="sr-only">Collapse panel</span></button>
+    <button class="pane-toggle" type="button" data-pane-toggle="rail" aria-expanded="true" aria-controls="rail" title="Collapse panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="sr-only">Collapse panel</span></button>
 <div class="rail-panel" id="railPanel">
   <div class="search-wrap">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
@@ -102,7 +106,7 @@
       <div class="pane pane-cards" id="paneCards">
         <div class="pane-head">
           <div><h2 data-i18n="app.lineup">Line-up</h2><span class="hint">General Bots and the best product in this category</span></div>
-          <button class="pane-toggle" type="button" data-pane-toggle="cards" aria-expanded="true" aria-controls="paneCards" title="Collapse panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="sr-only">Collapse panel</span></button>
+          <button class="pane-toggle" type="button" data-pane-toggle="cards" aria-expanded="true" aria-controls="paneCards" title="Collapse panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="sr-only">Collapse panel</span></button>
         </div>
         <div class="pane-body"><div class="lineup"><div class="who gb">
       <div class="top"><span class="mark">GB</span><div><div class="nm">General Bots</div><div class="vd">This edition</div></div></div>
@@ -132,7 +136,7 @@
       <div class="pane pane-table" id="paneTable">
         <div class="pane-head">
           <div><h2 data-i18n="app.capabilityTable">Capability table</h2><span class="hint">7 <span data-i18n="app.documentedRows">documented rows</span></span></div>
-          <button class="pane-toggle" type="button" data-pane-toggle="table" aria-expanded="true" aria-controls="paneTable" title="Collapse panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="sr-only">Collapse panel</span></button>
+          <button class="pane-toggle" type="button" data-pane-toggle="table" aria-expanded="true" aria-controls="paneTable" title="Collapse panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="sr-only">Collapse panel</span></button>
         </div>
         <div class="pane-body">
     <div class="toolbar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
@@ -233,11 +237,12 @@
       <a href="https://generalbots.org/privacy/" target="_blank" rel="noopener">Privacy</a>
       <a href="https://generalbots.org/terms/" target="_blank" rel="noopener">Terms</a>
       <a href="https://generalbots.org/magazine/" target="_blank" rel="noopener">Magazine</a>
+      <a href="https://github.com/generalbots/generalbots/blob/main/TRADEMARKS.md" target="_blank" rel="noopener">Trademarks</a>
       <a href="https://github.com/generalbots/generalbots" target="_blank" rel="noopener">Source code (MIT)</a>
     </div>
   </div>
 </footer>
 <script>window.__GBF__ = {root:"../", updated:"2026-12-05"};</script>
-<script src="../assets/app.js?v=af6b45f9ca" defer></script>
+<script src="../assets/app.js?v=5b9865a2ae" defer></script>
 </body>
 </html>
