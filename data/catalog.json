@@ -5129,40 +5129,16 @@
    "doc": "botbook/src/07-user-interface/apps/database.md",
    "features": [
     {
-     "name": "Schema Browser",
-     "description": "Explore all database tables and their structure:",
+     "name": "Database workspace",
+     "description": "Visual database explorer with SQL console and CSV import.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/database.md"
+     "evidence": "botserver/src/apps/registry/entries.rs"
     },
     {
-     "name": "Data Grid",
-     "description": "View and edit table contents directly in the browser:",
+     "name": "Suite window and data model",
+     "description": "Database runs as a window in the suite with the shared identity, data store and audit layer.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/database.md"
-    },
-    {
-     "name": "SQL Query Editor",
-     "description": "Write and execute custom SQL queries:",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/database.md"
-    },
-    {
-     "name": "Import / Export CSV",
-     "description": "Move data between CSV files and database tables:",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/database.md"
-    },
-    {
-     "name": "Pagination",
-     "description": "Navigate large result sets efficiently:",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/database.md"
-    },
-    {
-     "name": "Column Filters",
-     "description": "Apply quick filters on any column:",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/database.md"
+     "evidence": "botserver/src/apps/registry/entries.rs"
     },
     {
      "name": "AI assistant can operate it",
@@ -5199,28 +5175,16 @@
    "doc": "botbook/src/07-user-interface/apps/editor.md",
    "features": [
     {
-     "name": "Open and edit files",
-     "description": "Load a file, edit it, save it back",
+     "name": "Editor workspace",
+     "description": "Code and file editor with git integration.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/editor.md"
+     "evidence": "botserver/src/apps/registry/entries.rs"
     },
     {
-     "name": "Monospace editing",
-     "description": "Configurable code fonts, including JetBrains Mono, Fira Code, Cascadia Code and DejaVu Sans Mono",
+     "name": "Suite window and data model",
+     "description": "Editor runs as a window in the suite with the shared identity, data store and audit layer.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/editor.md"
-    },
-    {
-     "name": "Column support",
-     "description": "Column editing for repetitive changes",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/editor.md"
-    },
-    {
-     "name": "AI improvements",
-     "description": "Ask for a change in words; the assistant rewrites the selected region rather than pasting a suggestion you have to apply by hand",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/editor.md"
+     "evidence": "botserver/src/apps/registry/entries.rs"
     },
     {
      "name": "AI assistant can operate it",
@@ -5309,136 +5273,16 @@
    "doc": "botbook/src/07-user-interface/apps/terminal.md",
    "features": [
     {
-     "name": "New Tab",
-     "description": "Create new terminal session",
+     "name": "Terminal workspace",
+     "description": "Shell inside your workspace VM, next to the conversation files.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/terminal.md"
+     "evidence": "botserver/src/apps/registry/entries.rs"
     },
     {
-     "name": "Close Tab",
-     "description": "Close current terminal",
+     "name": "Suite window and data model",
+     "description": "Terminal runs as a window in the suite with the shared identity, data store and audit layer.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/terminal.md"
-    },
-    {
-     "name": "Switch Tabs",
-     "description": "Navigate between terminals",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/terminal.md"
-    },
-    {
-     "name": "Rename Tab",
-     "description": "Label terminals by purpose",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/terminal.md"
-    },
-    {
-     "name": "Split Panes",
-     "description": "View multiple terminals side-by-side",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/terminal.md"
-    },
-    {
-     "name": "Shell Access",
-     "description": "Bash, Zsh, or PowerShell support",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/terminal.md"
-    },
-    {
-     "name": "Command History",
-     "description": "Navigate through previous commands",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/terminal.md"
-    },
-    {
-     "name": "Auto-Complete",
-     "description": "Tab completion for commands and paths",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/terminal.md"
-    },
-    {
-     "name": "Aliases",
-     "description": "Custom command shortcuts",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/terminal.md"
-    },
-    {
-     "name": "Environment Variables",
-     "description": "Set and use environment variables",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/terminal.md"
-    },
-    {
-     "name": "Copy Selection",
-     "description": "Copy selected text to clipboard",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/terminal.md"
-    },
-    {
-     "name": "Paste Clipboard",
-     "description": "Paste text at cursor position",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/terminal.md"
-    },
-    {
-     "name": "Copy Output",
-     "description": "Copy command output directly",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/terminal.md"
-    },
-    {
-     "name": "Paste as Block",
-     "description": "Paste multi-line text as single command",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/terminal.md"
-    },
-    {
-     "name": "Find in Output",
-     "description": "Search current terminal buffer",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/terminal.md"
-    },
-    {
-     "name": "Find in History",
-     "description": "Search command history",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/terminal.md"
-    },
-    {
-     "name": "Regex Support",
-     "description": "Use regular expressions",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/terminal.md"
-    },
-    {
-     "name": "Highlight Matches",
-     "description": "Visual highlighting of results",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/terminal.md"
-    },
-    {
-     "name": "Scroll Buffer",
-     "description": "Configurable output history size",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/terminal.md"
-    },
-    {
-     "name": "Scroll to Top",
-     "description": "Jump to beginning of output",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/terminal.md"
-    },
-    {
-     "name": "Scroll to Bottom",
-     "description": "Jump to most recent output",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/terminal.md"
-    },
-    {
-     "name": "Page Up/Down",
-     "description": "Navigate by page",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/terminal.md"
+     "evidence": "botserver/src/apps/registry/entries.rs"
     },
     {
      "name": "AI assistant can operate it",
@@ -5751,278 +5595,32 @@
    "doc": "botbook/src/07-user-interface/apps/designer.md",
    "features": [
     {
-     "name": "Creating a New Flow",
-     "description": "Step 1: Open Designer",
+     "name": "Nodes",
+     "description": "The toolbox exposes exactly these node types, in five groups ( botui/ui/suite/designer.html , nodeTemplates in botui/ui/suite/designer/01 state.js:23-155 ):",
      "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/designer.md"
     },
     {
-     "name": "Talk",
-     "description": "\ud83d\udcac Send a message to the user",
+     "name": "Files",
+     "description": "Open, Save, Validate and Export map to GET /api/ui/designer/files , GET /api/ui/designer/load , POST /api/ui/designer/save , POST /api/ui/designer/validate and GET /api/ui/designer/export ; the Magic panel posts to /api/ui/designer/magic . The full route inventory, the router that mounts it and the\u2026",
      "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/designer.md"
     },
     {
-     "name": "Hear",
-     "description": "\ud83d\udc42 Wait for user input",
+     "name": "Keyboard",
+     "description": "The handler implements Ctrl/Cmd + S (save), O (open), Z (undo, with Shift for redo), Y (redo), C (copy node), V (paste node) ( botui/ui/suite/designer/05 history keyboard.js:48-80 ). Undo and redo work on an in-memory snapshot stack, so history does not survive a reload.",
      "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/designer.md"
     },
     {
-     "name": "Ask",
-     "description": "\u2753 Ask a question and capture response",
+     "name": "Magic",
+     "description": "The Magic panel sends the current node types, fields, connection count and file name to POST /api/ui/designer/magic and renders the returned suggestions; when the endpoint does not answer with 2xx the panel falls back to local suggestions ( botui/ui/suite/designer/designer-magic.js:11-45 ).",
      "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/designer.md"
     },
     {
-     "name": "Show",
-     "description": "\ud83d\uddbc\ufe0f Display an image, card, or media",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Menu",
-     "description": "\ud83d\udccb Show clickable options",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Branch",
-     "description": "\ud83d\udd00 Conditional logic (if/else)",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Loop",
-     "description": "\ud83d\udd04 Repeat actions",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Switch",
-     "description": "\ud83d\udd03 Multiple conditions",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Wait",
-     "description": "\u23f1\ufe0f Pause execution",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "End",
-     "description": "\ud83c\udfc1 End the flow",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Action",
-     "description": "\u26a1 Execute a BASIC keyword",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "API Call",
-     "description": "\ud83c\udf10 Call external API",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Database",
-     "description": "\ud83d\uddc4\ufe0f Query or update data",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Email",
-     "description": "\u2709\ufe0f Send an email",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Set Variable",
-     "description": "\ud83d\udcdd Store a value",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "AI Chat",
-     "description": "\ud83e\udd16 Natural language conversation",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Search KB",
-     "description": "\ud83d\udd0d Search knowledge base",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Generate",
-     "description": "\u2728 Generate text with AI",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Classify",
-     "description": "\ud83c\udff7\ufe0f Categorize user input",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Extract",
-     "description": "\ud83d\udce4 Extract data from text",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Pan",
-     "description": "Click and drag on empty space",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Zoom in",
-     "description": "Scroll up or click [+]",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Zoom out",
-     "description": "Scroll down or click [-]",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Fit to screen",
-     "description": "Click [\u2316] or press F",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Select multiple",
-     "description": "Hold Shift and click",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Box select",
-     "description": "Hold Ctrl and drag",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "[+] [-]",
-     "description": "Zoom in/out",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "[\u2316]",
-     "description": "Fit to view",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Grid",
-     "description": "Show/hide grid",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Snap",
-     "description": "Snap to grid",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Auto",
-     "description": "Auto-arrange components",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "{{user.name}}",
-     "description": "User's display name",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "{{user.email}}",
-     "description": "User's email address",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "{{user.phone}}",
-     "description": "User's phone number",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "{{channel}}",
-     "description": "Current channel (web, whatsapp, etc)",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "{{today}}",
-     "description": "Today's date",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "{{now}}",
-     "description": "Current date and time",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "{{botName}}",
-     "description": "Name of this bot",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Testing Your Flow",
-     "description": "Preview Mode:",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Deploying Your Flow",
-     "description": "When your flow is ready:",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "FAQ Bot",
-     "description": "Answer common questions from knowledge base",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Support",
-     "description": "Ticket creation and tracking",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Sales",
-     "description": "Lead capture and qualification",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Feedback",
-     "description": "Collect customer feedback",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
-    },
-    {
-     "name": "Onboarding",
-     "description": "New user welcome and setup guide",
+     "name": "Version history",
+     "description": "The History button opens a panel that lists the saved versions of the current file and loads them from the drive copy; it refuses to list versions for a graph that has never been saved ( botui/ui/suite/designer-inline-search.js:98-130 ).",
      "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/designer.md"
     },
@@ -6061,135 +5659,189 @@
    "doc": "botbook/src/07-user-interface/apps/goals.md",
    "features": [
     {
-     "name": "Create Objective",
-     "description": "Define objective with title, description, and owner",
+     "name": "Create objective",
+     "description": "Title, description, owner, period, start/end dates and visibility from the form or POST /api/goals/objectives .",
      "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/goals.md"
     },
     {
-     "name": "Align Objective",
-     "description": "Link to parent objective for cascading alignment",
+     "name": "Edit and delete objective",
+     "description": "PUT / DELETE /api/goals/objectives/:id ; delete is permanent, there is no recycle bin.",
      "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/goals.md"
     },
     {
-     "name": "Set Timeframe",
-     "description": "Assign to quarterly or annual period",
+     "name": "Period presets",
+     "description": "The form offers q1- \u2026 q4- , h1 / h2 and annual ; the stored period is free text.",
      "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/goals.md"
     },
     {
-     "name": "Assign Owner",
-     "description": "Designate responsible person or team",
+     "name": "Assign owner",
+     "description": "Owner is selected from the deployment's users rows; an empty selection defaults to the caller.",
      "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/goals.md"
     },
     {
-     "name": "Archive Objective",
-     "description": "Move completed or cancelled objectives to archive",
+     "name": "Custom and rolling periods",
+     "description": "Not implemented The database accepts any period string, but no custom editor or rolling-period semantics exist.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/goals.md"
+    },
+    {
+     "name": "Archive objective",
+     "description": "Not implemented There is no archive status or action; the only removal is delete.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/goals.md"
+    },
+    {
+     "name": "Add key result",
+     "description": "Prompt for title and target, then POST /api/goals/objectives/:id/key-results ; start value defaults to zero.",
      "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/goals.md"
     },
     {
-     "name": "Add Key Result",
-     "description": "Define measurable result with target value",
+     "name": "Metric type and unit",
+     "description": "metric type , unit , weight and due date exist in the schema and API; the UI prompt asks only for title and target.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/goals.md"
+    },
+    {
+     "name": "Check in",
+     "description": "POST /api/goals/key-results/:id/check-in writes a check-in and updates current value ; the UI check-in modal calls a GET on that POST-only route, so the modal does not open.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/goals.md"
+    },
+    {
+     "name": "Check-in history",
+     "description": "GET /api/goals/key-results/:id/history plus the recent-check-ins panel.",
      "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/goals.md"
     },
     {
-     "name": "Update Progress",
-     "description": "Mark as on-track, at-risk, or off-track",
+     "name": "Grade results (0\u20131)",
+     "description": "Not implemented scoring type is stored as linear but never computed, displayed or used to score an objective.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/goals.md"
+    },
+    {
+     "name": "Link key result to objective",
+     "description": "Key results carry objective id and are created under the objective route.",
      "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/goals.md"
     },
     {
-     "name": "Set Metrics",
-     "description": "Define unit of measurement (%, $, count, etc.)",
+     "name": "Parent objective",
+     "description": "okr objectives.parent id is stored, but the create form has no parent field and no UI sets it.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/goals.md"
+    },
+    {
+     "name": "Alignment tree",
+     "description": "GET /api/goals/alignment loads root objectives only and returns every node with empty children ; the Tree view therefore renders a flat list.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/goals.md"
+    },
+    {
+     "name": "Weighted rollup",
+     "description": "Not implemented weight columns exist ( okr objectives , okr key results , okr alignments ), but nothing computes a weighted cascade.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/goals.md"
+    },
+    {
+     "name": "Company objectives",
+     "description": "Not implemented There is no organisation-unit model; only owner, visibility and an unused parent pointer.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/goals.md"
+    },
+    {
+     "name": "Department objectives",
+     "description": "Not implemented No department entity, membership or permission scope exists.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/goals.md"
+    },
+    {
+     "name": "Team objectives",
+     "description": "Not implemented No team entity; objectives cannot be owned or filtered by team.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/goals.md"
+    },
+    {
+     "name": "Individual goals",
+     "description": "Not implemented Any user can own an objective, but there is no individual-goal type, privacy model or manager review.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/goals.md"
+    },
+    {
+     "name": "Alignment link table",
+     "description": "Not implemented okr alignments is declared and migrated but has no readers or writers.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/goals.md"
+    },
+    {
+     "name": "Objective counters",
+     "description": "Total, active, at-risk and completed counts are read from the status column.",
      "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/goals.md"
     },
     {
-     "name": "Link to Objective",
-     "description": "Associate key result with parent objective",
-     "status": "shipped",
+     "name": "Average progress",
+     "description": "The percentage is the arithmetic mean of stored objective progress; check-ins do not recompute objective progress.",
+     "status": "partial",
      "evidence": "botbook/src/07-user-interface/apps/goals.md"
     },
     {
-     "name": "Grade Results",
-     "description": "Score achievement at period end (0-1.0 scale)",
-     "status": "shipped",
+     "name": "On track / at risk",
+     "description": "These are manual status strings counted by the dashboard; there is no pace calculation and no status editor in the UI.",
+     "status": "partial",
      "evidence": "botbook/src/07-user-interface/apps/goals.md"
     },
     {
-     "name": "Q1-Q4",
-     "description": "Quarterly objectives with 3-month cycles",
-     "status": "shipped",
+     "name": "Goal runs",
+     "description": "POST /api/goals/runs starts a timer that advances a value by a step (fixed or LLM-chosen); pause, resume, stop and tick exist. The run does not execute a bot program, so the progress is simulated.",
+     "status": "partial",
      "evidence": "botbook/src/07-user-interface/apps/goals.md"
     },
     {
-     "name": "Annual",
-     "description": "Year-long strategic objectives",
-     "status": "shipped",
+     "name": "AI suggestions",
+     "description": "POST /api/goals/ai/suggest returns one hard-coded objective template; it does not call an LLM.",
+     "status": "partial",
      "evidence": "botbook/src/07-user-interface/apps/goals.md"
     },
     {
-     "name": "Custom",
-     "description": "Define custom timeframes for specific initiatives",
-     "status": "shipped",
+     "name": "Templates",
+     "description": "GET /api/goals/templates lists rows from okr templates ; there is no create, edit, apply or delete surface.",
+     "status": "partial",
      "evidence": "botbook/src/07-user-interface/apps/goals.md"
     },
     {
-     "name": "Rolling",
-     "description": "Continuously updating periods without fixed end dates",
-     "status": "shipped",
+     "name": "Comments and activity feed",
+     "description": "Not implemented okr comments and okr activity log are declared and migrated but have no consumers.",
+     "status": "partial",
      "evidence": "botbook/src/07-user-interface/apps/goals.md"
     },
     {
-     "name": "Company",
-     "description": "Organization-wide strategic objectives",
-     "status": "shipped",
+     "name": "Import and export",
+     "description": "Not implemented No CSV, JSON or Sheet import/export for objectives, key results or check-ins.",
+     "status": "partial",
      "evidence": "botbook/src/07-user-interface/apps/goals.md"
     },
     {
-     "name": "Department",
-     "description": "Department-level supporting objectives",
-     "status": "shipped",
+     "name": "Alerts and reminders",
+     "description": "Not implemented No threshold alert, check-in reminder or digest is produced.",
+     "status": "partial",
      "evidence": "botbook/src/07-user-interface/apps/goals.md"
     },
     {
-     "name": "Team",
-     "description": "Team-specific tactical objectives",
-     "status": "shipped",
+     "name": "Cross-app goal links",
+     "description": "Not implemented Mail, Chat, CRM, Tickets, Tasks, Docs and Calendar cannot reference an objective; there is no entity-level hyperlink.",
+     "status": "partial",
      "evidence": "botbook/src/07-user-interface/apps/goals.md"
     },
     {
-     "name": "Individual",
-     "description": "Personal development and contribution goals",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/goals.md"
-    },
-    {
-     "name": "Overall Progress",
-     "description": "Average completion across all active objectives",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/goals.md"
-    },
-    {
-     "name": "On Track",
-     "description": "Percentage of objectives meeting targets",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/goals.md"
-    },
-    {
-     "name": "At Risk",
-     "description": "Objectives requiring attention or intervention",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/goals.md"
-    },
-    {
-     "name": "Completed",
-     "description": "Objectives successfully achieved this period",
-     "status": "shipped",
+     "name": "Keyboard shortcuts",
+     "description": "Not implemented No keyboard handler is registered in the Goals UI.",
+     "status": "partial",
      "evidence": "botbook/src/07-user-interface/apps/goals.md"
     },
     {
@@ -7506,7 +7158,7 @@
    "features": [
     {
      "name": "View memories",
-     "description": "Every stored memory is listed and readable, so nothing is remembered behind your back",
+     "description": "Every stored row is listed with its kind, confidence and source",
      "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/memory.md"
     },
@@ -7517,20 +7169,32 @@
      "evidence": "botbook/src/07-user-interface/apps/memory.md"
     },
     {
+     "name": "Edit",
+     "description": "Change the text in place; the row keeps its identity",
+     "status": "shipped",
+     "evidence": "botbook/src/07-user-interface/apps/memory.md"
+    },
+    {
+     "name": "Pin",
+     "description": "Pinned rows are injected first, so they survive a long list",
+     "status": "shipped",
+     "evidence": "botbook/src/07-user-interface/apps/memory.md"
+    },
+    {
+     "name": "Filter",
+     "description": "Chips per kind ( fact , preference , goal , event , plus any other label present) and a text search",
+     "status": "shipped",
+     "evidence": "botbook/src/07-user-interface/apps/memory.md"
+    },
+    {
      "name": "Import",
-     "description": "Bring in existing memories in bulk",
+     "description": "Upload a JSON file; Dry run is on by default and only previews the counts",
      "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/memory.md"
     },
     {
-     "name": "Search",
-     "description": "Filter the list by text",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/memory.md"
-    },
-    {
-     "name": "Filter by kind",
-     "description": "Separate kinds of memory \u2014 preferences, facts, context \u2014 are grouped and filtered independently",
+     "name": "Export",
+     "description": "Download every live row as JSON, with the superseded lineage excluded",
      "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/memory.md"
     },
@@ -7807,28 +7471,16 @@
    "doc": "botbook/src/07-user-interface/apps/settings.md",
    "features": [
     {
-     "name": "API Keys",
-     "description": "Create and revoke programmatic access",
+     "name": "Settings workspace",
+     "description": "Unified Settings: profile, appearance, wallpaper, language, security and admin sections (RBAC-gated).",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/settings.md"
+     "evidence": "botserver/src/apps/registry/entries.rs"
     },
     {
-     "name": "Webhooks",
-     "description": "Configure event-driven callbacks",
+     "name": "Suite window and data model",
+     "description": "Settings runs as a window in the suite with the shared identity, data store and audit layer.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/settings.md"
-    },
-    {
-     "name": "OAuth Apps",
-     "description": "Manage connected applications",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/settings.md"
-    },
-    {
-     "name": "SSO Settings",
-     "description": "Single sign-on configuration",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/settings.md"
+     "evidence": "botserver/src/apps/registry/entries.rs"
     },
     {
      "name": "AI assistant can operate it",

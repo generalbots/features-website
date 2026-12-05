@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "data/catalog.json"
 OUT = ROOT / "data/site.json"
-UPDATED = "2026-12-03"
+UPDATED = "2026-12-05"
 
 # --------------------------------------------------------------------------
 # Competitor registry. Names/marks are used nominatively for factual
@@ -283,6 +283,52 @@ TYPE_STRENGTH = {
     "ai-native": ("yes", "yes", "partial", "no", "no", "partial"),
 }
 
+GOALS_TAGS = {
+    "Create objective": "core",
+    "Edit and delete objective": "core",
+    "Period presets": "core",
+    "Assign owner": "core",
+    "Custom and rolling periods": "core",
+    "Archive objective": "core",
+    "Add key result": "core",
+    "Metric type and unit": "core",
+    "Check in": "core",
+    "Check-in history": "core",
+    "Grade results (0–1)": "core",
+    "Link key result to objective": "core",
+    "Parent objective": "core",
+    "Alignment tree": "core",
+    "Weighted rollup": "core",
+    "Company objectives": "core",
+    "Department objectives": "core",
+    "Team objectives": "core",
+    "Individual goals": "core",
+    "Keyboard shortcuts": "core",
+    "Alignment link table": "core",
+    "Objective counters": "core",
+    "Average progress": "core",
+    "On track / at risk": "core",
+    "Goal runs": "ai",
+    "AI suggestions": "ai",
+    "Templates": "core",
+    "Comments and activity feed": "enterprise",
+    "Import and export": "interop",
+    "Alerts and reminders": "ai",
+    "Cross-app goal links": "interop",
+}
+
+# Public product capability for the three OKR references, per tag. The generic
+# "vertical" profile marks sovereignty "partial" for every SaaS vendor; for
+# OKR tools that is wrong — none of them can be self-hosted.
+GOALS_STRENGTH = {
+    "lattice": {"core": "yes", "ai": "yes", "enterprise": "yes",
+                "sovereignty": "no", "local": "no", "interop": "yes"},
+    "betterworks": {"core": "yes", "ai": "partial", "enterprise": "yes",
+                    "sovereignty": "no", "local": "no", "interop": "partial"},
+    "15five": {"core": "yes", "ai": "partial", "enterprise": "yes",
+               "sovereignty": "no", "local": "no", "interop": "partial"},
+}
+
 TAGS = [
     ("sovereignty", ("self-host", "self host", "on-prem", "on prem", "private deployment",
                      "data residency", "sovereign", "air-gap", "on your own infrastructure")),
@@ -297,7 +343,9 @@ TAGS = [
 ]
 
 
-def tag_for(feature):
+def tag_for(feature, app_id=None):
+    if app_id == "goals" and feature.get("name") in GOALS_TAGS:
+        return GOALS_TAGS[feature["name"]]
     text = (feature["name"] + " " + feature.get("description", "")).lower()
     for tag, keys in TAGS:
         if any(k in text for k in keys):
@@ -305,8 +353,10 @@ def tag_for(feature):
     return "core"
 
 
-def status_for(feature, comp):
-    tag = tag_for(feature)
+def status_for(feature, comp, app_id=None):
+    tag = tag_for(feature, app_id)
+    if app_id == "goals" and comp.get("id") in GOALS_STRENGTH:
+        return GOALS_STRENGTH[comp["id"]][tag]
     idx = {"core": 0, "ai": 1, "enterprise": 2, "sovereignty": 3, "local": 4, "interop": 5}[tag]
     status = TYPE_STRENGTH[comp["type"]][idx]
     # A feature the GB docs call partial/experimental is still mature elsewhere
@@ -336,7 +386,7 @@ def build():
         rows = []
         adv = par = gap = part = shipped = 0
         for f in app["features"]:
-            statuses = [status_for(f, c) for c in comps]
+            statuses = [status_for(f, c, app["id"]) for c in comps]
             best = max(RANK[s] for s in statuses) if statuses else 0
             if f["status"] == "partial":
                 part += 1
@@ -350,7 +400,7 @@ def build():
                 par += 1
             else:
                 gap += 1
-            rows.append({**f, "positions": statuses, "position": pos, "tag": tag_for(f)})
+            rows.append({**f, "positions": statuses, "position": pos, "tag": tag_for(f, app["id"])})
         app2 = {**app, "competitors": comps, "features": rows,
                 "stats": {"advantages": adv, "parity": par, "gaps": gap,
                           "partial": part, "shipped": shipped, "total": len(rows)}}

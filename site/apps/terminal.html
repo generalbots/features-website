@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terminal — feature parity · General Bots</title>
-<meta name="description" content="Terminal: Shell inside your workspace VM, next to the conversation files. Compare 25 documented capabilities with Warp, iTerm2, VS Code.">
+<meta name="description" content="Terminal: Shell inside your workspace VM, next to the conversation files. Compare 5 documented capabilities with Warp, iTerm2, VS Code.">
 <meta name="theme-color" content="#050505">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="../assets/gb-favicon-v2.ico" sizes="any">
@@ -13,19 +13,19 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="General Bots">
 <meta property="og:title" content="Terminal — feature parity · General Bots">
-<meta property="og:description" content="Terminal: Shell inside your workspace VM, next to the conversation files. Compare 25 documented capabilities with Warp, iTerm2, VS Code.">
+<meta property="og:description" content="Terminal: Shell inside your workspace VM, next to the conversation files. Compare 5 documented capabilities with Warp, iTerm2, VS Code.">
 <meta property="og:url" content="https://features.generalbots.org/apps/terminal.html">
 <meta property="og:image" content="https://features.generalbots.org/assets/og.png?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Terminal — feature parity · General Bots">
-<meta name="twitter:description" content="Terminal: Shell inside your workspace VM, next to the conversation files. Compare 25 documented capabilities with Warp, iTerm2, VS Code.">
+<meta name="twitter:description" content="Terminal: Shell inside your workspace VM, next to the conversation files. Compare 5 documented capabilities with Warp, iTerm2, VS Code.">
 <meta name="twitter:image" content="https://features.generalbots.org/assets/og.png?v=1">
 <link rel="stylesheet" href="../assets/styles.css?v=3e2861a784">
 <noscript><style>html.i18n-pending body{visibility:visible !important}</style></noscript>
 <script>
 (function(){try{var t=localStorage.getItem('gbf-theme')||'dark';document.documentElement.dataset.theme=t==='light'?'light':(t==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('gbf-lang')||'en';var seg=location.pathname.split('/');for(var i=0;i<seg.length;i++){if(['en','pt','es','fr','de','it','ja','zh-cn','ko','ru'].indexOf(seg[i])>=0){if(!q)l=seg[i];break;}}document.documentElement.dataset.lang=l;if(l!=='en')document.documentElement.classList.add('i18n-pending');document.documentElement.lang=(l==='pt'?'pt-BR':(l==='zh-cn'?'zh-CN':(l==='ja'?'ja':(l==='ko'?'ko':l))));}catch(e){}})();
 </script>
-<script>window.__APP__ = {id:"terminal", name:"Terminal", rows:[{"n": "New Tab", "d": "Create new terminal session", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/terminal.md", "ps": ["yes", "yes", "yes"]}, {"n": "Close Tab", "d": "Close current terminal", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/terminal.md", "ps": ["yes", "yes", "yes"]}, {"n": "Switch Tabs", "d": "Navigate between terminals", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/terminal.md", "ps": ["yes", "yes", "yes"]}, {"n": "Rename Tab", "d": "Label terminals by purpose", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/terminal.md", "ps": ["yes", "yes", "yes"]}, {"n": "Split Panes", "d": "View multiple terminals side-by-side", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/terminal.md", "ps": ["yes", "yes", "yes"]}, {"n": "Shell Access", "d": "Bash, Zsh, or PowerShell support", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/terminal.md", "ps": ["yes", "yes", "yes"]}, {"n": "Command History", "d": "Navigate through previous commands", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/terminal.md", "ps": ["yes", "yes", "yes"]}, {"n": "Auto-Complete", "d": "Tab completion for commands and paths", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/terminal.md", "ps": ["yes", "yes", "yes"]}, {"n": "Aliases", "d": "Custom command shortcuts", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/terminal.md", "ps": ["yes", "yes", "yes"]}, {"n": "Environment Variables", "d": "Set and use environment variables", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/terminal.md", "ps": ["yes", "yes", "yes"]}, {"n": "Copy Selection", "d": "Copy selected text to clipboard", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/terminal.md", "ps": ["yes", "yes", "yes"]}, {"n": "Paste Clipboard", "d": "Paste text at cursor position", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/terminal.md", "ps": ["yes", "yes", "yes"]}, {"n": "Copy Output", "d": "Copy command output directly", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/terminal.md", "ps": ["yes", "yes", "yes"]}, {"n": "Paste as Block", "d": "Paste multi-line text as single command", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/terminal.md", "ps": ["yes", "yes", "yes"]}, {"n": "Find in Output", "d": "Search current terminal buffer", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/terminal.md", "ps": ["yes", "yes", "yes"]}, {"n": "Find in History", "d": "Search command history", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/terminal.md", "ps": ["yes", "yes", "yes"]}, {"n": "Regex Support", "d": "Use regular expressions", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/terminal.md", "ps": ["yes", "yes", "yes"]}, {"n": "Highlight Matches", "d": "Visual highlighting of results", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/terminal.md", "ps": ["yes", "yes", "yes"]}, {"n": "Scroll Buffer", "d": "Configurable output history size", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/terminal.md", "ps": ["yes", "yes", "yes"]}, {"n": "Scroll to Top", "d": "Jump to beginning of output", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/terminal.md", "ps": ["yes", "yes", "yes"]}, {"n": "Scroll to Bottom", "d": "Jump to most recent output", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/terminal.md", "ps": ["yes", "yes", "yes"]}, {"n": "Page Up/Down", "d": "Navigate by page", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/terminal.md", "ps": ["yes", "yes", "yes"]}, {"n": "AI assistant can operate it", "d": "The same agent that chats can open this app and act on it through typed app actions, with the result returned to the conversation.", "s": "ga", "p": "advantage", "t": "ai", "e": "", "ps": ["partial", "partial", "partial"]}, {"n": "Single sign-on and role-based access", "d": "Shared identity, roles, consent scopes and per-tenant isolation from the platform, not a separate account per app.", "s": "ga", "p": "advantage", "t": "enterprise", "e": "", "ps": ["partial", "partial", "partial"]}, {"n": "Self-hosted or managed deployment", "d": "The whole suite \u2014 this app included \u2014 runs on your own infrastructure or as a managed service.", "s": "ga", "p": "parity", "t": "sovereignty", "e": "", "ps": ["partial", "yes", "partial"]}]};</script>
+<script>window.__APP__ = {id:"terminal", name:"Terminal", rows:[{"n": "Terminal workspace", "d": "Shell inside your workspace VM, next to the conversation files.", "s": "shipped", "p": "parity", "t": "core", "e": "botserver/src/apps/registry/entries.rs", "ps": ["yes", "yes", "yes"]}, {"n": "Suite window and data model", "d": "Terminal runs as a window in the suite with the shared identity, data store and audit layer.", "s": "shipped", "p": "advantage", "t": "enterprise", "e": "botserver/src/apps/registry/entries.rs", "ps": ["partial", "partial", "partial"]}, {"n": "AI assistant can operate it", "d": "The same agent that chats can open this app and act on it through typed app actions, with the result returned to the conversation.", "s": "ga", "p": "advantage", "t": "ai", "e": "", "ps": ["partial", "partial", "partial"]}, {"n": "Single sign-on and role-based access", "d": "Shared identity, roles, consent scopes and per-tenant isolation from the platform, not a separate account per app.", "s": "ga", "p": "advantage", "t": "enterprise", "e": "", "ps": ["partial", "partial", "partial"]}, {"n": "Self-hosted or managed deployment", "d": "The whole suite \u2014 this app included \u2014 runs on your own infrastructure or as a managed service.", "s": "ga", "p": "parity", "t": "sovereignty", "e": "", "ps": ["partial", "yes", "partial"]}]};</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a><header class="topbar">
@@ -82,13 +82,13 @@
           <p class="app-lede">Shell inside your workspace VM, next to the conversation files.</p>
           <div class="app-meta">
             <span class="badge preview"><span class="dot"></span>Preview</span>
-            <span class="badge">25 <span data-i18n="app.capabilities">capabilities</span></span>
+            <span class="badge">5 <span data-i18n="app.capabilities">capabilities</span></span>
             <span class="badge">3 <span data-i18n="app.competitors">competitors</span></span>
             <span class="badge" title="Documented in the General Bots source tree" data-i18n="app.sourceBacked">source-backed</span>
           </div>
         </div>
         <div class="app-side">
-          <div class="score-card"><div class="k" data-i18n="app.parityPicture">Parity picture</div><div class="v">2 <span style="color:var(--accent-text)" data-i18n="app.adv">advantage</span> · 23 <span data-i18n="app.parityWord">parity</span></div>
+          <div class="score-card"><div class="k" data-i18n="app.parityPicture">Parity picture</div><div class="v">3 <span style="color:var(--accent-text)" data-i18n="app.adv">advantage</span> · 2 <span data-i18n="app.parityWord">parity</span></div>
             <div class="s">0 <span data-i18n="app.gapWord">gaps</span> · 0 <span data-i18n="app.partialWord">partial / local-only</span></div></div>
           <div class="score-card"><div class="k" data-i18n="app.comparedWith">Compared with</div><div class="v" style="font-size:15px;line-height:1.5">Warp · iTerm2 · VS Code</div>
             <div class="s">Best products for this kind of app, based on publicly documented capability.</div></div>
@@ -100,29 +100,29 @@
     <div class="lineup"><div class="who gb">
       <div class="top"><span class="mark">GB</span><div><div class="nm">General Bots</div><div class="vd">This edition</div></div></div>
       <div class="type">Open-source · self-hosted</div>
-      <div class="bar"><span class="a" style="width:8.0%"></span><span class="p" style="width:92.0%"></span><span class="g" style="width:0.0%"></span></div>
-      <div class="sub"><span>2 advantages</span><span>23 at parity</span></div>
+      <div class="bar"><span class="a" style="width:60.0%"></span><span class="p" style="width:40.0%"></span><span class="g" style="width:0.0%"></span></div>
+      <div class="sub"><span>3 advantages</span><span>2 at parity</span></div>
     </div><div class="who">
       <div class="top"><span class="mark">Wp</span><div><div class="nm">Warp</div><div class="vd">Warp</div></div></div>
       <div class="type">dev</div>
-      <div class="bar"><span class="p" style="width:88.0%"></span><span class="g" style="width:12.0%"></span></div>
-      <div class="sub"><span>22 matched</span><span>3 partial</span></div>
+      <div class="bar"><span class="p" style="width:20.0%"></span><span class="g" style="width:80.0%"></span></div>
+      <div class="sub"><span>1 matched</span><span>4 partial</span></div>
       <div class="sub" style="margin-top:4px"><a href="https://www.warp.dev/" target="_blank" rel="noopener nofollow">official page ↗</a></div>
     </div><div class="who">
       <div class="top"><span class="mark">iT</span><div><div class="nm">iTerm2</div><div class="vd">iTerm2</div></div></div>
       <div class="type">oss</div>
-      <div class="bar"><span class="p" style="width:92.0%"></span><span class="g" style="width:8.0%"></span></div>
-      <div class="sub"><span>23 matched</span><span>2 partial</span></div>
+      <div class="bar"><span class="p" style="width:40.0%"></span><span class="g" style="width:60.0%"></span></div>
+      <div class="sub"><span>2 matched</span><span>3 partial</span></div>
       <div class="sub" style="margin-top:4px"><a href="https://iterm2.com/" target="_blank" rel="noopener nofollow">official page ↗</a></div>
     </div><div class="who">
       <div class="top"><span class="mark">VS</span><div><div class="nm">VS Code</div><div class="vd">Microsoft</div></div></div>
       <div class="type">dev</div>
-      <div class="bar"><span class="p" style="width:88.0%"></span><span class="g" style="width:12.0%"></span></div>
-      <div class="sub"><span>22 matched</span><span>3 partial</span></div>
+      <div class="bar"><span class="p" style="width:20.0%"></span><span class="g" style="width:80.0%"></span></div>
+      <div class="sub"><span>1 matched</span><span>4 partial</span></div>
       <div class="sub" style="margin-top:4px"><a href="https://code.visualstudio.com/" target="_blank" rel="noopener nofollow">official page ↗</a></div>
     </div></div>
 
-    <div class="section-head"><h2 data-i18n="app.capabilityTable">Capability table</h2><span class="hint">25 <span data-i18n="app.documentedRows">documented rows</span></span><span class="line"></span></div>
+    <div class="section-head"><h2 data-i18n="app.capabilityTable">Capability table</h2><span class="hint">5 <span data-i18n="app.documentedRows">documented rows</span></span><span class="line"></span></div>
     <div class="toolbar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
       <div class="seg" role="group" aria-label="Filter by position">
         <button data-pos-filter="all" aria-pressed="true" data-i18n="filter.all">All</button>
@@ -132,7 +132,7 @@
         <button data-pos-filter="partial" aria-pressed="false" data-i18n="filter.partial">Partial</button>
       </div>
       <div class="search-wrap" style="max-width:280px;flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><input class="search-input" id="appQ" type="search" placeholder="Filter this app…" aria-label="Filter this app" data-i18n-placeholder="app.filterPlaceholder"></div>
-      <span class="result-count" id="appCount">25 shown</span>
+      <span class="result-count" id="appCount">5 shown</span>
     </div>
     <div class="table-wrap">
 <table class="features" style="min-width:980px">
@@ -145,137 +145,17 @@
     <th scope="col" data-i18n="table.source">Source</th>
   </tr></thead>
   <tbody id="rows"><tr data-app="terminal" data-pos="parity" data-state="shipped" data-tag="core" data-cat="dev" data-appstate="preview">
-  <td class="cap"><div class="name">New Tab</div><div class="desc">Create new terminal session</div></td>
+  <td class="cap"><div class="name">Terminal workspace</div><div class="desc">Shell inside your workspace VM, next to the conversation files.</div></td>
   <td><span class="state shipped">Shipped</span></td>
   <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
   <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/terminal.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/terminal.md">source ↗</a></td>
-</tr><tr data-app="terminal" data-pos="parity" data-state="shipped" data-tag="core" data-cat="dev" data-appstate="preview">
-  <td class="cap"><div class="name">Close Tab</div><div class="desc">Close current terminal</div></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/apps/registry/entries.rs" target="_blank" rel="noopener" title="botserver/src/apps/registry/entries.rs">source ↗</a></td>
+</tr><tr data-app="terminal" data-pos="advantage" data-state="shipped" data-tag="enterprise" data-cat="dev" data-appstate="preview">
+  <td class="cap"><div class="name">Suite window and data model</div><div class="desc">Terminal runs as a window in the suite with the shared identity, data store and audit layer.</div></td>
   <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/terminal.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/terminal.md">source ↗</a></td>
-</tr><tr data-app="terminal" data-pos="parity" data-state="shipped" data-tag="core" data-cat="dev" data-appstate="preview">
-  <td class="cap"><div class="name">Switch Tabs</div><div class="desc">Navigate between terminals</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/terminal.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/terminal.md">source ↗</a></td>
-</tr><tr data-app="terminal" data-pos="parity" data-state="shipped" data-tag="core" data-cat="dev" data-appstate="preview">
-  <td class="cap"><div class="name">Rename Tab</div><div class="desc">Label terminals by purpose</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/terminal.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/terminal.md">source ↗</a></td>
-</tr><tr data-app="terminal" data-pos="parity" data-state="shipped" data-tag="core" data-cat="dev" data-appstate="preview">
-  <td class="cap"><div class="name">Split Panes</div><div class="desc">View multiple terminals side-by-side</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/terminal.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/terminal.md">source ↗</a></td>
-</tr><tr data-app="terminal" data-pos="parity" data-state="shipped" data-tag="core" data-cat="dev" data-appstate="preview">
-  <td class="cap"><div class="name">Shell Access</div><div class="desc">Bash, Zsh, or PowerShell support</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/terminal.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/terminal.md">source ↗</a></td>
-</tr><tr data-app="terminal" data-pos="parity" data-state="shipped" data-tag="core" data-cat="dev" data-appstate="preview">
-  <td class="cap"><div class="name">Command History</div><div class="desc">Navigate through previous commands</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/terminal.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/terminal.md">source ↗</a></td>
-</tr><tr data-app="terminal" data-pos="parity" data-state="shipped" data-tag="core" data-cat="dev" data-appstate="preview">
-  <td class="cap"><div class="name">Auto-Complete</div><div class="desc">Tab completion for commands and paths</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/terminal.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/terminal.md">source ↗</a></td>
-</tr><tr data-app="terminal" data-pos="parity" data-state="shipped" data-tag="core" data-cat="dev" data-appstate="preview">
-  <td class="cap"><div class="name">Aliases</div><div class="desc">Custom command shortcuts</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/terminal.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/terminal.md">source ↗</a></td>
-</tr><tr data-app="terminal" data-pos="parity" data-state="shipped" data-tag="core" data-cat="dev" data-appstate="preview">
-  <td class="cap"><div class="name">Environment Variables</div><div class="desc">Set and use environment variables</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/terminal.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/terminal.md">source ↗</a></td>
-</tr><tr data-app="terminal" data-pos="parity" data-state="shipped" data-tag="core" data-cat="dev" data-appstate="preview">
-  <td class="cap"><div class="name">Copy Selection</div><div class="desc">Copy selected text to clipboard</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/terminal.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/terminal.md">source ↗</a></td>
-</tr><tr data-app="terminal" data-pos="parity" data-state="shipped" data-tag="core" data-cat="dev" data-appstate="preview">
-  <td class="cap"><div class="name">Paste Clipboard</div><div class="desc">Paste text at cursor position</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/terminal.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/terminal.md">source ↗</a></td>
-</tr><tr data-app="terminal" data-pos="parity" data-state="shipped" data-tag="core" data-cat="dev" data-appstate="preview">
-  <td class="cap"><div class="name">Copy Output</div><div class="desc">Copy command output directly</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/terminal.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/terminal.md">source ↗</a></td>
-</tr><tr data-app="terminal" data-pos="parity" data-state="shipped" data-tag="core" data-cat="dev" data-appstate="preview">
-  <td class="cap"><div class="name">Paste as Block</div><div class="desc">Paste multi-line text as single command</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/terminal.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/terminal.md">source ↗</a></td>
-</tr><tr data-app="terminal" data-pos="parity" data-state="shipped" data-tag="core" data-cat="dev" data-appstate="preview">
-  <td class="cap"><div class="name">Find in Output</div><div class="desc">Search current terminal buffer</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/terminal.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/terminal.md">source ↗</a></td>
-</tr><tr data-app="terminal" data-pos="parity" data-state="shipped" data-tag="core" data-cat="dev" data-appstate="preview">
-  <td class="cap"><div class="name">Find in History</div><div class="desc">Search command history</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/terminal.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/terminal.md">source ↗</a></td>
-</tr><tr data-app="terminal" data-pos="parity" data-state="shipped" data-tag="core" data-cat="dev" data-appstate="preview">
-  <td class="cap"><div class="name">Regex Support</div><div class="desc">Use regular expressions</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/terminal.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/terminal.md">source ↗</a></td>
-</tr><tr data-app="terminal" data-pos="parity" data-state="shipped" data-tag="core" data-cat="dev" data-appstate="preview">
-  <td class="cap"><div class="name">Highlight Matches</div><div class="desc">Visual highlighting of results</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/terminal.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/terminal.md">source ↗</a></td>
-</tr><tr data-app="terminal" data-pos="parity" data-state="shipped" data-tag="core" data-cat="dev" data-appstate="preview">
-  <td class="cap"><div class="name">Scroll Buffer</div><div class="desc">Configurable output history size</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/terminal.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/terminal.md">source ↗</a></td>
-</tr><tr data-app="terminal" data-pos="parity" data-state="shipped" data-tag="core" data-cat="dev" data-appstate="preview">
-  <td class="cap"><div class="name">Scroll to Top</div><div class="desc">Jump to beginning of output</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/terminal.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/terminal.md">source ↗</a></td>
-</tr><tr data-app="terminal" data-pos="parity" data-state="shipped" data-tag="core" data-cat="dev" data-appstate="preview">
-  <td class="cap"><div class="name">Scroll to Bottom</div><div class="desc">Jump to most recent output</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/terminal.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/terminal.md">source ↗</a></td>
-</tr><tr data-app="terminal" data-pos="parity" data-state="shipped" data-tag="core" data-cat="dev" data-appstate="preview">
-  <td class="cap"><div class="name">Page Up/Down</div><div class="desc">Navigate by page</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/terminal.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/terminal.md">source ↗</a></td>
+  <td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td>
+  <td><span class="state advantage">Advantage</span></td>
+  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/apps/registry/entries.rs" target="_blank" rel="noopener" title="botserver/src/apps/registry/entries.rs">source ↗</a></td>
 </tr><tr data-app="terminal" data-pos="advantage" data-state="ga" data-tag="ai" data-cat="dev" data-appstate="preview">
   <td class="cap"><div class="name">AI assistant can operate it</div><div class="desc">The same agent that chats can open this app and act on it through typed app actions, with the result returned to the conversation.</div></td>
   <td><span class="state ga">GA</span></td>
@@ -305,7 +185,7 @@
       <span class="it"><span class="state parity">Parity</span> matches the best</span>
       <span class="it"><span class="state gap">Gap</span> best product does more</span>
     </div>
-    <div class="note"><strong data-i18n="app.howToRead">How to read this.</strong> General Bots rows are documented capabilities from the source tree (evidence link on every row). Competitor rows reflect publicly documented product capability at product level, not every plan, add-on or region; they were checked on 2026-12-03. Terminal is marked Preview in the General Bots support matrix. <a href="../methodology.html" data-i18n="app.readMethod">Read the methodology</a>.</div>
+    <div class="note"><strong data-i18n="app.howToRead">How to read this.</strong> General Bots rows are documented capabilities from the source tree (evidence link on every row). Competitor rows reflect publicly documented product capability at product level, not every plan, add-on or region; they were checked on 2026-12-05. Terminal is marked Preview in the General Bots support matrix. <a href="../methodology.html" data-i18n="app.readMethod">Read the methodology</a>.</div>
     <nav class="pager" aria-label="App navigation">
       <a href="plugins.html"><div class="dir" data-i18n="app.prev">← Previous app</div><div class="nm">Plugins</div></a>
       <a class="next" href="approvals.html"><div class="dir" data-i18n="app.next">Next app →</div><div class="nm">Approvals</div></a>
@@ -316,7 +196,7 @@
   <div class="footer-inner">
     <div class="left">
       <img src="../assets/gb-logo.png" alt="General Bots">
-      <span>Feature parity index · refreshed 2026-12-03 · built in Brazil</span>
+      <span>Feature parity index · refreshed 2026-12-05 · built in Brazil</span>
     </div>
     <div class="links">
       <a href="../methodology.html">Methodology</a>
@@ -327,7 +207,7 @@
     </div>
   </div>
 </footer>
-<script>window.__GBF__ = {root:"../", updated:"2026-12-03"};</script>
+<script>window.__GBF__ = {root:"../", updated:"2026-12-05"};</script>
 <script src="../assets/app.js?v=3e2861a784" defer></script>
 </body>
 </html>
