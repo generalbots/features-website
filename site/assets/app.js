@@ -198,10 +198,33 @@
   /* ---------------- mobile rail ---------------- */
   const rail = $("#rail");
   const railToggle = $("#railToggle");
-  railToggle?.addEventListener("click", () => {
-    const open = rail.classList.toggle("open");
-    railToggle.setAttribute("aria-expanded", String(open));
+  const mobileMedia = window.matchMedia("(max-width: 860px)");
+  const railScrim = document.createElement("button");
+  railScrim.type = "button";
+  railScrim.className = "rail-scrim";
+  railScrim.setAttribute("aria-label", "Close filters");
+  rail?.insertAdjacentElement("afterend", railScrim);
+
+  function setRail(open) {
+    if (!rail) return;
+    if (open) rail.dispatchEvent(new CustomEvent("gbf:reset-rail"));
+    rail.classList.toggle("open", open);
+    document.body.classList.toggle("rail-open", open);
+    railToggle?.setAttribute("aria-expanded", String(open));
+    if (open) $("#q", rail)?.focus({ preventScroll: true });
+  }
+  railToggle?.addEventListener("click", () => setRail(!rail.classList.contains("open")));
+  railScrim.addEventListener("click", () => { setRail(false); railToggle?.focus(); });
+  rail?.addEventListener("click", (e) => {
+    if (mobileMedia.matches && e.target.closest("a")) setRail(false);
   });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && rail?.classList.contains("open")) {
+      setRail(false);
+      railToggle?.focus();
+    }
+  });
+  mobileMedia.addEventListener("change", () => setRail(false));
 
   /* ---------------- helpers ---------------- */
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({
@@ -213,6 +236,7 @@
     parity: "Parity", gap: "Gap"
   }[s] || s);
   const pill = (s) => `<span class="state ${esc(s)}">${esc(label(s))}</span>`;
+  const cellLabel = (text, key = "") => `<span class="cell-label"${key ? ` data-i18n="${esc(key)}"` : ""}>${esc(text)}</span>`;
   const ico = (s) => {
     const ch = s === "yes" ? "✓" : s === "partial" ? "◐" : "—";
     return `<span class="ico ${esc(s)}" title="${esc(label(s))}">${ch}</span>`;
@@ -225,10 +249,10 @@
     const bestName = r.bn || "";
     return `<tr data-app="${esc(r.a)}" data-pos="${esc(r.p)}" data-state="${esc(r.s)}" data-tag="${esc(r.t)}" data-cat="${esc(r.c)}" data-appstate="${esc(r.cs)}">
   <td class="cap"><div class="appref">${esc(r.an)}</div><div class="name">${esc(r.n)}</div><div class="desc">${esc(r.d)}</div></td>
-  <td>${pill(r.s)}</td>
-  <td class="cell-center"><div class="ico-cell">${ico(r.b)}<span class="lbl">${esc(bestName)}</span></div></td>
-  <td>${pill(r.p)}</td>
-  <td>${source(r.e)}</td>
+  <td>${cellLabel("General Bots", "table.gb")}${pill(r.s)}</td>
+  <td class="cell-center">${cellLabel("Best of market", "table.best")}<div class="ico-cell">${ico(r.b)}<span class="lbl">${esc(bestName)}</span></div></td>
+  <td>${cellLabel("Position", "table.position")}${pill(r.p)}</td>
+  <td>${cellLabel("Source", "table.source")}${source(r.e)}</td>
 </tr>`;
   }
 
@@ -277,12 +301,42 @@
       if (key === "rail") $(".shell")?.classList.toggle("rail-collapsed", closed);
       btn.setAttribute("aria-expanded", String(!closed));
     }
+    if (key === "rail") {
+      pane.addEventListener("gbf:reset-rail", () => { closed = false; apply(); });
+    }
     apply();
     btn.addEventListener("click", () => {
+      if (key === "rail" && mobileMedia.matches) {
+        setRail(false);
+        railToggle?.focus();
+        return;
+      }
       closed = !closed;
       try { localStorage.setItem(store, closed ? "1" : "0"); } catch (e) { /* private mode */ }
       apply();
     });
+  });
+
+  /* ---------------- compact workspace switch ---------------- */
+  const workspaceMedia = window.matchMedia("(max-width: 1240px)");
+  $$(".workspace").forEach((ws) => {
+    const switcher = ws.previousElementSibling;
+    if (!switcher?.classList.contains("workspace-switch")) return;
+    const buttons = $$("[data-workspace-view]", switcher);
+    function setView(view) {
+      ws.dataset.mobileView = view === "cards" ? "cards" : "table";
+      buttons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.workspaceView === ws.dataset.mobileView));
+      });
+    }
+    function sync() {
+      switcher.hidden = !workspaceMedia.matches;
+      if (workspaceMedia.matches) setView(ws.dataset.mobileView || "table");
+      else delete ws.dataset.mobileView;
+    }
+    buttons.forEach((button) => button.addEventListener("click", () => setView(button.dataset.workspaceView)));
+    workspaceMedia.addEventListener("change", sync);
+    sync();
   });
 
   /* ---------------- dismissible heroes ---------------- */
@@ -371,6 +425,7 @@
       empty.hidden = list.length > 0;
       $("#boardWrap").style.display = list.length ? "" : "none";
       filterCards();
+      applyLang();
       applyContent(rowsEl);
       if (countEl) applyContent(countEl);
     }
@@ -460,12 +515,13 @@
       });
       appRows.innerHTML = list.map((r) => `<tr data-pos="${esc(r.p)}">
   <td class="cap"><div class="name">${esc(r.n)}</div><div class="desc">${esc(r.d)}</div></td>
-  <td>${pill(r.s)}</td>
-  ${r.ps.map((s) => `<td class="cell-center">${ico(s)}</td>`).join("")}
-  <td>${pill(r.p)}</td>
-  <td>${source(r.e)}</td>
+  <td>${cellLabel("General Bots", "table.gb")}${pill(r.s)}</td>
+  ${r.ps.map((s, i) => `<td class="cell-center">${cellLabel(app.competitors?.[i] || "Competitor")}${ico(s)}</td>`).join("")}
+  <td>${cellLabel("Position", "table.position")}${pill(r.p)}</td>
+  <td>${cellLabel("Source", "table.source")}${source(r.e)}</td>
 </tr>`).join("");
       if (count) count.textContent = `${list.length} shown`;
+      applyLang();
       applyContent(appRows);
       if (count) applyContent(count);
     };

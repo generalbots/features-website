@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="General Bots — features &amp; parity, app by app">
 <meta name="twitter:description" content="A living map of 72 General Bots apps and 1101 documented capabilities, compared with the best product in each category. Source-backed, self-hosted, open source.">
 <meta name="twitter:image" content="https://features.generalbots.org/assets/og.png?v=1">
-<link rel="stylesheet" href="assets/styles.css?v=5b9865a2ae">
+<link rel="stylesheet" href="assets/styles.css?v=00f1cda4db">
 <noscript><style>html.i18n-pending body{visibility:visible !important}</style></noscript>
 <script>
 (function(){try{var t=localStorage.getItem('gbf-theme')||'dark';document.documentElement.dataset.theme=t==='light'?'light':(t==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('gbf-lang')||'en';var seg=location.pathname.split('/');for(var i=0;i<seg.length;i++){if(['en','pt','es','fr','de','it','ja','zh-cn','ko','ru'].indexOf(seg[i])>=0){if(!q)l=seg[i];break;}}document.documentElement.dataset.lang=l;if(l!=='en')document.documentElement.classList.add('i18n-pending');document.documentElement.lang=(l==='pt'?'pt-BR':(l==='zh-cn'?'zh-CN':(l==='ja'?'ja':(l==='ko'?'ko':l))));}catch(e){}})();
@@ -96,6 +96,10 @@
       </div>
     </section>
 
+    <div class="workspace-switch" role="group" aria-label="Choose panel" hidden>
+  <button type="button" data-workspace-view="cards" aria-controls="paneCards" aria-pressed="false" data-i18n="section.apps">Pick an app</button>
+  <button type="button" data-workspace-view="table" aria-controls="paneTable" aria-pressed="true" data-i18n="section.board">General board</button>
+</div>
     <section class="workspace" aria-label="Apps and capability board">
       <div class="pane pane-cards" id="paneCards">
         <div class="pane-head">
@@ -121,7 +125,7 @@
     </div>
     <div class="meta">
       <span class="badge ga"><span class="dot"></span>GA</span>
-      <span class="count">21 capabilities · 4 adv</span>
+      <span class="count"><span>21 <span data-i18n="app.capabilities">capabilities</span></span><span>4 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/drive.html"
@@ -143,7 +147,7 @@
     </div>
     <div class="meta">
       <span class="badge ga"><span class="dot"></span>GA</span>
-      <span class="count">20 capabilities · 2 adv</span>
+      <span class="count"><span>20 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/browser.html"
@@ -165,7 +169,7 @@
     </div>
     <div class="meta">
       <span class="badge ga"><span class="dot"></span>GA</span>
-      <span class="count">24 capabilities · 3 adv</span>
+      <span class="count"><span>24 <span data-i18n="app.capabilities">capabilities</span></span><span>3 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/docs.html"
@@ -187,7 +191,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">32 capabilities · 5 adv</span>
+      <span class="count"><span>32 <span data-i18n="app.capabilities">capabilities</span></span><span>5 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/sheet.html"
@@ -209,7 +213,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">35 capabilities · 2 adv</span>
+      <span class="count"><span>35 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/slides.html"
@@ -231,7 +235,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">33 capabilities · 2 adv</span>
+      <span class="count"><span>33 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/paper.html"
@@ -253,7 +257,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">14 capabilities · 3 adv</span>
+      <span class="count"><span>14 <span data-i18n="app.capabilities">capabilities</span></span><span>3 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/mail.html"
@@ -275,7 +279,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">15 capabilities · 1 adv</span>
+      <span class="count"><span>15 <span data-i18n="app.capabilities">capabilities</span></span><span>1 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/calendar.html"
@@ -297,7 +301,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">11 capabilities · 2 adv</span>
+      <span class="count"><span>11 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/tasks.html"
@@ -319,7 +323,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">13 capabilities · 5 adv</span>
+      <span class="count"><span>13 <span data-i18n="app.capabilities">capabilities</span></span><span>5 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/crm.html"
@@ -341,7 +345,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">8 capabilities · 2 adv</span>
+      <span class="count"><span>8 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/analytics.html"
@@ -363,7 +367,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">13 capabilities · 4 adv</span>
+      <span class="count"><span>13 <span data-i18n="app.capabilities">capabilities</span></span><span>4 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/vibe.html"
@@ -385,7 +389,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">19 capabilities · 3 adv</span>
+      <span class="count"><span>19 <span data-i18n="app.capabilities">capabilities</span></span><span>3 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/integrations.html"
@@ -407,7 +411,7 @@
     </div>
     <div class="meta">
       <span class="badge ga"><span class="dot"></span>GA</span>
-      <span class="count">14 capabilities · 1 adv</span>
+      <span class="count"><span>14 <span data-i18n="app.capabilities">capabilities</span></span><span>1 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/automations.html"
@@ -429,7 +433,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">7 capabilities · 2 adv</span>
+      <span class="count"><span>7 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/concierge.html"
@@ -451,7 +455,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">6 capabilities · 3 adv</span>
+      <span class="count"><span>6 <span data-i18n="app.capabilities">capabilities</span></span><span>3 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/jukebox.html"
@@ -473,7 +477,7 @@
     </div>
     <div class="meta">
       <span class="badge ga"><span class="dot"></span>GA</span>
-      <span class="count">8 capabilities · 5 adv</span>
+      <span class="count"><span>8 <span data-i18n="app.capabilities">capabilities</span></span><span>5 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/learn.html"
@@ -495,7 +499,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">28 capabilities · 4 adv</span>
+      <span class="count"><span>28 <span data-i18n="app.capabilities">capabilities</span></span><span>4 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/research.html"
@@ -517,7 +521,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">11 capabilities · 3 adv</span>
+      <span class="count"><span>11 <span data-i18n="app.capabilities">capabilities</span></span><span>3 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/video.html"
@@ -539,7 +543,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">23 capabilities · 1 adv</span>
+      <span class="count"><span>23 <span data-i18n="app.capabilities">capabilities</span></span><span>1 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/vision.html"
@@ -561,7 +565,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">23 capabilities · 4 adv</span>
+      <span class="count"><span>23 <span data-i18n="app.capabilities">capabilities</span></span><span>4 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/fraud.html"
@@ -583,7 +587,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">16 capabilities · 3 adv</span>
+      <span class="count"><span>16 <span data-i18n="app.capabilities">capabilities</span></span><span>3 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/attendant.html"
@@ -605,7 +609,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">21 capabilities · 6 adv</span>
+      <span class="count"><span>21 <span data-i18n="app.capabilities">capabilities</span></span><span>6 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/banking.html"
@@ -627,7 +631,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">23 capabilities · 3 adv</span>
+      <span class="count"><span>23 <span data-i18n="app.capabilities">capabilities</span></span><span>3 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/billing.html"
@@ -649,7 +653,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">16 capabilities · 2 adv</span>
+      <span class="count"><span>16 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/campaigns.html"
@@ -671,7 +675,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">26 capabilities · 2 adv</span>
+      <span class="count"><span>26 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/compliance.html"
@@ -693,7 +697,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">30 capabilities · 5 adv</span>
+      <span class="count"><span>30 <span data-i18n="app.capabilities">capabilities</span></span><span>5 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/events.html"
@@ -715,7 +719,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">7 capabilities · 3 adv</span>
+      <span class="count"><span>7 <span data-i18n="app.capabilities">capabilities</span></span><span>3 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/hr.html"
@@ -737,7 +741,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">11 capabilities · 2 adv</span>
+      <span class="count"><span>11 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/handoff.html"
@@ -759,7 +763,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">15 capabilities · 7 adv</span>
+      <span class="count"><span>15 <span data-i18n="app.capabilities">capabilities</span></span><span>7 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/kyc.html"
@@ -781,7 +785,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">13 capabilities · 2 adv</span>
+      <span class="count"><span>13 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/lists.html"
@@ -803,7 +807,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">34 capabilities · 4 adv</span>
+      <span class="count"><span>34 <span data-i18n="app.capabilities">capabilities</span></span><span>4 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/pos.html"
@@ -825,7 +829,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">23 capabilities · 3 adv</span>
+      <span class="count"><span>23 <span data-i18n="app.capabilities">capabilities</span></span><span>3 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/people.html"
@@ -847,7 +851,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">24 capabilities · 2 adv</span>
+      <span class="count"><span>24 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/products.html"
@@ -869,7 +873,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">12 capabilities · 2 adv</span>
+      <span class="count"><span>12 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/project.html"
@@ -891,7 +895,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">29 capabilities · 2 adv</span>
+      <span class="count"><span>29 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/retail.html"
@@ -913,7 +917,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">9 capabilities · 2 adv</span>
+      <span class="count"><span>9 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/social.html"
@@ -935,7 +939,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">24 capabilities · 2 adv</span>
+      <span class="count"><span>24 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/tax.html"
@@ -957,7 +961,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">20 capabilities · 4 adv</span>
+      <span class="count"><span>20 <span data-i18n="app.capabilities">capabilities</span></span><span>4 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/tickets.html"
@@ -979,7 +983,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">14 capabilities · 3 adv</span>
+      <span class="count"><span>14 <span data-i18n="app.capabilities">capabilities</span></span><span>3 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/database.html"
@@ -1001,7 +1005,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">5 capabilities · 1 adv</span>
+      <span class="count"><span>5 <span data-i18n="app.capabilities">capabilities</span></span><span>1 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/editor.html"
@@ -1023,7 +1027,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">5 capabilities · 4 adv</span>
+      <span class="count"><span>5 <span data-i18n="app.capabilities">capabilities</span></span><span>4 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/plugins.html"
@@ -1045,7 +1049,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">6 capabilities · 1 adv</span>
+      <span class="count"><span>6 <span data-i18n="app.capabilities">capabilities</span></span><span>1 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/terminal.html"
@@ -1067,7 +1071,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">5 capabilities · 3 adv</span>
+      <span class="count"><span>5 <span data-i18n="app.capabilities">capabilities</span></span><span>3 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/approvals.html"
@@ -1089,7 +1093,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">7 capabilities · 2 adv</span>
+      <span class="count"><span>7 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/canvas.html"
@@ -1111,7 +1115,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">27 capabilities · 2 adv</span>
+      <span class="count"><span>27 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/clock.html"
@@ -1133,7 +1137,7 @@
     </div>
     <div class="meta">
       <span class="badge deprecated"><span class="dot"></span>Deprecated</span>
-      <span class="count">4 capabilities · 3 adv</span>
+      <span class="count"><span>4 <span data-i18n="app.capabilities">capabilities</span></span><span>3 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/designer.html"
@@ -1155,7 +1159,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">8 capabilities · 2 adv</span>
+      <span class="count"><span>8 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/goals.html"
@@ -1177,7 +1181,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">34 capabilities · 1 adv</span>
+      <span class="count"><span>34 <span data-i18n="app.capabilities">capabilities</span></span><span>1 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/meet.html"
@@ -1199,7 +1203,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">19 capabilities · 3 adv</span>
+      <span class="count"><span>19 <span data-i18n="app.capabilities">capabilities</span></span><span>3 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/templates.html"
@@ -1221,7 +1225,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">23 capabilities · 2 adv</span>
+      <span class="count"><span>23 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/minutes.html"
@@ -1243,7 +1247,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">19 capabilities · 6 adv</span>
+      <span class="count"><span>19 <span data-i18n="app.capabilities">capabilities</span></span><span>6 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/notepad.html"
@@ -1265,7 +1269,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">6 capabilities · 2 adv</span>
+      <span class="count"><span>6 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/plan.html"
@@ -1287,7 +1291,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">9 capabilities · 2 adv</span>
+      <span class="count"><span>9 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/preview.html"
@@ -1309,7 +1313,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">5 capabilities · 4 adv</span>
+      <span class="count"><span>5 <span data-i18n="app.capabilities">capabilities</span></span><span>4 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/notes.html"
@@ -1331,7 +1335,7 @@
     </div>
     <div class="meta">
       <span class="badge ga"><span class="dot"></span>GA</span>
-      <span class="count">7 capabilities · 2 adv</span>
+      <span class="count"><span>7 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/timeclock.html"
@@ -1353,7 +1357,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">20 capabilities · 3 adv</span>
+      <span class="count"><span>20 <span data-i18n="app.capabilities">capabilities</span></span><span>3 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/timer.html"
@@ -1375,7 +1379,7 @@
     </div>
     <div class="meta">
       <span class="badge ga"><span class="dot"></span>GA</span>
-      <span class="count">9 capabilities · 2 adv</span>
+      <span class="count"><span>9 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/o365.html"
@@ -1397,7 +1401,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">14 capabilities · 2 adv</span>
+      <span class="count"><span>14 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/about.html"
@@ -1419,7 +1423,7 @@
     </div>
     <div class="meta">
       <span class="badge ga"><span class="dot"></span>GA</span>
-      <span class="count">13 capabilities · 4 adv</span>
+      <span class="count"><span>13 <span data-i18n="app.capabilities">capabilities</span></span><span>4 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/store.html"
@@ -1441,7 +1445,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">7 capabilities · 2 adv</span>
+      <span class="count"><span>7 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/calculator.html"
@@ -1463,7 +1467,7 @@
     </div>
     <div class="meta">
       <span class="badge ga"><span class="dot"></span>GA</span>
-      <span class="count">6 capabilities · 2 adv</span>
+      <span class="count"><span>6 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/clock-widget.html"
@@ -1485,7 +1489,7 @@
     </div>
     <div class="meta">
       <span class="badge ga"><span class="dot"></span>GA</span>
-      <span class="count">8 capabilities · 3 adv</span>
+      <span class="count"><span>8 <span data-i18n="app.capabilities">capabilities</span></span><span>3 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/desktop.html"
@@ -1507,7 +1511,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">8 capabilities · 2 adv</span>
+      <span class="count"><span>8 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/memory.html"
@@ -1529,7 +1533,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">10 capabilities · 0 adv</span>
+      <span class="count"><span>10 <span data-i18n="app.capabilities">capabilities</span></span><span>0 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/monitoring.html"
@@ -1551,7 +1555,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">7 capabilities · 1 adv</span>
+      <span class="count"><span>7 <span data-i18n="app.capabilities">capabilities</span></span><span>1 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/photos.html"
@@ -1573,7 +1577,7 @@
     </div>
     <div class="meta">
       <span class="badge ga"><span class="dot"></span>GA</span>
-      <span class="count">8 capabilities · 2 adv</span>
+      <span class="count"><span>8 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/player.html"
@@ -1595,7 +1599,7 @@
     </div>
     <div class="meta">
       <span class="badge ga"><span class="dot"></span>GA</span>
-      <span class="count">7 capabilities · 1 adv</span>
+      <span class="count"><span>7 <span data-i18n="app.capabilities">capabilities</span></span><span>1 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/recycle.html"
@@ -1617,7 +1621,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">7 capabilities · 2 adv</span>
+      <span class="count"><span>7 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/settings.html"
@@ -1639,7 +1643,7 @@
     </div>
     <div class="meta">
       <span class="badge ga"><span class="dot"></span>GA</span>
-      <span class="count">5 capabilities · 2 adv</span>
+      <span class="count"><span>5 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/weather.html"
@@ -1661,7 +1665,7 @@
     </div>
     <div class="meta">
       <span class="badge ga"><span class="dot"></span>GA</span>
-      <span class="count">6 capabilities · 2 adv</span>
+      <span class="count"><span>6 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a><a class="app-card" href="apps/workspace.html"
@@ -1683,7 +1687,7 @@
     </div>
     <div class="meta">
       <span class="badge preview"><span class="dot"></span>Preview</span>
-      <span class="count">32 capabilities · 2 adv</span>
+      <span class="count"><span>32 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
 </a></div></div>
@@ -1715,364 +1719,364 @@
         </tr></thead>
         <tbody id="rows"><tr data-app="chat" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="core" data-cat="ai" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#84d669"></span>Chat</div><div class="name">Real-Time Messaging</div><div class="desc">Messages are sent and received instantly via WebSocket connection.</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
 </tr><tr data-app="chat" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="core" data-cat="ai" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#84d669"></span>Chat</div><div class="name">Voice Input</div><div class="desc">Two composer controls cover hands-on and hands-free use:</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
 </tr><tr data-app="chat" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="ai" data-cat="ai" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#84d669"></span>Chat</div><div class="name">Camera</div><div class="desc">The camera button in the composer opens a live browser preview and captures one frame as a JPEG attachment. The server describes image attachments with BotModels ( /api/vision/describe ), so the assistant can answer questions about the photo in the same turn. Browsers without getUserMedia fall back…</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
 </tr><tr data-app="chat" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="core" data-cat="ai" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#84d669"></span>Chat</div><div class="name">Conversation tabs</div><div class="desc">Each chat window can hold up to ten conversations. The tab strip is pinned above the message canvas (CSS order keeps it there even when a restored workspace re-attaches panes), the composer stays below the messages, and only the message list scrolls — the window frame itself no longer grows a second</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
 </tr><tr data-app="chat" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="ai" data-cat="ai" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#84d669"></span>Chat</div><div class="name">Attachments</div><div class="desc">Generated files appear as attachment cards. Clicking the file name opens it in a new browser tab: images, PDFs, text, audio and video use the raw file endpoint, while Office documents use the sanitized server-side preview. The explicit Download button keeps the save-to-disk behavior.</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
 </tr><tr data-app="chat" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="ai" data-cat="ai" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#84d669"></span>Chat</div><div class="name">App availability</div><div class="desc">The assistant is told only about applications the product profile actually exposes. When a request needs an app that is not enabled (for example Weather removed from apps= ), the model answers in prose instead of emitting an open-app plan. The client repeats the check before executing any plan, and…</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
 </tr><tr data-app="chat" data-edition="lite" data-pos="advantage" data-state="shipped" data-tag="interop" data-cat="ai" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#84d669"></span>Chat</div><div class="name">Localization</div><div class="desc">All desktop chrome (taskbar, Start, search, tray, clock tooltip, sidebar sections) and chat controls are tagged with data-i18n keys served by GET /api/i18n/{locale} . Missing keys fall back to the authored English text instead of exposing the raw key. The language is chosen in</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico partial" title="Partial">◐</span><span class="lbl">ChatGPT</span></div></td>
-  <td><span class="state advantage">Advantage</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico partial" title="Partial">◐</span><span class="lbl">ChatGPT</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state advantage">Advantage</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
 </tr><tr data-app="chat" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="ai" data-cat="ai" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#84d669"></span>Chat</div><div class="name">Response format: tables</div><div class="desc">Tabelas Responses as structured HTML tables Comparisons, data summaries</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
 </tr><tr data-app="chat" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="core" data-cat="ai" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#84d669"></span>Chat</div><div class="name">Response format: infographic</div><div class="desc">Infográfico Visual SVG and progress bar representations Statistics, metrics, dashboards</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
 </tr><tr data-app="chat" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="core" data-cat="ai" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#84d669"></span>Chat</div><div class="name">Response format: cards</div><div class="desc">Cards Card-based HTML layout with borders and shadows Profiles, items, entities</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
 </tr><tr data-app="chat" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="core" data-cat="ai" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#84d669"></span>Chat</div><div class="name">Response format: list</div><div class="desc">Lista Bulleted and numbered HTML lists Steps, features, options</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
 </tr><tr data-app="chat" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="core" data-cat="ai" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#84d669"></span>Chat</div><div class="name">Response format: comparison</div><div class="desc">Comparação Side-by-side HTML grid comparisons Pros/cons, alternatives</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
 </tr><tr data-app="chat" data-edition="lite" data-pos="advantage" data-state="shipped" data-tag="interop" data-cat="ai" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#84d669"></span>Chat</div><div class="name">Response format: timeline</div><div class="desc">Timeline Chronological HTML timeline with border markers History, events, milestones</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico partial" title="Partial">◐</span><span class="lbl">ChatGPT</span></div></td>
-  <td><span class="state advantage">Advantage</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico partial" title="Partial">◐</span><span class="lbl">ChatGPT</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state advantage">Advantage</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
 </tr><tr data-app="chat" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="core" data-cat="ai" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#84d669"></span>Chat</div><div class="name">Response format: markdown</div><div class="desc">Markdown Standard CommonMark formatting Documentation, code</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
 </tr><tr data-app="chat" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="core" data-cat="ai" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#84d669"></span>Chat</div><div class="name">Response format: chart</div><div class="desc">Gráfico SVG charts (line, bar, pie, area) with axes and legends Data visualization</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
 </tr><tr data-app="chat" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="core" data-cat="ai" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#84d669"></span>Chat</div><div class="name">Message History</div><div class="desc">Auto-loads previous messages on page open</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
 </tr><tr data-app="chat" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="core" data-cat="ai" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#84d669"></span>Chat</div><div class="name">Markdown Support</div><div class="desc">Bot responses support full Markdown rendering:</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
 </tr><tr data-app="chat" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="ai" data-cat="ai" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#84d669"></span>Chat</div><div class="name">Web answers: dated sources and front pages</div><div class="desc">When the composer&#x27;s Web switch is on, the turn is searched and the hits are injected as the freshest system block. Before the prompt is built the hits are cleaned up ( botserver/src/core/bot/pipeline/web sources.rs ): dead URLs (404/410), section/tag hubs ( /tudo-sobre/ , /tag/ , /politica/ / ) and</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/chat.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/chat.md">source ↗</a></td>
 </tr><tr data-app="chat" data-edition="lite" data-pos="parity" data-state="ga" data-tag="ai" data-cat="ai" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#84d669"></span>Chat</div><div class="name">AI assistant can operate it</div><div class="desc">The same agent that chats can open this app and act on it through typed app actions, with the result returned to the conversation.</div></td>
-  <td><span class="state ga">GA</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><span class="evidence">—</span></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state ga">GA</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">ChatGPT</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><span class="evidence">—</span></td>
 </tr><tr data-app="chat" data-edition="lite" data-pos="advantage" data-state="ga" data-tag="enterprise" data-cat="ai" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#84d669"></span>Chat</div><div class="name">Single sign-on and role-based access</div><div class="desc">Shared identity, roles, consent scopes and per-tenant isolation from the platform, not a separate account per app.</div></td>
-  <td><span class="state ga">GA</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico partial" title="Partial">◐</span><span class="lbl">ChatGPT</span></div></td>
-  <td><span class="state advantage">Advantage</span></td>
-  <td><span class="evidence">—</span></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state ga">GA</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico partial" title="Partial">◐</span><span class="lbl">ChatGPT</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state advantage">Advantage</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><span class="evidence">—</span></td>
 </tr><tr data-app="chat" data-edition="lite" data-pos="advantage" data-state="ga" data-tag="sovereignty" data-cat="ai" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#84d669"></span>Chat</div><div class="name">Self-hosted or managed deployment</div><div class="desc">The whole suite — this app included — runs on your own infrastructure or as a managed service.</div></td>
-  <td><span class="state ga">GA</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico no" title="No">—</span><span class="lbl">ChatGPT</span></div></td>
-  <td><span class="state advantage">Advantage</span></td>
-  <td><span class="evidence">—</span></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state ga">GA</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico no" title="No">—</span><span class="lbl">ChatGPT</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state advantage">Advantage</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><span class="evidence">—</span></td>
 </tr><tr data-app="drive" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#f59e0b"></span>Drive</div><div class="name">Upload Files</div><div class="desc">Drag and Drop:</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
 </tr><tr data-app="drive" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#f59e0b"></span>Drive</div><div class="name">Open</div><div class="desc">Double-click file</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
 </tr><tr data-app="drive" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#f59e0b"></span>Drive</div><div class="name">Download</div><div class="desc">Right-click Download</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
 </tr><tr data-app="drive" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#f59e0b"></span>Drive</div><div class="name">Rename</div><div class="desc">Right-click Rename</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
 </tr><tr data-app="drive" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#f59e0b"></span>Drive</div><div class="name">Copy</div><div class="desc">Right-click Copy</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
 </tr><tr data-app="drive" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#f59e0b"></span>Drive</div><div class="name">Move</div><div class="desc">Right-click Move to</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
 </tr><tr data-app="drive" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#f59e0b"></span>Drive</div><div class="name">Star</div><div class="desc">Right-click Star</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
 </tr><tr data-app="drive" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#f59e0b"></span>Drive</div><div class="name">Share</div><div class="desc">Right-click Share</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
 </tr><tr data-app="drive" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#f59e0b"></span>Drive</div><div class="name">Delete</div><div class="desc">Right-click Delete</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
 </tr><tr data-app="drive" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#f59e0b"></span>Drive</div><div class="name">Preview</div><div class="desc">Double-click a file to open the preview window (also available from the context menu). It always shows the file name, a type badge and the size, with</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
 </tr><tr data-app="drive" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#f59e0b"></span>Drive</div><div class="name">Starred and Recent</div><div class="desc">Star files from the context menu ( Add to starred ) and unstar them from the Starred view. Recent lists the 50 most recently modified files; it reads the drive files index when that index has entries and otherwise falls back to listing the bucket directly, so a fresh workspace still shows its files</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
 </tr><tr data-app="drive" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="interop" data-cat="office" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#f59e0b"></span>Drive</div><div class="name">Start</div><div class="desc">Begin synchronization</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
 </tr><tr data-app="drive" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="interop" data-cat="office" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#f59e0b"></span>Drive</div><div class="name">Stop</div><div class="desc">Stop current sync</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
 </tr><tr data-app="drive" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="interop" data-cat="office" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#f59e0b"></span>Drive</div><div class="name">Status</div><div class="desc">Shows idle, syncing, or error</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
 </tr><tr data-app="drive" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="core" data-cat="office" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#f59e0b"></span>Drive</div><div class="name">Push</div><div class="desc">Local → Cloud only</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
 </tr><tr data-app="drive" data-edition="lite" data-pos="parity" data-state="partial" data-tag="local" data-cat="office" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#f59e0b"></span>Drive</div><div class="name">Pull</div><div class="desc">Cloud → Local only</div></td>
-  <td><span class="state partial">Partial</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico partial" title="Partial">◐</span><span class="lbl">Google Drive</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state partial">Partial</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico partial" title="Partial">◐</span><span class="lbl">Google Drive</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
 </tr><tr data-app="drive" data-edition="lite" data-pos="parity" data-state="shipped" data-tag="interop" data-cat="office" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#f59e0b"></span>Drive</div><div class="name">Bisync</div><div class="desc">Bidirectional (default)</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/drive.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/drive.md">source ↗</a></td>
 </tr><tr data-app="drive" data-edition="lite" data-pos="advantage" data-state="ga" data-tag="ai" data-cat="office" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#f59e0b"></span>Drive</div><div class="name">AI assistant can operate it</div><div class="desc">The same agent that chats can open this app and act on it through typed app actions, with the result returned to the conversation.</div></td>
-  <td><span class="state ga">GA</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico partial" title="Partial">◐</span><span class="lbl">Google Drive</span></div></td>
-  <td><span class="state advantage">Advantage</span></td>
-  <td><span class="evidence">—</span></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state ga">GA</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico partial" title="Partial">◐</span><span class="lbl">Google Drive</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state advantage">Advantage</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><span class="evidence">—</span></td>
 </tr><tr data-app="drive" data-edition="lite" data-pos="parity" data-state="ga" data-tag="enterprise" data-cat="office" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#f59e0b"></span>Drive</div><div class="name">Single sign-on and role-based access</div><div class="desc">Shared identity, roles, consent scopes and per-tenant isolation from the platform, not a separate account per app.</div></td>
-  <td><span class="state ga">GA</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><span class="evidence">—</span></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state ga">GA</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Google Drive</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><span class="evidence">—</span></td>
 </tr><tr data-app="drive" data-edition="lite" data-pos="advantage" data-state="ga" data-tag="sovereignty" data-cat="office" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#f59e0b"></span>Drive</div><div class="name">Self-hosted or managed deployment</div><div class="desc">The whole suite — this app included — runs on your own infrastructure or as a managed service.</div></td>
-  <td><span class="state ga">GA</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico no" title="No">—</span><span class="lbl">Google Drive</span></div></td>
-  <td><span class="state advantage">Advantage</span></td>
-  <td><span class="evidence">—</span></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state ga">GA</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico no" title="No">—</span><span class="lbl">Google Drive</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state advantage">Advantage</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><span class="evidence">—</span></td>
 </tr><tr data-app="browser" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="system" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#3b82f6"></span>Browser</div><div class="name">Open Tab</div><div class="desc">Create new browser tab</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
 </tr><tr data-app="browser" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="system" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#3b82f6"></span>Browser</div><div class="name">Close Tab</div><div class="desc">Close current or specific tab</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
 </tr><tr data-app="browser" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="system" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#3b82f6"></span>Browser</div><div class="name">Switch Tabs</div><div class="desc">Navigate between open tabs</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
 </tr><tr data-app="browser" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="system" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#3b82f6"></span>Browser</div><div class="name">Reopen Tab</div><div class="desc">Restore recently closed tabs</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
 </tr><tr data-app="browser" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="interop" data-cat="system" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#3b82f6"></span>Browser</div><div class="name">Tab Groups</div><div class="desc">Organize tabs into logical groups</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Microsoft Edge</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Microsoft Edge</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
 </tr><tr data-app="browser" data-edition="standard" data-pos="advantage" data-state="shipped" data-tag="ai" data-cat="system" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#3b82f6"></span>Browser</div><div class="name">VM-controlled tabs ( 1843)</div><div class="desc">Tabs opened by an assistant inside the user&#x27;s agent workspace are shared by every conversation, instead of each chat spawning its own browser. They are marked with a green VM badge so they never look like the user&#x27;s personal tabs. Selecting a VM tab attaches that tab to the current conversation and</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico partial" title="Partial">◐</span><span class="lbl">Chrome</span></div></td>
-  <td><span class="state advantage">Advantage</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico partial" title="Partial">◐</span><span class="lbl">Chrome</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state advantage">Advantage</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
 </tr><tr data-app="browser" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="system" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#3b82f6"></span>Browser</div><div class="name">URL Entry</div><div class="desc">Type URLs directly</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
 </tr><tr data-app="browser" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="system" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#3b82f6"></span>Browser</div><div class="name">Search</div><div class="desc">Search using default search engine</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
 </tr><tr data-app="browser" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="system" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#3b82f6"></span>Browser</div><div class="name">Autocomplete</div><div class="desc">Suggestions from history and bookmarks</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
 </tr><tr data-app="browser" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="enterprise" data-cat="system" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#3b82f6"></span>Browser</div><div class="name">Security Indicator</div><div class="desc">Shows HTTPS status</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Microsoft Edge</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Microsoft Edge</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
 </tr><tr data-app="browser" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="system" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#3b82f6"></span>Browser</div><div class="name">Page Title</div><div class="desc">Displays current page title</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
 </tr><tr data-app="browser" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="system" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#3b82f6"></span>Browser</div><div class="name">Add Bookmark</div><div class="desc">Save current page</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
 </tr><tr data-app="browser" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="system" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#3b82f6"></span>Browser</div><div class="name">Bookmark Bar</div><div class="desc">Quick access toolbar</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
 </tr><tr data-app="browser" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="system" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#3b82f6"></span>Browser</div><div class="name">Bookmark Folders</div><div class="desc">Organize bookmarks in folders</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
 </tr><tr data-app="browser" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="interop" data-cat="system" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#3b82f6"></span>Browser</div><div class="name">Import Bookmarks</div><div class="desc">Import from other browsers</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Microsoft Edge</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Microsoft Edge</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
 </tr><tr data-app="browser" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="interop" data-cat="system" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#3b82f6"></span>Browser</div><div class="name">Export Bookmarks</div><div class="desc">Export bookmarks for backup</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Microsoft Edge</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Microsoft Edge</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
 </tr><tr data-app="browser" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="system" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#3b82f6"></span>Browser</div><div class="name">Full Page</div><div class="desc">Capture entire scrollable page</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
 </tr><tr data-app="browser" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="system" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#3b82f6"></span>Browser</div><div class="name">Visible Area</div><div class="desc">Capture current viewport only</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
 </tr><tr data-app="browser" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="system" data-appstate="ga">
   <td class="cap"><div class="appref"><span class="swatch" style="background:#3b82f6"></span>Browser</div><div class="name">Element</div><div class="desc">Capture specific page element</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label" data-i18n="table.best">Best of market</span><div class="ico-cell"><span class="ico yes" title="Yes">✓</span><span class="lbl">Chrome</span></div></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/browser.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/browser.md">source ↗</a></td>
 </tr></tbody>
       </table>
       <div class="more-wrap"><button class="btn" id="moreRows" data-i18n="table.more">Show more capabilities</button></div>
@@ -2104,6 +2108,6 @@
   </div>
 </footer>
 <script>window.__GBF__ = {root:"", updated:"2026-12-05"};</script>
-<script src="assets/app.js?v=5b9865a2ae" defer></script>
+<script src="assets/app.js?v=00f1cda4db" defer></script>
 </body>
 </html>

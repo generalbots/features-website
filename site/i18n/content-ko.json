@@ -3416,5 +3416,14 @@
  "Lite is Chat, Drive and core settings on one machine. Standard is the complete suite.": "Lite는 하나의 시스템에 Chat, Drive 및 핵심 설정이 있습니다. 스탠다드(Standard)는 완전한 제품군입니다.",
  "Filter the whole site by the product edition. Change it at any time; closing this window keeps your choice and it will not open again.": "제품 버전별로 전체 사이트를 필터링합니다. 언제든지 변경하세요. 이 창을 닫으면 선택한 내용이 유지되며 다시 열리지 않습니다.",
  "Line-up and capability table": "라인업 및 능력표",
- "Trademarks": "상표"
+ "Trademarks": "상표",
+ "0 adv": "0개",
+ "1 adv": "광고 1개",
+ "2 adv": "2개 광고",
+ "3 adv": "3개 광고",
+ "4 adv": "4개 고급",
+ "5 adv": "5개 고급",
+ "6 adv": "6 전진",
+ "7 adv": "7 전진",
+ "Choose panel": "패널 선택"
 }

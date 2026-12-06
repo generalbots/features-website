@@ -20,12 +20,12 @@
 <meta name="twitter:title" content="Retail — feature parity · General Bots">
 <meta name="twitter:description" content="Retail: Retail operations and inventory. Compare 9 documented capabilities with Shopify, Square, Lightspeed.">
 <meta name="twitter:image" content="https://features.generalbots.org/assets/og.png?v=1">
-<link rel="stylesheet" href="../assets/styles.css?v=5b9865a2ae">
+<link rel="stylesheet" href="../assets/styles.css?v=00f1cda4db">
 <noscript><style>html.i18n-pending body{visibility:visible !important}</style></noscript>
 <script>
 (function(){try{var t=localStorage.getItem('gbf-theme')||'dark';document.documentElement.dataset.theme=t==='light'?'light':(t==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('gbf-lang')||'en';var seg=location.pathname.split('/');for(var i=0;i<seg.length;i++){if(['en','pt','es','fr','de','it','ja','zh-cn','ko','ru'].indexOf(seg[i])>=0){if(!q)l=seg[i];break;}}document.documentElement.dataset.lang=l;if(l!=='en')document.documentElement.classList.add('i18n-pending');document.documentElement.lang=(l==='pt'?'pt-BR':(l==='zh-cn'?'zh-CN':(l==='ja'?'ja':(l==='ko'?'ko':l))));}catch(e){}})();
 </script>
-<script>window.__APP__ = {id:"retail", name:"Retail", rows:[{"n": "Branches", "d": "Store branches with their own identifiers (for example BR-01 ) and performance figures", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/retail.md", "ps": ["yes", "yes", "yes"]}, {"n": "Stock alerts", "d": "Items that need attention, surfaced rather than searched for", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/retail.md", "ps": ["yes", "yes", "yes"]}, {"n": "Top products", "d": "Best-performing items by branch", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/retail.md", "ps": ["yes", "yes", "yes"]}, {"n": "Promotions", "d": "Active promotions and the pricing rules behind them", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/retail.md", "ps": ["yes", "yes", "yes"]}, {"n": "Suppliers", "d": "Supplier records associated with the branch", "s": "shipped", "p": "parity", "t": "enterprise", "e": "botbook/src/07-user-interface/apps/retail.md", "ps": ["yes", "yes", "yes"]}, {"n": "Product search", "d": "Find an item by SKU or product name", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/retail.md", "ps": ["yes", "yes", "yes"]}, {"n": "AI assistant can operate it", "d": "The same agent that chats can open this app and act on it through typed app actions, with the result returned to the conversation.", "s": "ga", "p": "advantage", "t": "ai", "e": "", "ps": ["partial", "partial", "partial"]}, {"n": "Single sign-on and role-based access", "d": "Shared identity, roles, consent scopes and per-tenant isolation from the platform, not a separate account per app.", "s": "ga", "p": "parity", "t": "enterprise", "e": "", "ps": ["yes", "yes", "yes"]}, {"n": "Self-hosted or managed deployment", "d": "The whole suite \u2014 this app included \u2014 runs on your own infrastructure or as a managed service.", "s": "ga", "p": "advantage", "t": "sovereignty", "e": "", "ps": ["partial", "partial", "partial"]}]};</script>
+<script>window.__APP__ = {id:"retail", name:"Retail", competitors:["Shopify", "Square", "Lightspeed"], rows:[{"n": "Branches", "d": "Store branches with their own identifiers (for example BR-01 ) and performance figures", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/retail.md", "ps": ["yes", "yes", "yes"]}, {"n": "Stock alerts", "d": "Items that need attention, surfaced rather than searched for", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/retail.md", "ps": ["yes", "yes", "yes"]}, {"n": "Top products", "d": "Best-performing items by branch", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/retail.md", "ps": ["yes", "yes", "yes"]}, {"n": "Promotions", "d": "Active promotions and the pricing rules behind them", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/retail.md", "ps": ["yes", "yes", "yes"]}, {"n": "Suppliers", "d": "Supplier records associated with the branch", "s": "shipped", "p": "parity", "t": "enterprise", "e": "botbook/src/07-user-interface/apps/retail.md", "ps": ["yes", "yes", "yes"]}, {"n": "Product search", "d": "Find an item by SKU or product name", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/retail.md", "ps": ["yes", "yes", "yes"]}, {"n": "AI assistant can operate it", "d": "The same agent that chats can open this app and act on it through typed app actions, with the result returned to the conversation.", "s": "ga", "p": "advantage", "t": "ai", "e": "", "ps": ["partial", "partial", "partial"]}, {"n": "Single sign-on and role-based access", "d": "Shared identity, roles, consent scopes and per-tenant isolation from the platform, not a separate account per app.", "s": "ga", "p": "parity", "t": "enterprise", "e": "", "ps": ["yes", "yes", "yes"]}, {"n": "Self-hosted or managed deployment", "d": "The whole suite \u2014 this app included \u2014 runs on your own infrastructure or as a managed service.", "s": "ga", "p": "advantage", "t": "sovereignty", "e": "", "ps": ["partial", "partial", "partial"]}]};</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a><header class="topbar">
@@ -102,6 +102,10 @@
       </div>
     </section>
 
+    <div class="workspace-switch" role="group" aria-label="Choose panel" hidden>
+  <button type="button" data-workspace-view="cards" aria-controls="paneCards" aria-pressed="false" data-i18n="app.lineup">Line-up</button>
+  <button type="button" data-workspace-view="table" aria-controls="paneTable" aria-pressed="true" data-i18n="app.capabilityTable">Capability table</button>
+</div>
     <section class="workspace workspace-app" aria-label="Line-up and capability table">
       <div class="pane pane-cards" id="paneCards">
         <div class="pane-head">
@@ -162,58 +166,58 @@
   </tr></thead>
   <tbody id="rows"><tr data-app="retail" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Branches</div><div class="desc">Store branches with their own identifiers (for example BR-01 ) and performance figures</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/retail.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/retail.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label">Shopify</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Square</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Lightspeed</span><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/retail.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/retail.md">source ↗</a></td>
 </tr><tr data-app="retail" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Stock alerts</div><div class="desc">Items that need attention, surfaced rather than searched for</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/retail.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/retail.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label">Shopify</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Square</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Lightspeed</span><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/retail.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/retail.md">source ↗</a></td>
 </tr><tr data-app="retail" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Top products</div><div class="desc">Best-performing items by branch</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/retail.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/retail.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label">Shopify</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Square</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Lightspeed</span><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/retail.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/retail.md">source ↗</a></td>
 </tr><tr data-app="retail" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Promotions</div><div class="desc">Active promotions and the pricing rules behind them</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/retail.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/retail.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label">Shopify</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Square</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Lightspeed</span><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/retail.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/retail.md">source ↗</a></td>
 </tr><tr data-app="retail" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="enterprise" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Suppliers</div><div class="desc">Supplier records associated with the branch</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/retail.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/retail.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label">Shopify</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Square</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Lightspeed</span><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/retail.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/retail.md">source ↗</a></td>
 </tr><tr data-app="retail" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Product search</div><div class="desc">Find an item by SKU or product name</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/retail.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/retail.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label">Shopify</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Square</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Lightspeed</span><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/retail.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/retail.md">source ↗</a></td>
 </tr><tr data-app="retail" data-edition="standard" data-pos="advantage" data-state="ga" data-tag="ai" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">AI assistant can operate it</div><div class="desc">The same agent that chats can open this app and act on it through typed app actions, with the result returned to the conversation.</div></td>
-  <td><span class="state ga">GA</span></td>
-  <td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td>
-  <td><span class="state advantage">Advantage</span></td>
-  <td><span class="evidence">—</span></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state ga">GA</span></td>
+  <td class="cell-center"><span class="cell-label">Shopify</span><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="cell-label">Square</span><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="cell-label">Lightspeed</span><span class="ico partial" title="Partial">◐</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state advantage">Advantage</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><span class="evidence">—</span></td>
 </tr><tr data-app="retail" data-edition="standard" data-pos="parity" data-state="ga" data-tag="enterprise" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Single sign-on and role-based access</div><div class="desc">Shared identity, roles, consent scopes and per-tenant isolation from the platform, not a separate account per app.</div></td>
-  <td><span class="state ga">GA</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><span class="evidence">—</span></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state ga">GA</span></td>
+  <td class="cell-center"><span class="cell-label">Shopify</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Square</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Lightspeed</span><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><span class="evidence">—</span></td>
 </tr><tr data-app="retail" data-edition="standard" data-pos="advantage" data-state="ga" data-tag="sovereignty" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Self-hosted or managed deployment</div><div class="desc">The whole suite — this app included — runs on your own infrastructure or as a managed service.</div></td>
-  <td><span class="state ga">GA</span></td>
-  <td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td>
-  <td><span class="state advantage">Advantage</span></td>
-  <td><span class="evidence">—</span></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state ga">GA</span></td>
+  <td class="cell-center"><span class="cell-label">Shopify</span><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="cell-label">Square</span><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="cell-label">Lightspeed</span><span class="ico partial" title="Partial">◐</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state advantage">Advantage</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><span class="evidence">—</span></td>
 </tr></tbody>
 </table>
 </div>
@@ -255,6 +259,6 @@
   </div>
 </footer>
 <script>window.__GBF__ = {root:"../", updated:"2026-12-05"};</script>
-<script src="../assets/app.js?v=5b9865a2ae" defer></script>
+<script src="../assets/app.js?v=00f1cda4db" defer></script>
 </body>
 </html>

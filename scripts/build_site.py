@@ -72,6 +72,11 @@ def state_pill(s: str) -> str:
     return f'<span class="state {esc(s)}">{esc(state_label(s))}</span>'
 
 
+def cell_label(label: str, key: str = "") -> str:
+    attr = f' data-i18n="{esc(key)}"' if key else ""
+    return f'<span class="cell-label"{attr}>{E(label)}</span>'
+
+
 def ico(s: str) -> str:
     ch = {"yes": "✓", "partial": "◐", "no": "—"}.get(s, "?")
     return f'<span class="ico {esc(s)}" title="{esc(state_label(s))}">{ch}</span>'
@@ -216,7 +221,7 @@ def app_card(app: dict, root: str) -> str:
     </div>
     <div class="meta">
       <span class="badge {esc(app['status'])}"><span class="dot"></span>{E(state_label(app['status']))}</span>
-      <span class="count">{s['total']} capabilities · {s['advantages']} adv</span>
+      <span class="count"><span>{s['total']} <span data-i18n="app.capabilities">capabilities</span></span><span>{s['advantages']} adv</span></span>
     </div>
   </div>
 </a>'''
@@ -312,20 +317,33 @@ def app_row(app: dict, f: dict, comps: list[dict] | None = None, show_app=True) 
               f'{E(app["name"])}</div>') if show_app else ""
     comp_cells = ""
     if comps:
-        comp_cells = "".join(f'<td class="cell-center">{ico(s)}</td>' for s in f["positions"])
+        comp_cells = "".join(
+            f'<td class="cell-center">{cell_label(c["name"])}{ico(s)}</td>'
+            for c, s in zip(comps, f["positions"]))
     else:
         best = max(f["positions"]) if f.get("positions") else "no"
-        comp_cells = f'<td class="cell-center"><div class="ico-cell">{ico(best)}<span class="lbl">{E(next((c["name"] for c, s in zip(app["competitors"], f["positions"]) if s == best), ""))}</span></div></td>'
+        comp_cells = f'<td class="cell-center">{cell_label("Best of market", "table.best")}<div class="ico-cell">{ico(best)}<span class="lbl">{E(next((c["name"] for c, s in zip(app["competitors"], f["positions"]) if s == best), ""))}</span></div></td>'
     src = f.get("evidence", "")
     ev = (f'<a class="evidence" href="{GB_REPO}/blob/main/{esc(src)}" target="_blank" rel="noopener" '
           f'title="{esc(src)}">source ↗</a>') if src else '<span class="evidence">—</span>'
     return f'''<tr data-app="{esc(app['id'])}" data-edition="{esc(app.get('edition','standard'))}" data-pos="{esc(f['position'])}" data-state="{esc(f['status'])}" data-tag="{esc(f.get('tag','core'))}" data-cat="{esc(app['category'])}" data-appstate="{esc(app['status'])}">
   <td class="cap">{appref}<div class="name">{E(f['name'])}</div><div class="desc">{E(f['description'])}</div></td>
-  <td>{state_pill(f['status'])}</td>
+  <td>{cell_label("General Bots", "table.gb")}{state_pill(f['status'])}</td>
   {comp_cells}
-  <td>{state_pill(f['position'])}</td>
-  <td>{ev}</td>
+  <td>{cell_label("Position", "table.position")}{state_pill(f['position'])}</td>
+  <td>{cell_label("Source", "table.source")}{ev}</td>
 </tr>'''
+
+
+def workspace_switch(app_view: bool = False) -> str:
+    cards_key = "app.lineup" if app_view else "section.apps"
+    cards_label = "Line-up" if app_view else "Pick an app"
+    table_key = "app.capabilityTable" if app_view else "section.board"
+    table_label = "Capability table" if app_view else "General board"
+    return f'''<div class="workspace-switch" role="group" aria-label="Choose panel" hidden>
+  <button type="button" data-workspace-view="cards" aria-controls="paneCards" aria-pressed="false" data-i18n="{cards_key}">{cards_label}</button>
+  <button type="button" data-workspace-view="table" aria-controls="paneTable" aria-pressed="true" data-i18n="{table_key}">{table_label}</button>
+</div>'''
 
 
 def app_page(app: dict, idx: int) -> str:
@@ -364,7 +382,7 @@ def app_page(app: dict, idx: int) -> str:
                              "p": f["position"], "t": f.get("tag", "core"),
                              "e": f.get("evidence", ""), "ps": f["positions"]}
                             for f in app["features"]])
-    extra = f'''<script>window.__APP__ = {{id:{json.dumps(app['id'])}, name:{json.dumps(app['name'])}, rows:{json_rows}}};</script>'''
+    extra = f'''<script>window.__APP__ = {{id:{json.dumps(app['id'])}, name:{json.dumps(app['name'])}, competitors:{json.dumps([c['name'] for c in comps])}, rows:{json_rows}}};</script>'''
     return head(f"{app['name']} — feature parity · General Bots",
                 f"{app['name']}: {app['description']} Compare {s['total']} documented capabilities with {', '.join(c['name'] for c in comps)}.",
                 root, f"apps/{app['id']}.html", extra) + topbar(root, "apps") + f'''
@@ -397,6 +415,7 @@ def app_page(app: dict, idx: int) -> str:
       </div>
     </section>
 
+    {workspace_switch(app_view=True)}
     <section class="workspace workspace-app" aria-label="Line-up and capability table">
       <div class="pane pane-cards" id="paneCards">
         <div class="pane-head">
@@ -486,6 +505,7 @@ def index_page() -> str:
       </div>
     </section>
 
+    {workspace_switch()}
     <section class="workspace" aria-label="Apps and capability board">
       <div class="pane pane-cards" id="paneCards">
         <div class="pane-head">
@@ -656,10 +676,10 @@ def sources_page() -> str:
                  '<span class="badge preview"><span class="dot"></span>Blocked</span>')
         title = src.get("title") or "—"
         rows.append(f'''<tr>
-  <td><span class="mark" style="display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--fill);font:700 11px/1 var(--font-head);color:var(--ink);vertical-align:middle;margin-right:8px">{E(c['mark'])}</span><strong style="color:var(--ink)">{E(c['name'])}</strong><div class="desc" style="color:var(--faint);font-size:11px">{E(c['vendor'])} · {E(c['type'])}</div></td>
-  <td><a href="{esc(c['site'])}" target="_blank" rel="noopener nofollow">{E(c['site'].replace('https://',''))} ↗</a></td>
-  <td style="color:var(--muted);font-size:12px">{E(title)}</td>
-  <td>{badge}</td>
+  <td class="cap"><span class="mark" style="display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--fill);font:700 11px/1 var(--font-head);color:var(--ink);vertical-align:middle;margin-right:8px">{E(c['mark'])}</span><strong style="color:var(--ink)">{E(c['name'])}</strong><div class="desc" style="color:var(--faint);font-size:11px">{E(c['vendor'])} · {E(c['type'])}</div></td>
+  <td>{cell_label("Official page")}<a class="source-url" href="{esc(c['site'])}" target="_blank" rel="noopener nofollow">{E(c['site'].replace('https://',''))} ↗</a></td>
+  <td>{cell_label("Page title at check time")}<span style="color:var(--muted);font-size:12px">{E(title)}</span></td>
+  <td>{cell_label("Check")}{badge}</td>
 </tr>''')
     return head("Competitor sources — General Bots parity index",
                 f"The official product pages behind every competitor column, checked on {TODAY}. No vendor copy is reproduced.",

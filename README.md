@@ -11,7 +11,7 @@ DNS: `*.generalbots.org` wildcard → `173.249.36.192`; Caddy site block and dep
 
 ## What this is
 
-General Bots ships 72 apps. This site maps **1,159 capability rows** across
+General Bots ships 72 apps. This site maps **1,101 capability rows** across
 those apps and puts each app next to the strongest products **for that kind of
 work**:
 
@@ -45,7 +45,7 @@ open-source repository.
   source of truth; non-English content is machine-translated and cached per
   locale (`data/i18n/content-<lang>.json`), with technical names and evidence
   links preserved.
-- **White / dark theme**, responsive down to 360 px, reduced-motion and keyboard
+- **White / dark theme**, responsive down to 320 px, reduced-motion and keyboard
   support, print styles.
 
 ## How the data is built

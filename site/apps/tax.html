@@ -20,12 +20,12 @@
 <meta name="twitter:title" content="Tax — feature parity · General Bots">
 <meta name="twitter:description" content="Tax: Brazilian tax documents: NF-e, NFS-e and CT-e. Compare 20 documented capabilities with TOTVS, SAP, Questor.">
 <meta name="twitter:image" content="https://features.generalbots.org/assets/og.png?v=1">
-<link rel="stylesheet" href="../assets/styles.css?v=5b9865a2ae">
+<link rel="stylesheet" href="../assets/styles.css?v=00f1cda4db">
 <noscript><style>html.i18n-pending body{visibility:visible !important}</style></noscript>
 <script>
 (function(){try{var t=localStorage.getItem('gbf-theme')||'dark';document.documentElement.dataset.theme=t==='light'?'light':(t==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('gbf-lang')||'en';var seg=location.pathname.split('/');for(var i=0;i<seg.length;i++){if(['en','pt','es','fr','de','it','ja','zh-cn','ko','ru'].indexOf(seg[i])>=0){if(!q)l=seg[i];break;}}document.documentElement.dataset.lang=l;if(l!=='en')document.documentElement.classList.add('i18n-pending');document.documentElement.lang=(l==='pt'?'pt-BR':(l==='zh-cn'?'zh-CN':(l==='ja'?'ja':(l==='ko'?'ko':l))));}catch(e){}})();
 </script>
-<script>window.__APP__ = {id:"tax", name:"Tax", rows:[{"n": "Emission", "d": "Generate and transmit NFe to SEFAZ", "s": "shipped", "p": "advantage", "t": "ai", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["partial", "partial", "partial"]}, {"n": "Validation", "d": "Automatic field validation before emission", "s": "shipped", "p": "advantage", "t": "ai", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["partial", "partial", "partial"]}, {"n": "Correction", "d": "Issue carta de corre\u00e7\u00e3o (correction letter)", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "Cancellation", "d": "Cancel NFe within legal deadlines", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "Status", "d": "Real-time SEFAZ processing status", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "Templates", "d": "City-specific NFSe templates", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "RPS", "d": "RPS to NFSe conversion", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "Recipient", "d": "Add recipient and carrier details", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "Items", "d": "List transported goods", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "SPED Fiscal", "d": "Fiscal bookkeeping files", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "SPED Contribui\u00e7\u00f5es", "d": "PIS/COFINS contribution files", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "ECD", "d": "Contabilidade digital", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "ECF", "d": "Escritura\u00e7\u00e3o fiscal", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "Dashboard", "d": "Overview of all pending documents", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "Timeline", "d": "Processing timeline per document", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "Alerts", "d": "Notifications for deadlines and errors", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "History", "d": "Complete emission history", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "AI assistant can operate it", "d": "The same agent that chats can open this app and act on it through typed app actions, with the result returned to the conversation.", "s": "ga", "p": "advantage", "t": "ai", "e": "", "ps": ["partial", "partial", "partial"]}, {"n": "Single sign-on and role-based access", "d": "Shared identity, roles, consent scopes and per-tenant isolation from the platform, not a separate account per app.", "s": "ga", "p": "parity", "t": "enterprise", "e": "", "ps": ["yes", "yes", "yes"]}, {"n": "Self-hosted or managed deployment", "d": "The whole suite \u2014 this app included \u2014 runs on your own infrastructure or as a managed service.", "s": "ga", "p": "advantage", "t": "sovereignty", "e": "", "ps": ["partial", "partial", "partial"]}]};</script>
+<script>window.__APP__ = {id:"tax", name:"Tax", competitors:["TOTVS", "SAP", "Questor"], rows:[{"n": "Emission", "d": "Generate and transmit NFe to SEFAZ", "s": "shipped", "p": "advantage", "t": "ai", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["partial", "partial", "partial"]}, {"n": "Validation", "d": "Automatic field validation before emission", "s": "shipped", "p": "advantage", "t": "ai", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["partial", "partial", "partial"]}, {"n": "Correction", "d": "Issue carta de corre\u00e7\u00e3o (correction letter)", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "Cancellation", "d": "Cancel NFe within legal deadlines", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "Status", "d": "Real-time SEFAZ processing status", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "Templates", "d": "City-specific NFSe templates", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "RPS", "d": "RPS to NFSe conversion", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "Recipient", "d": "Add recipient and carrier details", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "Items", "d": "List transported goods", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "SPED Fiscal", "d": "Fiscal bookkeeping files", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "SPED Contribui\u00e7\u00f5es", "d": "PIS/COFINS contribution files", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "ECD", "d": "Contabilidade digital", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "ECF", "d": "Escritura\u00e7\u00e3o fiscal", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "Dashboard", "d": "Overview of all pending documents", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "Timeline", "d": "Processing timeline per document", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "Alerts", "d": "Notifications for deadlines and errors", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "History", "d": "Complete emission history", "s": "shipped", "p": "parity", "t": "core", "e": "botbook/src/07-user-interface/apps/tax.md", "ps": ["yes", "yes", "yes"]}, {"n": "AI assistant can operate it", "d": "The same agent that chats can open this app and act on it through typed app actions, with the result returned to the conversation.", "s": "ga", "p": "advantage", "t": "ai", "e": "", "ps": ["partial", "partial", "partial"]}, {"n": "Single sign-on and role-based access", "d": "Shared identity, roles, consent scopes and per-tenant isolation from the platform, not a separate account per app.", "s": "ga", "p": "parity", "t": "enterprise", "e": "", "ps": ["yes", "yes", "yes"]}, {"n": "Self-hosted or managed deployment", "d": "The whole suite \u2014 this app included \u2014 runs on your own infrastructure or as a managed service.", "s": "ga", "p": "advantage", "t": "sovereignty", "e": "", "ps": ["partial", "partial", "partial"]}]};</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a><header class="topbar">
@@ -102,6 +102,10 @@
       </div>
     </section>
 
+    <div class="workspace-switch" role="group" aria-label="Choose panel" hidden>
+  <button type="button" data-workspace-view="cards" aria-controls="paneCards" aria-pressed="false" data-i18n="app.lineup">Line-up</button>
+  <button type="button" data-workspace-view="table" aria-controls="paneTable" aria-pressed="true" data-i18n="app.capabilityTable">Capability table</button>
+</div>
     <section class="workspace workspace-app" aria-label="Line-up and capability table">
       <div class="pane pane-cards" id="paneCards">
         <div class="pane-head">
@@ -162,124 +166,124 @@
   </tr></thead>
   <tbody id="rows"><tr data-app="tax" data-edition="standard" data-pos="advantage" data-state="shipped" data-tag="ai" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Emission</div><div class="desc">Generate and transmit NFe to SEFAZ</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td>
-  <td><span class="state advantage">Advantage</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label">TOTVS</span><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="cell-label">SAP</span><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="cell-label">Questor</span><span class="ico partial" title="Partial">◐</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state advantage">Advantage</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
 </tr><tr data-app="tax" data-edition="standard" data-pos="advantage" data-state="shipped" data-tag="ai" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Validation</div><div class="desc">Automatic field validation before emission</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td>
-  <td><span class="state advantage">Advantage</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label">TOTVS</span><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="cell-label">SAP</span><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="cell-label">Questor</span><span class="ico partial" title="Partial">◐</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state advantage">Advantage</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
 </tr><tr data-app="tax" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Correction</div><div class="desc">Issue carta de correção (correction letter)</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label">TOTVS</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">SAP</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Questor</span><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
 </tr><tr data-app="tax" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Cancellation</div><div class="desc">Cancel NFe within legal deadlines</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label">TOTVS</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">SAP</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Questor</span><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
 </tr><tr data-app="tax" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Status</div><div class="desc">Real-time SEFAZ processing status</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label">TOTVS</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">SAP</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Questor</span><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
 </tr><tr data-app="tax" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Templates</div><div class="desc">City-specific NFSe templates</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label">TOTVS</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">SAP</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Questor</span><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
 </tr><tr data-app="tax" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">RPS</div><div class="desc">RPS to NFSe conversion</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label">TOTVS</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">SAP</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Questor</span><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
 </tr><tr data-app="tax" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Recipient</div><div class="desc">Add recipient and carrier details</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label">TOTVS</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">SAP</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Questor</span><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
 </tr><tr data-app="tax" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Items</div><div class="desc">List transported goods</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label">TOTVS</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">SAP</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Questor</span><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
 </tr><tr data-app="tax" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">SPED Fiscal</div><div class="desc">Fiscal bookkeeping files</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label">TOTVS</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">SAP</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Questor</span><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
 </tr><tr data-app="tax" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">SPED Contribuições</div><div class="desc">PIS/COFINS contribution files</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label">TOTVS</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">SAP</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Questor</span><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
 </tr><tr data-app="tax" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">ECD</div><div class="desc">Contabilidade digital</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label">TOTVS</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">SAP</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Questor</span><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
 </tr><tr data-app="tax" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">ECF</div><div class="desc">Escrituração fiscal</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label">TOTVS</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">SAP</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Questor</span><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
 </tr><tr data-app="tax" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Dashboard</div><div class="desc">Overview of all pending documents</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label">TOTVS</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">SAP</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Questor</span><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
 </tr><tr data-app="tax" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Timeline</div><div class="desc">Processing timeline per document</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label">TOTVS</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">SAP</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Questor</span><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
 </tr><tr data-app="tax" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Alerts</div><div class="desc">Notifications for deadlines and errors</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label">TOTVS</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">SAP</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Questor</span><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
 </tr><tr data-app="tax" data-edition="standard" data-pos="parity" data-state="shipped" data-tag="core" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">History</div><div class="desc">Complete emission history</div></td>
-  <td><span class="state shipped">Shipped</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state shipped">Shipped</span></td>
+  <td class="cell-center"><span class="cell-label">TOTVS</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">SAP</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Questor</span><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><a class="evidence" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps/tax.md" target="_blank" rel="noopener" title="botbook/src/07-user-interface/apps/tax.md">source ↗</a></td>
 </tr><tr data-app="tax" data-edition="standard" data-pos="advantage" data-state="ga" data-tag="ai" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">AI assistant can operate it</div><div class="desc">The same agent that chats can open this app and act on it through typed app actions, with the result returned to the conversation.</div></td>
-  <td><span class="state ga">GA</span></td>
-  <td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td>
-  <td><span class="state advantage">Advantage</span></td>
-  <td><span class="evidence">—</span></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state ga">GA</span></td>
+  <td class="cell-center"><span class="cell-label">TOTVS</span><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="cell-label">SAP</span><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="cell-label">Questor</span><span class="ico partial" title="Partial">◐</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state advantage">Advantage</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><span class="evidence">—</span></td>
 </tr><tr data-app="tax" data-edition="standard" data-pos="parity" data-state="ga" data-tag="enterprise" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Single sign-on and role-based access</div><div class="desc">Shared identity, roles, consent scopes and per-tenant isolation from the platform, not a separate account per app.</div></td>
-  <td><span class="state ga">GA</span></td>
-  <td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="ico yes" title="Yes">✓</span></td>
-  <td><span class="state parity">Parity</span></td>
-  <td><span class="evidence">—</span></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state ga">GA</span></td>
+  <td class="cell-center"><span class="cell-label">TOTVS</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">SAP</span><span class="ico yes" title="Yes">✓</span></td><td class="cell-center"><span class="cell-label">Questor</span><span class="ico yes" title="Yes">✓</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state parity">Parity</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><span class="evidence">—</span></td>
 </tr><tr data-app="tax" data-edition="standard" data-pos="advantage" data-state="ga" data-tag="sovereignty" data-cat="business" data-appstate="preview">
   <td class="cap"><div class="name">Self-hosted or managed deployment</div><div class="desc">The whole suite — this app included — runs on your own infrastructure or as a managed service.</div></td>
-  <td><span class="state ga">GA</span></td>
-  <td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="ico partial" title="Partial">◐</span></td>
-  <td><span class="state advantage">Advantage</span></td>
-  <td><span class="evidence">—</span></td>
+  <td><span class="cell-label" data-i18n="table.gb">General Bots</span><span class="state ga">GA</span></td>
+  <td class="cell-center"><span class="cell-label">TOTVS</span><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="cell-label">SAP</span><span class="ico partial" title="Partial">◐</span></td><td class="cell-center"><span class="cell-label">Questor</span><span class="ico partial" title="Partial">◐</span></td>
+  <td><span class="cell-label" data-i18n="table.position">Position</span><span class="state advantage">Advantage</span></td>
+  <td><span class="cell-label" data-i18n="table.source">Source</span><span class="evidence">—</span></td>
 </tr></tbody>
 </table>
 </div>
@@ -321,6 +325,6 @@
   </div>
 </footer>
 <script>window.__GBF__ = {root:"../", updated:"2026-12-05"};</script>
-<script src="../assets/app.js?v=5b9865a2ae" defer></script>
+<script src="../assets/app.js?v=00f1cda4db" defer></script>
 </body>
 </html>
