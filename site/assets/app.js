@@ -295,11 +295,16 @@
       pane.classList.toggle("is-collapsed", closed);
       const ws = pane.closest(".workspace");
       if (ws) {
-        ws.classList.toggle("cards-collapsed", key === "cards" && closed);
-        ws.classList.toggle("table-collapsed", key === "table" && closed);
+        ws.classList.toggle("cards-collapsed", !!$("#paneCards", ws)?.classList.contains("is-collapsed"));
+        ws.classList.toggle("table-collapsed", !!$("#paneTable", ws)?.classList.contains("is-collapsed"));
       }
       if (key === "rail") $(".shell")?.classList.toggle("rail-collapsed", closed);
       btn.setAttribute("aria-expanded", String(!closed));
+      const action = `${closed ? "Expand" : "Collapse"} ${btn.dataset.panelLabel || "panel"}`;
+      btn.setAttribute("aria-label", action);
+      btn.title = action;
+      const text = $(".sr-only", btn);
+      if (text) text.textContent = action;
     }
     if (key === "rail") {
       pane.addEventListener("gbf:reset-rail", () => { closed = false; apply(); });

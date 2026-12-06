@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="Message Templates — feature parity · General Bots">
 <meta name="twitter:description" content="Message Templates: Channel message templates for email, WhatsApp, social, bot and notifications. Compare 23 documented capabilities with Canva, Mailchimp, HubSpot.">
 <meta name="twitter:image" content="https://features.generalbots.org/assets/og.png?v=1">
-<link rel="stylesheet" href="../assets/styles.css?v=00f1cda4db">
+<link rel="stylesheet" href="../assets/styles.css?v=d7820f02e1">
 <noscript><style>html.i18n-pending body{visibility:visible !important}</style></noscript>
 <script>
 (function(){try{var t=localStorage.getItem('gbf-theme')||'dark';document.documentElement.dataset.theme=t==='light'?'light':(t==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('gbf-lang')||'en';var seg=location.pathname.split('/');for(var i=0;i<seg.length;i++){if(['en','pt','es','fr','de','it','ja','zh-cn','ko','ru'].indexOf(seg[i])>=0){if(!q)l=seg[i];break;}}document.documentElement.dataset.lang=l;if(l!=='en')document.documentElement.classList.add('i18n-pending');document.documentElement.lang=(l==='pt'?'pt-BR':(l==='zh-cn'?'zh-CN':(l==='ja'?'ja':(l==='ko'?'ko':l))));}catch(e){}})();
@@ -60,8 +60,10 @@
 </header>
 <main class="shell" id="main">
   <div class="rail" id="rail"><div class="translation-banner" role="status"><span>🌐</span><span data-i18n="i18n.notice">Interface translated. Feature names and evidence are in English while the English edition is validated.</span><button type="button" class="banner-close" data-close-banner aria-label="Dismiss translation notice" title="Dismiss">×</button></div>
-    <button class="pane-toggle" type="button" data-pane-toggle="rail" aria-expanded="true" aria-controls="rail" title="Collapse panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="sr-only">Collapse panel</span></button>
-<div class="rail-panel" id="railPanel">
+    <div class="rail-panel" id="railPanel">
+  <button class="pane-toggle" type="button" data-pane-toggle="rail" data-panel-label="filters" aria-expanded="true" aria-controls="rail" aria-label="Collapse filters" title="Collapse filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="sr-only">Collapse filters</span></button>
+  <div class="rail-heading"><h2>Filters</h2></div>
+  <div class="rail-content">
   <div class="search-wrap">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
     <input class="search-input" id="q" type="search" placeholder="Search capabilities, apps…" aria-label="Search capabilities and apps" data-i18n-placeholder="filters.search">
@@ -75,6 +77,7 @@
     <button class="btn" id="resetFilters" data-i18n="filters.reset">Reset filters</button>
   </div>
   <p class="rail-note" data-i18n="filters.noteApp">Filters apply to the board. App cards follow category, state and search.</p>
+  </div>
 </div>
   </div>
   <div class="main">
@@ -110,8 +113,8 @@
       <div class="pane pane-cards" id="paneCards">
         <div class="pane-head">
           <div><h2 data-i18n="app.lineup">Line-up</h2><span class="hint">General Bots and the best product in this category</span></div>
-          <button class="pane-toggle" type="button" data-pane-toggle="cards" aria-expanded="true" aria-controls="paneCards" title="Collapse panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="sr-only">Collapse panel</span></button>
         </div>
+        <button class="pane-toggle" type="button" data-pane-toggle="cards" data-panel-label="app panel" aria-expanded="true" aria-controls="paneCards" aria-label="Collapse app panel" title="Collapse app panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="sr-only">Collapse app panel</span></button>
         <div class="pane-body"><div class="lineup"><div class="who gb">
       <div class="top"><span class="mark">GB</span><div><div class="nm">General Bots</div><div class="vd">This edition</div></div></div>
       <div class="type">Open-source · self-hosted</div>
@@ -140,8 +143,8 @@
       <div class="pane pane-table" id="paneTable">
         <div class="pane-head">
           <div><h2 data-i18n="app.capabilityTable">Capability table</h2><span class="hint">23 <span data-i18n="app.documentedRows">documented rows</span></span></div>
-          <button class="pane-toggle" type="button" data-pane-toggle="table" aria-expanded="true" aria-controls="paneTable" title="Collapse panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="sr-only">Collapse panel</span></button>
         </div>
+        <button class="pane-toggle" type="button" data-pane-toggle="table" data-panel-label="capability table" aria-expanded="true" aria-controls="paneTable" aria-label="Collapse capability table" title="Collapse capability table"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="sr-only">Collapse capability table</span></button>
         <div class="pane-body">
     <div class="toolbar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
       <div class="seg" role="group" aria-label="Filter by position">
@@ -343,6 +346,6 @@
   </div>
 </footer>
 <script>window.__GBF__ = {root:"../", updated:"2026-12-05"};</script>
-<script src="../assets/app.js?v=00f1cda4db" defer></script>
+<script src="../assets/app.js?v=d7820f02e1" defer></script>
 </body>
 </html>

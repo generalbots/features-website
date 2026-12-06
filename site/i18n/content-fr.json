@@ -3424,5 +3424,8 @@
  "5 adv": "5 adv",
  "6 adv": "6 avant",
  "7 adv": "7 adv",
- "Choose panel": "Choisir le panneau"
+ "Choose panel": "Choisir le panneau",
+ "Collapse filters": "Réduire les filtres",
+ "Collapse app panel": "Réduire le panneau de l'application",
+ "Collapse capability table": "Réduire le tableau des capacités"
 }

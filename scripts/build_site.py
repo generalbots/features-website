@@ -256,8 +256,10 @@ def filters(include_apps=True) -> str:
       <summary>Apps</summary>
       <div class="filter-list app-filter-list">{app_html}</div>
     </details>''' if include_apps else ""
-    return f'''{pane_toggle("rail", "rail")}
-<div class="rail-panel" id="railPanel">
+    return f'''<div class="rail-panel" id="railPanel">
+  {pane_toggle("rail", "rail")}
+  <div class="rail-heading"><h2>Filters</h2></div>
+  <div class="rail-content">
   <div class="search-wrap">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
     <input class="search-input" id="q" type="search" placeholder="Search capabilities, apps…" aria-label="Search capabilities and apps" data-i18n-placeholder="filters.search">
@@ -271,6 +273,7 @@ def filters(include_apps=True) -> str:
     <button class="btn" id="resetFilters" data-i18n="filters.reset">Reset filters</button>
   </div>
   <p class="rail-note" data-i18n="filters.note">Filters apply to the board. App cards follow category, state and search.</p>
+  </div>
 </div>'''
 
 
@@ -420,15 +423,15 @@ def app_page(app: dict, idx: int) -> str:
       <div class="pane pane-cards" id="paneCards">
         <div class="pane-head">
           <div><h2 data-i18n="app.lineup">Line-up</h2><span class="hint">General Bots and the best product in this category</span></div>
-          {pane_toggle("cards", "paneCards")}
         </div>
+        {pane_toggle("cards", "paneCards")}
         <div class="pane-body"><div class="lineup">{''.join(who)}</div></div>
       </div>
       <div class="pane pane-table" id="paneTable">
         <div class="pane-head">
           <div><h2 data-i18n="app.capabilityTable">Capability table</h2><span class="hint">{s['total']} <span data-i18n="app.documentedRows">documented rows</span></span></div>
-          {pane_toggle("table", "paneTable")}
         </div>
+        {pane_toggle("table", "paneTable")}
         <div class="pane-body">
     <div class="toolbar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
       <div class="seg" role="group" aria-label="Filter by position">
@@ -463,12 +466,14 @@ def app_page(app: dict, idx: int) -> str:
 
 
 def pane_toggle(key: str, target: str) -> str:
+    panel = {"rail": "filters", "cards": "app panel", "table": "capability table"}[key]
     return (f'<button class="pane-toggle" type="button" data-pane-toggle="{key}" '
-            f'aria-expanded="true" aria-controls="{target}" title="Collapse panel">'
+            f'data-panel-label="{panel}" aria-expanded="true" aria-controls="{target}" '
+            f'aria-label="Collapse {panel}" title="Collapse {panel}">'
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
             '<path d="m15 18-6-6 6-6"/></svg>'
-            f'<span class="sr-only">Collapse panel</span></button>')
+            f'<span class="sr-only">Collapse {panel}</span></button>')
 
 
 def index_page() -> str:
@@ -510,15 +515,15 @@ def index_page() -> str:
       <div class="pane pane-cards" id="paneCards">
         <div class="pane-head">
           <div><h2 data-i18n="section.apps">Pick an app</h2><span class="hint" data-i18n="section.appsHint">Each app gets its own competitor line-up and table</span></div>
-          {pane_toggle("cards", "paneCards")}
         </div>
+        {pane_toggle("cards", "paneCards")}
         <div class="pane-body"><div class="app-grid" id="appGrid">{cards}</div></div>
       </div>
       <div class="pane pane-table" id="paneTable">
         <div class="pane-head">
           <div><h2 id="board" data-i18n="section.board">General board</h2><span class="hint"><span id="resultTotal">{len(rows):,}</span> rows across every app</span></div>
-          {pane_toggle("table", "paneTable")}
         </div>
+        {pane_toggle("table", "paneTable")}
         <div class="pane-body">
     <div class="table-toolbar">
       <div class="seg" role="group" aria-label="Filter by position">

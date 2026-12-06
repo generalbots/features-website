@@ -545,52 +545,90 @@ table.features tbody tr:last-child td { border-bottom: 0; }
 html[data-lang]:not([data-lang="en"]) .translation-banner { display: flex; }
 
 
-/* ---------- collapsible workspace ---------- */
+/* ---------- collapsible three-panel workspace ---------- */
+:root { --panel-spine: 18px; --panel-collapsed-gap: 14px; }
 .workspace-switch { display: none; }
+.shell, .workspace { transition: grid-template-columns var(--dur-medium) var(--ease), gap var(--dur-medium) var(--ease); }
 .workspace {
   display: grid; grid-template-columns: minmax(360px, .82fr) minmax(0, 1.18fr);
   gap: var(--space-6); align-items: start; margin-top: 26px;
 }
+#railPanel { position: relative; padding: 0; overflow: hidden; }
+.rail-heading {
+  display: flex; align-items: center; min-height: 67px; padding: 15px 54px 15px 16px;
+  border-bottom: 1px solid var(--line); background: var(--surface-solid);
+}
+.rail-heading h2 { font-size: 18px; font-weight: 650; }
+.rail-content { padding: 14px; }
 .pane {
-  min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-panel);
+  position: relative; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-panel);
   background: var(--surface); box-shadow: var(--shadow-card); overflow: hidden;
 }
 .pane-head {
-  display: flex; align-items: center; gap: 14px; padding: 15px 16px;
+  display: flex; align-items: center; gap: 14px; min-height: 67px; padding: 15px 58px 15px 16px;
   border-bottom: 1px solid var(--line); background: var(--surface-solid);
 }
 .pane-head h2 { font-size: 18px; font-weight: 650; margin: 0; }
 .pane-head .hint { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
 .pane-body { padding: 14px; }
-.pane.is-collapsed .pane-body { display: none; }
-.pane.is-collapsed .pane-head { border-bottom: 0; justify-content: center; align-items: flex-start; height: 100%; padding: 8px; }
-.pane.is-collapsed .pane-head > div { display: none; }
-.workspace.cards-collapsed { grid-template-columns: 64px minmax(0, 1fr); }
-.workspace.table-collapsed { grid-template-columns: minmax(0, 1fr) 64px; }
-.workspace.cards-collapsed.table-collapsed { grid-template-columns: 64px 64px; }
 .pane-cards .app-grid { grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); }
 .workspace-app { grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); }
 .workspace-app .lineup { grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); margin: 0; }
 .workspace-app .who { min-height: 0; }
 
+/* The control lives inside the panel in both states. Collapsing leaves only a slim restore spine. */
 .pane-toggle {
-  flex: 0 0 auto; display: inline-grid; place-items: center; width: 40px; height: 40px;
-  margin-left: auto; padding: 0; border: 1px solid var(--line); border-radius: 12px;
-  background: var(--bg-elev); color: var(--ink); cursor: pointer;
-  transition: background var(--dur-normal), border-color var(--dur-normal);
+  position: absolute; z-index: 9; top: 14px; right: 10px;
+  display: inline-grid; place-items: center; width: 36px; height: 36px;
+  margin: 0; padding: 0; border: 1px solid transparent; border-radius: 10px;
+  background: transparent; color: var(--faint); cursor: pointer;
+  transition: color var(--dur-fast), background var(--dur-fast), border-color var(--dur-fast), box-shadow var(--dur-fast);
 }
-.pane-toggle:hover { background: var(--fill-strong); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
-.pane-toggle svg { width: 20px; height: 20px; transition: transform var(--dur-normal); }
+.pane-toggle:hover { color: var(--accent-text); background: var(--fill-strong); border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); }
+.pane-toggle svg { width: 18px; height: 18px; transition: transform var(--dur-normal); }
 .pane-toggle svg, [data-pane-toggle="rail"] svg { transform: rotate(0deg); }
 [data-pane-toggle="table"] svg { transform: rotate(180deg); }
 .pane.is-collapsed [data-pane-toggle="cards"] svg,
 .rail.is-collapsed [data-pane-toggle="rail"] svg { transform: rotate(180deg); }
 .pane.is-collapsed [data-pane-toggle="table"] svg { transform: rotate(0deg); }
-[data-pane-toggle="rail"] { margin: 0 0 10px; }
 
-.shell.rail-collapsed { grid-template-columns: 64px minmax(0, 1fr); }
-.rail.is-collapsed { overflow: visible; }
-.rail.is-collapsed > :not([data-pane-toggle="rail"]) { display: none; }
+.shell.rail-collapsed { grid-template-columns: var(--panel-spine) minmax(0, 1fr); gap: var(--panel-collapsed-gap); }
+.workspace.cards-collapsed { grid-template-columns: var(--panel-spine) minmax(0, 1fr); gap: var(--panel-collapsed-gap); }
+.workspace.table-collapsed { grid-template-columns: minmax(0, 1fr) var(--panel-spine); gap: var(--panel-collapsed-gap); }
+.workspace.cards-collapsed.table-collapsed { grid-template-columns: var(--panel-spine) var(--panel-spine); gap: var(--panel-collapsed-gap); justify-content: space-between; }
+.pane.is-collapsed {
+  height: 320px; border-color: transparent; background: transparent; box-shadow: none; overflow: visible;
+}
+.pane.is-collapsed .pane-head, .pane.is-collapsed .pane-body { display: none; }
+.rail.is-collapsed { height: min(420px, calc(100vh - 116px)); min-height: 180px; padding: 0; overflow: visible; }
+.rail.is-collapsed > .translation-banner { display: none; }
+.rail.is-collapsed #railPanel { height: 100%; padding: 0; border-color: transparent; background: transparent; box-shadow: none; overflow: visible; }
+.rail.is-collapsed #railPanel > :not(.pane-toggle) { display: none; }
+.pane.is-collapsed > .pane-toggle,
+.rail.is-collapsed #railPanel > .pane-toggle {
+  inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0; background: transparent;
+}
+.pane.is-collapsed > .pane-toggle::before,
+.rail.is-collapsed #railPanel > .pane-toggle::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px;
+  background: linear-gradient(transparent, var(--line) 12%, var(--line) 88%, transparent);
+  transition: background var(--dur-fast), box-shadow var(--dur-fast);
+}
+.pane.is-collapsed > .pane-toggle::after,
+.rail.is-collapsed #railPanel > .pane-toggle::after {
+  content: ""; position: absolute; top: 50%; left: 50%; width: 14px; height: 48px;
+  transform: translate(-50%, -50%); border: 1px solid var(--line); border-radius: var(--radius-pill);
+  background: var(--surface-solid); box-shadow: var(--shadow-card);
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast), background var(--dur-fast);
+}
+.pane.is-collapsed > .pane-toggle svg,
+.rail.is-collapsed #railPanel > .pane-toggle svg {
+  position: absolute; z-index: 1; top: 50%; left: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px;
+}
+.pane.is-collapsed > .pane-toggle:hover::before,
+.rail.is-collapsed #railPanel > .pane-toggle:hover::before { background: var(--accent); box-shadow: 0 0 14px var(--accent-soft); }
+.pane.is-collapsed > .pane-toggle:hover::after,
+.rail.is-collapsed #railPanel > .pane-toggle:hover::after { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 18px var(--accent-soft); }
 
 /* ---------- dismissible banner ---------- */
 .banner-close {
@@ -611,7 +649,7 @@ html[data-lang]:not([data-lang="en"]) .translation-banner { display: flex; }
 @media (max-width: 1240px) {
   .workspace, .workspace-app,
   .workspace.cards-collapsed, .workspace.table-collapsed,
-  .workspace.cards-collapsed.table-collapsed { grid-template-columns: 1fr; margin-top: 12px; }
+  .workspace.cards-collapsed.table-collapsed { grid-template-columns: 1fr; margin-top: 12px; justify-content: stretch; }
   .workspace-switch {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px;
     margin-top: 24px; padding: 4px; border: 1px solid var(--line);
@@ -626,12 +664,14 @@ html[data-lang]:not([data-lang="en"]) .translation-banner { display: flex; }
   .workspace[data-mobile-view="table"] .pane-cards,
   .workspace[data-mobile-view="cards"] .pane-table { display: none; }
   .workspace .pane-toggle { display: none; }
+  .pane.is-collapsed { height: auto; border-color: var(--line); background: var(--surface); box-shadow: var(--shadow-card); overflow: hidden; }
   .pane.is-collapsed .pane-body { display: block; }
-  .pane.is-collapsed .pane-head { justify-content: flex-start; align-items: center; height: auto; padding: 15px 16px; }
+  .pane.is-collapsed .pane-head { display: flex; justify-content: flex-start; align-items: center; height: auto; padding: 15px 16px; }
   .pane.is-collapsed .pane-head > div { display: block; }
 }
 @media (max-width: 1040px) {
-  .shell, .shell.rail-collapsed { grid-template-columns: 248px minmax(0, 1fr); gap: var(--space-5); }
+  .shell { grid-template-columns: 248px minmax(0, 1fr); gap: var(--space-5); }
+  .shell.rail-collapsed { grid-template-columns: var(--panel-spine) minmax(0, 1fr); gap: var(--panel-collapsed-gap); }
 }
 @media (max-width: 860px) {
   .shell, .shell.rail-collapsed { grid-template-columns: 1fr; padding-top: var(--space-5); }
@@ -645,7 +685,9 @@ html[data-lang]:not([data-lang="en"]) .translation-banner { display: flex; }
   .rail.open { transform: none; visibility: visible; pointer-events: auto; }
   .rail.is-collapsed { overflow: auto; }
   .rail.is-collapsed > .rail-panel { display: block; }
-  .rail > [data-pane-toggle="rail"] { display: inline-grid; margin: 0 0 12px auto; }
+  .rail #railPanel > [data-pane-toggle="rail"] { display: inline-grid; top: 4px; right: 0; width: 40px; height: 40px; }
+  #railPanel .rail-heading { min-height: 52px; padding: 4px 48px 10px 0; border-bottom: 0; background: transparent; }
+  #railPanel .rail-content { padding: 0; }
   .rail-scrim {
     display: block; position: fixed; inset: 68px 0 0; z-index: 54; padding: 0; border: 0;
     background: rgb(0 0 0 / .62); opacity: 0; visibility: hidden; pointer-events: none;

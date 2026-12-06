@@ -3424,5 +3424,8 @@
  "5 adv": "5 advérbio",
  "6 adv": "6 advérbio",
  "7 adv": "7 advérbio",
- "Choose panel": "Escolha o painel"
+ "Choose panel": "Escolha o painel",
+ "Collapse filters": "Recolher filtros",
+ "Collapse app panel": "Recolher painel do aplicativo",
+ "Collapse capability table": "Recolher tabela de recursos"
 }

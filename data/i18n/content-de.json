@@ -3424,5 +3424,8 @@
  "5 adv": "5 Erw",
  "6 adv": "6 Erw",
  "7 adv": "7 Erw",
- "Choose panel": "Panel auswählen"
+ "Choose panel": "Panel auswählen",
+ "Collapse filters": "Filter ausblenden",
+ "Collapse app panel": "App-Panel einklappen",
+ "Collapse capability table": "Fähigkeitstabelle einklappen"
 }

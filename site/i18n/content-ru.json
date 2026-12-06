@@ -3424,5 +3424,8 @@
  "5 adv": "5 реклама",
  "6 adv": "6 реклама",
  "7 adv": "7 реклама",
- "Choose panel": "Выбрать панель"
+ "Choose panel": "Выбрать панель",
+ "Collapse filters": "Свернуть фильтры",
+ "Collapse app panel": "Свернуть панель приложения",
+ "Collapse capability table": "Свернуть таблицу возможностей"
 }

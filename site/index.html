@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="General Bots — features &amp; parity, app by app">
 <meta name="twitter:description" content="A living map of 72 General Bots apps and 1101 documented capabilities, compared with the best product in each category. Source-backed, self-hosted, open source.">
 <meta name="twitter:image" content="https://features.generalbots.org/assets/og.png?v=1">
-<link rel="stylesheet" href="assets/styles.css?v=00f1cda4db">
+<link rel="stylesheet" href="assets/styles.css?v=d7820f02e1">
 <noscript><style>html.i18n-pending body{visibility:visible !important}</style></noscript>
 <script>
 (function(){try{var t=localStorage.getItem('gbf-theme')||'dark';document.documentElement.dataset.theme=t==='light'?'light':(t==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('gbf-lang')||'en';var seg=location.pathname.split('/');for(var i=0;i<seg.length;i++){if(['en','pt','es','fr','de','it','ja','zh-cn','ko','ru'].indexOf(seg[i])>=0){if(!q)l=seg[i];break;}}document.documentElement.dataset.lang=l;if(l!=='en')document.documentElement.classList.add('i18n-pending');document.documentElement.lang=(l==='pt'?'pt-BR':(l==='zh-cn'?'zh-CN':(l==='ja'?'ja':(l==='ko'?'ko':l))));}catch(e){}})();
@@ -59,8 +59,10 @@
   </div>
 </header>
 <main class="shell" id="main">
-  <aside class="rail" id="rail" aria-label="Filters"><div class="translation-banner" role="status"><span>🌐</span><span data-i18n="i18n.notice">Interface translated. Feature names and evidence are in English while the English edition is validated.</span><button type="button" class="banner-close" data-close-banner aria-label="Dismiss translation notice" title="Dismiss">×</button></div><button class="pane-toggle" type="button" data-pane-toggle="rail" aria-expanded="true" aria-controls="rail" title="Collapse panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="sr-only">Collapse panel</span></button>
-<div class="rail-panel" id="railPanel">
+  <aside class="rail" id="rail" aria-label="Filters"><div class="translation-banner" role="status"><span>🌐</span><span data-i18n="i18n.notice">Interface translated. Feature names and evidence are in English while the English edition is validated.</span><button type="button" class="banner-close" data-close-banner aria-label="Dismiss translation notice" title="Dismiss">×</button></div><div class="rail-panel" id="railPanel">
+  <button class="pane-toggle" type="button" data-pane-toggle="rail" data-panel-label="filters" aria-expanded="true" aria-controls="rail" aria-label="Collapse filters" title="Collapse filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="sr-only">Collapse filters</span></button>
+  <div class="rail-heading"><h2>Filters</h2></div>
+  <div class="rail-content">
   <div class="search-wrap">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
     <input class="search-input" id="q" type="search" placeholder="Search capabilities, apps…" aria-label="Search capabilities and apps" data-i18n-placeholder="filters.search">
@@ -77,6 +79,7 @@
     <button class="btn" id="resetFilters" data-i18n="filters.reset">Reset filters</button>
   </div>
   <p class="rail-note" data-i18n="filters.note">Filters apply to the board. App cards follow category, state and search.</p>
+  </div>
 </div></aside>
   <div class="main">
     <section class="hero">
@@ -104,8 +107,8 @@
       <div class="pane pane-cards" id="paneCards">
         <div class="pane-head">
           <div><h2 data-i18n="section.apps">Pick an app</h2><span class="hint" data-i18n="section.appsHint">Each app gets its own competitor line-up and table</span></div>
-          <button class="pane-toggle" type="button" data-pane-toggle="cards" aria-expanded="true" aria-controls="paneCards" title="Collapse panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="sr-only">Collapse panel</span></button>
         </div>
+        <button class="pane-toggle" type="button" data-pane-toggle="cards" data-panel-label="app panel" aria-expanded="true" aria-controls="paneCards" aria-label="Collapse app panel" title="Collapse app panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="sr-only">Collapse app panel</span></button>
         <div class="pane-body"><div class="app-grid" id="appGrid"><a class="app-card" href="apps/chat.html"
    data-id="chat" data-name="chat" data-cat="ai"
    data-state="ga" data-edition="lite" style="--app-color:#84d669">
@@ -1695,8 +1698,8 @@
       <div class="pane pane-table" id="paneTable">
         <div class="pane-head">
           <div><h2 id="board" data-i18n="section.board">General board</h2><span class="hint"><span id="resultTotal">1,101</span> rows across every app</span></div>
-          <button class="pane-toggle" type="button" data-pane-toggle="table" aria-expanded="true" aria-controls="paneTable" title="Collapse panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="sr-only">Collapse panel</span></button>
         </div>
+        <button class="pane-toggle" type="button" data-pane-toggle="table" data-panel-label="capability table" aria-expanded="true" aria-controls="paneTable" aria-label="Collapse capability table" title="Collapse capability table"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="sr-only">Collapse capability table</span></button>
         <div class="pane-body">
     <div class="table-toolbar">
       <div class="seg" role="group" aria-label="Filter by position">
@@ -2108,6 +2111,6 @@
   </div>
 </footer>
 <script>window.__GBF__ = {root:"", updated:"2026-12-05"};</script>
-<script src="assets/app.js?v=00f1cda4db" defer></script>
+<script src="assets/app.js?v=d7820f02e1" defer></script>
 </body>
 </html>

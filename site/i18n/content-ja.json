@@ -3424,5 +3424,8 @@
  "5 adv": "5 アドバンス",
  "6 adv": "6 アドバンス",
  "7 adv": "7 アドバンス",
- "Choose panel": "パネルを選択してください"
+ "Choose panel": "パネルを選択してください",
+ "Collapse filters": "フィルターを折りたたむ",
+ "Collapse app panel": "アプリパネルを折りたたむ",
+ "Collapse capability table": "機能テーブルを折りたたむ"
 }

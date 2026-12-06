@@ -3424,5 +3424,8 @@
  "5 adv": "5개 고급",
  "6 adv": "6 전진",
  "7 adv": "7 전진",
- "Choose panel": "패널 선택"
+ "Choose panel": "패널 선택",
+ "Collapse filters": "필터 접기",
+ "Collapse app panel": "앱 패널 접기",
+ "Collapse capability table": "기능 테이블 축소"
 }
