@@ -2928,7 +2928,6 @@
  "POST /api/goals/runs starts a timer that advances a value by a step (fixed or LLM-chosen); pause, resume, stop and tick exist. The run does not execute a bot program, so the progress is simulated.",
  "For each app we pick the strongest products for that specific kind of work — an assistant for chat, an office suite for documents, a vertical SaaS for CRM — and compare the capability, not the marketing.",
  "A living map of the General Bots suite: what each app does today, what the best product in that category does, and exactly where the parity stands. Every General Bots row links to the source that proves it.",
- "These are the official vendor product pages used to place each competitor column. We record the HTTP result and page title at check time, link the source, and never reproduce vendor copy, screenshots or logos.",
  "lists every vendor page used, its HTTP check result and the page title recorded on 2026-12-05. 136 of 158 pages answered an automated check; blocked pages are still linked and were read manually where possible.",
  "The Data Sources tab folds the former standalone Sources page into the Integrations app, so outbound actions and inbound ingestion share one home. It surfaces the same live botsources backend — no new endpoints:",
  "136 of 158 vendor pages answered an automated HTTP check on 2026-12-05. “Blocked” means the vendor’s bot protection refused the automated request; the page is still the official product reference and is linked as such.",

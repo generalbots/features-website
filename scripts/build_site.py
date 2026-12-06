@@ -682,7 +682,7 @@ def sources_page() -> str:
   <td>{cell_label("Check")}{badge}</td>
 </tr>''')
     return head("Competitor sources — General Bots parity index",
-                f"The official product pages behind every competitor column, checked on {TODAY}. No vendor copy is reproduced.",
+                f"Official product pages for each competitor column, checked on {TODAY}.",
                 root, "sources.html") + topbar(root, "sources") + f'''
 <main class="shell" id="main">
   <aside class="rail" id="rail" aria-label="About this page">{translation_banner()}
@@ -695,7 +695,6 @@ def sources_page() -> str:
     <section class="hero">
       <p class="eyebrow"><span class="dot"></span>Evidence · {SOURCES['reachable']}/{SOURCES['total']} reachable</p>
       <h1><span data-i18n="sources.titleA">Every column has a</span> <span class="prism-text" data-i18n="sources.titleB">receipt.</span></h1>
-      <p class="lede">These are the official vendor product pages used to place each competitor column. We record the HTTP result and page title at check time, link the source, and never reproduce vendor copy, screenshots or logos.</p>
     </section>
     <div class="table-wrap">
       <table class="features" style="min-width:820px">
