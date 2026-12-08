@@ -227,7 +227,7 @@ def app_card(app: dict, root: str) -> str:
 </a>'''
 
 
-def filters(include_apps=True) -> str:
+def filters(include_apps=True, home=False) -> str:
     cats = DATA["categories"]
     cat_html = "".join(
         f'<label class="check"><input type="checkbox" name="cat" value="{esc(c["id"])}">'
@@ -256,9 +256,11 @@ def filters(include_apps=True) -> str:
       <summary>Apps</summary>
       <div class="filter-list app-filter-list">{app_html}</div>
     </details>''' if include_apps else ""
+    focus = pane_focus("rail", "filters") if home else ""
+    heading_id = ' id="filterHeading"' if home else ""
     return f'''<div class="rail-panel" id="railPanel">
   {pane_toggle("rail", "rail")}
-  <div class="rail-heading"><h2>Filters</h2></div>
+  <div class="rail-heading"><h2{heading_id}>Filters</h2>{focus}</div>
   <div class="rail-content">
   <div class="search-wrap">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
@@ -476,6 +478,14 @@ def pane_toggle(key: str, target: str) -> str:
             f'<span class="sr-only">Collapse {panel}</span></button>')
 
 
+def pane_focus(key: str, label: str) -> str:
+    expand = svg_icon('<path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>')
+    restore = svg_icon('<path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/>')
+    return (f'<button class="pane-focus" type="button" data-pane-focus="{key}" '
+            f'data-panel-label="{label}" aria-label="Maximize {label}" '
+            f'title="Maximize {label}" hidden><span>{expand}</span><span>{restore}</span></button>')
+
+
 def index_page() -> str:
     root = ""
     cards = "".join(app_card(a, root) for a in APPS)
@@ -490,15 +500,13 @@ def index_page() -> str:
     return head("General Bots — features & parity, app by app",
                 f"A living map of {TOTALS['apps']} General Bots apps and {TOTALS['features']} documented capabilities, compared with the best product in each category. Source-backed, self-hosted, open source.",
                 root, "", extra) + topbar(root, "home") + f'''
-<main class="shell" id="main">
-  <aside class="rail" id="rail" aria-label="Filters">{translation_banner()}{filters()}</aside>
-  <div class="main">
+<main class="shell feature-home" id="main">
     <section class="hero">
       <p class="eyebrow"><span class="dot"></span>Feature parity · GB7 · refreshed {E(TODAY)}</p>
       <h1>Every app. Every capability. <span class="prism-text">Side by side.</span></h1>
       <p class="lede">A living map of the General Bots suite: what each app does today, what the best product in that category does, and exactly where the parity stands. Every General Bots row links to the source that proves it.</p>
       <div class="hero-actions">
-        <a class="btn primary" href="#board">Explore the board {svg_icon('<path d="M12 5v14M5 12l7 7 7-7"/>')}</a>
+        <a class="btn primary" href="#board">Explore the board</a>
         <a class="btn" href="apps/index.html">Browse all {TOTALS['apps']} apps</a>
         <a class="btn" href="methodology.html">How we compare</a>
       </div>
@@ -510,18 +518,23 @@ def index_page() -> str:
       </div>
     </section>
 
+    <aside class="rail" id="rail" aria-labelledby="filterHeading">{translation_banner()}{filters(home=True)}</aside>
+    <div class="main">
     {workspace_switch()}
     <section class="workspace" aria-label="Apps and capability board">
       <div class="pane pane-cards" id="paneCards">
         <div class="pane-head">
-          <div><h2 data-i18n="section.apps">Pick an app</h2><span class="hint" data-i18n="section.appsHint">Each app gets its own competitor line-up and table</span></div>
+          <div><h2 id="appsHeading" data-i18n="section.apps">Pick an app</h2><span class="hint" data-i18n="section.appsHint">Each app gets its own competitor line-up and table</span></div>
+          {pane_focus("cards", "app tiles")}
         </div>
         {pane_toggle("cards", "paneCards")}
-        <div class="pane-body"><div class="app-grid" id="appGrid">{cards}</div></div>
+        <div class="pane-body"><div class="app-grid" id="appGrid">{cards}</div>
+          <p class="empty" id="emptyApps" hidden>No apps match these filters.</p></div>
       </div>
       <div class="pane pane-table" id="paneTable">
         <div class="pane-head">
           <div><h2 id="board" data-i18n="section.board">General board</h2><span class="hint"><span id="resultTotal">{len(rows):,}</span> rows across every app</span></div>
+          {pane_focus("table", "comparison table")}
         </div>
         {pane_toggle("table", "paneTable")}
         <div class="pane-body">
@@ -532,10 +545,10 @@ def index_page() -> str:
         <button data-pos-filter="parity" aria-pressed="false" data-i18n="filter.parity">Parity</button>
         <button data-pos-filter="gap" aria-pressed="false" data-i18n="filter.gap">Gap</button>
       </div>
-      <span class="result-count" id="resultCount">Showing {min(60, len(rows))} of {len(rows)}</span>
+      <span class="result-count" id="resultCount" role="status">Showing {min(60, len(rows))} of {len(rows)}</span>
     </div>
-    <div class="table-wrap" id="boardWrap">
-      <table class="features" style="min-width:980px">
+    <div class="table-wrap" id="boardWrap" tabindex="0" role="region" aria-labelledby="board">
+      <table class="features">
         <caption class="sr-only">General board: every documented capability and its parity position</caption>
         <thead><tr>
           <th scope="col" data-i18n="table.capability">Capability</th>
@@ -554,6 +567,7 @@ def index_page() -> str:
       </div>
     </section>
   </div>
+  <dialog class="panel-dialog"></dialog>
 </main>''' + footer(root)
 
 

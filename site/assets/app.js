@@ -219,7 +219,7 @@
     if (mobileMedia.matches && e.target.closest("a")) setRail(false);
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && rail?.classList.contains("open")) {
+    if (e.key === "Escape" && !$(".panel-dialog[open]") && rail?.classList.contains("open")) {
       setRail(false);
       railToggle?.focus();
     }
@@ -322,9 +322,53 @@
     });
   });
 
+  /* ---------------- homepage panel focus ---------------- */
+  const panelDialog = $(".panel-dialog");
+  if (panelDialog?.showModal) {
+    const panels = {
+      rail: ["#railPanel", "filterHeading"],
+      cards: ["#paneCards", "appsHeading"],
+      table: ["#paneTable", "board"]
+    };
+    $$("[data-pane-focus]").forEach((button) => {
+      const [selector, heading] = panels[button.dataset.paneFocus];
+      const panel = $(selector);
+      const label = button.dataset.panelLabel;
+      const setAction = (action) => {
+        button.setAttribute("aria-label", `${action} ${label}`);
+        button.title = `${action} ${label}`;
+      };
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        if (panelDialog.open) {
+          panelDialog.close();
+          return;
+        }
+        const placeholder = document.createComment("focused panel");
+        const scrollArea = $(".pane-body, .rail-content", panel);
+        const scrollTop = scrollArea.scrollTop;
+        panel.before(placeholder);
+        panelDialog.append(panel);
+        panelDialog.setAttribute("aria-labelledby", heading);
+        setAction("Restore");
+        panelDialog.showModal();
+        scrollArea.scrollTop = scrollTop;
+        button.focus();
+        panelDialog.addEventListener("close", () => {
+          const focusedScroll = scrollArea.scrollTop;
+          placeholder.replaceWith(panel);
+          setAction("Maximize");
+          scrollArea.scrollTop = focusedScroll;
+          (button.getClientRects().length ? button : railToggle)?.focus({ preventScroll: true });
+        }, { once: true });
+      });
+    });
+  }
+
   /* ---------------- compact workspace switch ---------------- */
-  const workspaceMedia = window.matchMedia("(max-width: 1240px)");
   $$(".workspace").forEach((ws) => {
+    const home = ws.closest(".feature-home");
+    const workspaceMedia = window.matchMedia(home ? "(max-width: 1100px)" : "(max-width: 1240px)");
     const switcher = ws.previousElementSibling;
     if (!switcher?.classList.contains("workspace-switch")) return;
     const buttons = $$("[data-workspace-view]", switcher);
@@ -340,6 +384,11 @@
       else delete ws.dataset.mobileView;
     }
     buttons.forEach((button) => button.addEventListener("click", () => setView(button.dataset.workspaceView)));
+    $(".hero a[href='#board']", home || ws)?.addEventListener("click", () => {
+      if (workspaceMedia.matches) setView("table");
+      const collapsedTable = $(".pane-table.is-collapsed [data-pane-toggle]", ws);
+      collapsedTable?.click();
+    });
     workspaceMedia.addEventListener("change", sync);
     sync();
   });
@@ -454,16 +503,13 @@
 
     function bindChecks(name, setter) {
       $$(`input[name="${name}"]`).forEach((inp) => inp.addEventListener("change", () => {
-        if (inp.checked) setter.add(inp.value); else setter.delete(inp.value);
+        const selected = state[setter];
+        if (inp.checked) selected.add(inp.value); else selected.delete(inp.value);
         if (name === "pos") syncSeg();
         render();
       }));
     }
-    bindChecks("cat", state.cat);
-    bindChecks("appstate", state.appstate);
-    bindChecks("pos", state.pos);
-    bindChecks("tag", state.tag);
-    bindChecks("app", state.app);
+    for (const name of ["cat", "appstate", "pos", "tag", "app"]) bindChecks(name, name);
 
     let timer;
     $("#q")?.addEventListener("input", (e) => {
@@ -471,6 +517,7 @@
       timer = setTimeout(() => { state.q = e.target.value.trim(); render(); }, 120);
     });
     $("#resetFilters")?.addEventListener("click", () => {
+      clearTimeout(timer);
       state = { q: "", cat: new Set(), appstate: new Set(), pos: new Set(), tag: new Set(), app: new Set(), edition: currentEdition() };
       $$("#railPanel input[type=checkbox]").forEach((i) => { i.checked = false; });
       const q = $("#q"); if (q) q.value = "";
@@ -479,6 +526,7 @@
     });
 
     function filterCards() {
+      let visible = 0;
       $$("#appGrid .app-card").forEach((card) => {
         let ok = true;
         if (state.edition === "lite" && card.dataset.edition !== "lite") ok = false;
@@ -487,7 +535,10 @@
         if (state.app.size && !state.app.has(card.dataset.id)) ok = false;
         if (state.q && !card.dataset.name.includes(state.q.toLowerCase())) ok = false;
         card.style.display = ok ? "" : "none";
+        if (ok) visible++;
       });
+      const emptyApps = $("#emptyApps");
+      if (emptyApps) emptyApps.hidden = visible > 0;
     }
     document.addEventListener("gbf:edition", (e) => {
       state.edition = e.detail;

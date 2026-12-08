@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="General Bots — features &amp; parity, app by app">
 <meta name="twitter:description" content="A living map of 72 General Bots apps and 1101 documented capabilities, compared with the best product in each category. Source-backed, self-hosted, open source.">
 <meta name="twitter:image" content="https://features.generalbots.org/assets/og.png?v=1">
-<link rel="stylesheet" href="assets/styles.css?v=d7820f02e1">
+<link rel="stylesheet" href="assets/styles.css?v=07218d750f">
 <noscript><style>html.i18n-pending body{visibility:visible !important}</style></noscript>
 <script>
 (function(){try{var t=localStorage.getItem('gbf-theme')||'dark';document.documentElement.dataset.theme=t==='light'?'light':(t==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('gbf-lang')||'en';var seg=location.pathname.split('/');for(var i=0;i<seg.length;i++){if(['en','pt','es','fr','de','it','ja','zh-cn','ko','ru'].indexOf(seg[i])>=0){if(!q)l=seg[i];break;}}document.documentElement.dataset.lang=l;if(l!=='en')document.documentElement.classList.add('i18n-pending');document.documentElement.lang=(l==='pt'?'pt-BR':(l==='zh-cn'?'zh-CN':(l==='ja'?'ja':(l==='ko'?'ko':l))));}catch(e){}})();
@@ -58,10 +58,27 @@
 </div>
   </div>
 </header>
-<main class="shell" id="main">
-  <aside class="rail" id="rail" aria-label="Filters"><div class="translation-banner" role="status"><span>🌐</span><span data-i18n="i18n.notice">Interface translated. Feature names and evidence are in English while the English edition is validated.</span><button type="button" class="banner-close" data-close-banner aria-label="Dismiss translation notice" title="Dismiss">×</button></div><div class="rail-panel" id="railPanel">
+<main class="shell feature-home" id="main">
+    <section class="hero">
+      <p class="eyebrow"><span class="dot"></span>Feature parity · GB7 · refreshed 2026-12-05</p>
+      <h1>Every app. Every capability. <span class="prism-text">Side by side.</span></h1>
+      <p class="lede">A living map of the General Bots suite: what each app does today, what the best product in that category does, and exactly where the parity stands. Every General Bots row links to the source that proves it.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#board">Explore the board</a>
+        <a class="btn" href="apps/index.html">Browse all 72 apps</a>
+        <a class="btn" href="methodology.html">How we compare</a>
+      </div>
+      <div class="stats">
+        <div class="stat "><div class="num">72</div><div class="lbl" data-i18n="stats.apps">Apps mapped</div></div>
+        <div class="stat "><div class="num">1,101</div><div class="lbl" data-i18n="stats.features">Capability rows</div></div>
+        <div class="stat adv"><div class="num">192</div><div class="lbl" data-i18n="stats.advantages">Advantages</div></div>
+        <div class="stat gap"><div class="num">41</div><div class="lbl" data-i18n="stats.gaps">Open gaps</div></div>
+      </div>
+    </section>
+
+    <aside class="rail" id="rail" aria-labelledby="filterHeading"><div class="translation-banner" role="status"><span>🌐</span><span data-i18n="i18n.notice">Interface translated. Feature names and evidence are in English while the English edition is validated.</span><button type="button" class="banner-close" data-close-banner aria-label="Dismiss translation notice" title="Dismiss">×</button></div><div class="rail-panel" id="railPanel">
   <button class="pane-toggle" type="button" data-pane-toggle="rail" data-panel-label="filters" aria-expanded="true" aria-controls="rail" aria-label="Collapse filters" title="Collapse filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="sr-only">Collapse filters</span></button>
-  <div class="rail-heading"><h2>Filters</h2></div>
+  <div class="rail-heading"><h2 id="filterHeading">Filters</h2><button class="pane-focus" type="button" data-pane-focus="rail" data-panel-label="filters" aria-label="Maximize filters" title="Maximize filters" hidden><span><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span><span><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></svg></span></button></div>
   <div class="rail-content">
   <div class="search-wrap">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
@@ -81,24 +98,7 @@
   <p class="rail-note" data-i18n="filters.note">Filters apply to the board. App cards follow category, state and search.</p>
   </div>
 </div></aside>
-  <div class="main">
-    <section class="hero">
-      <p class="eyebrow"><span class="dot"></span>Feature parity · GB7 · refreshed 2026-12-05</p>
-      <h1>Every app. Every capability. <span class="prism-text">Side by side.</span></h1>
-      <p class="lede">A living map of the General Bots suite: what each app does today, what the best product in that category does, and exactly where the parity stands. Every General Bots row links to the source that proves it.</p>
-      <div class="hero-actions">
-        <a class="btn primary" href="#board">Explore the board <svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
-        <a class="btn" href="apps/index.html">Browse all 72 apps</a>
-        <a class="btn" href="methodology.html">How we compare</a>
-      </div>
-      <div class="stats">
-        <div class="stat "><div class="num">72</div><div class="lbl" data-i18n="stats.apps">Apps mapped</div></div>
-        <div class="stat "><div class="num">1,101</div><div class="lbl" data-i18n="stats.features">Capability rows</div></div>
-        <div class="stat adv"><div class="num">192</div><div class="lbl" data-i18n="stats.advantages">Advantages</div></div>
-        <div class="stat gap"><div class="num">41</div><div class="lbl" data-i18n="stats.gaps">Open gaps</div></div>
-      </div>
-    </section>
-
+    <div class="main">
     <div class="workspace-switch" role="group" aria-label="Choose panel" hidden>
   <button type="button" data-workspace-view="cards" aria-controls="paneCards" aria-pressed="false" data-i18n="section.apps">Pick an app</button>
   <button type="button" data-workspace-view="table" aria-controls="paneTable" aria-pressed="true" data-i18n="section.board">General board</button>
@@ -106,7 +106,8 @@
     <section class="workspace" aria-label="Apps and capability board">
       <div class="pane pane-cards" id="paneCards">
         <div class="pane-head">
-          <div><h2 data-i18n="section.apps">Pick an app</h2><span class="hint" data-i18n="section.appsHint">Each app gets its own competitor line-up and table</span></div>
+          <div><h2 id="appsHeading" data-i18n="section.apps">Pick an app</h2><span class="hint" data-i18n="section.appsHint">Each app gets its own competitor line-up and table</span></div>
+          <button class="pane-focus" type="button" data-pane-focus="cards" data-panel-label="app tiles" aria-label="Maximize app tiles" title="Maximize app tiles" hidden><span><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span><span><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></svg></span></button>
         </div>
         <button class="pane-toggle" type="button" data-pane-toggle="cards" data-panel-label="app panel" aria-expanded="true" aria-controls="paneCards" aria-label="Collapse app panel" title="Collapse app panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="sr-only">Collapse app panel</span></button>
         <div class="pane-body"><div class="app-grid" id="appGrid"><a class="app-card" href="apps/chat.html"
@@ -1693,11 +1694,13 @@
       <span class="count"><span>32 <span data-i18n="app.capabilities">capabilities</span></span><span>2 adv</span></span>
     </div>
   </div>
-</a></div></div>
+</a></div>
+          <p class="empty" id="emptyApps" hidden>No apps match these filters.</p></div>
       </div>
       <div class="pane pane-table" id="paneTable">
         <div class="pane-head">
           <div><h2 id="board" data-i18n="section.board">General board</h2><span class="hint"><span id="resultTotal">1,101</span> rows across every app</span></div>
+          <button class="pane-focus" type="button" data-pane-focus="table" data-panel-label="comparison table" aria-label="Maximize comparison table" title="Maximize comparison table" hidden><span><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span><span><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></svg></span></button>
         </div>
         <button class="pane-toggle" type="button" data-pane-toggle="table" data-panel-label="capability table" aria-expanded="true" aria-controls="paneTable" aria-label="Collapse capability table" title="Collapse capability table"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="sr-only">Collapse capability table</span></button>
         <div class="pane-body">
@@ -1708,10 +1711,10 @@
         <button data-pos-filter="parity" aria-pressed="false" data-i18n="filter.parity">Parity</button>
         <button data-pos-filter="gap" aria-pressed="false" data-i18n="filter.gap">Gap</button>
       </div>
-      <span class="result-count" id="resultCount">Showing 60 of 1101</span>
+      <span class="result-count" id="resultCount" role="status">Showing 60 of 1101</span>
     </div>
-    <div class="table-wrap" id="boardWrap">
-      <table class="features" style="min-width:980px">
+    <div class="table-wrap" id="boardWrap" tabindex="0" role="region" aria-labelledby="board">
+      <table class="features">
         <caption class="sr-only">General board: every documented capability and its parity position</caption>
         <thead><tr>
           <th scope="col" data-i18n="table.capability">Capability</th>
@@ -2090,6 +2093,7 @@
       </div>
     </section>
   </div>
+  <dialog class="panel-dialog"></dialog>
 </main><footer class="footer">
   <div class="prism-line"></div>
   <div class="footer-inner">
@@ -2111,6 +2115,6 @@
   </div>
 </footer>
 <script>window.__GBF__ = {root:"", updated:"2026-12-05"};</script>
-<script src="assets/app.js?v=d7820f02e1" defer></script>
+<script src="assets/app.js?v=07218d750f" defer></script>
 </body>
 </html>
