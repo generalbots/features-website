@@ -227,7 +227,7 @@ def app_card(app: dict, root: str) -> str:
 </a>'''
 
 
-def filters(include_apps=True, home=False) -> str:
+def filters(include_apps=True, focusable=False) -> str:
     cats = DATA["categories"]
     cat_html = "".join(
         f'<label class="check"><input type="checkbox" name="cat" value="{esc(c["id"])}">'
@@ -256,8 +256,8 @@ def filters(include_apps=True, home=False) -> str:
       <summary>Apps</summary>
       <div class="filter-list app-filter-list">{app_html}</div>
     </details>''' if include_apps else ""
-    focus = pane_focus("rail", "filters") if home else ""
-    heading_id = ' id="filterHeading"' if home else ""
+    focus = pane_focus("rail", "filters") if focusable else ""
+    heading_id = ' id="filterHeading"' if focusable else ""
     return f'''<div class="rail-panel" id="railPanel">
   {pane_toggle("rail", "rail")}
   <div class="rail-heading"><h2{heading_id}>Filters</h2>{focus}</div>
@@ -270,7 +270,7 @@ def filters(include_apps=True, home=False) -> str:
   <details class="filter-group" open><summary data-i18n="filters.state">General Bots state</summary><div class="filter-list">{state_html}</div></details>
   <details class="filter-group" open><summary data-i18n="filters.position">Position</summary><div class="filter-list">{pos_html}</div></details>
   <details class="filter-group"><summary data-i18n="filters.tag">Capability group</summary><div class="filter-list">{tag_html}</div></details>
-  {app_group}
+{app_group}
   <div class="rail-actions">
     <button class="btn" id="resetFilters" data-i18n="filters.reset">Reset filters</button>
   </div>
@@ -296,13 +296,11 @@ def feature_table(rows_html: str, comps: list[dict] | None = None) -> str:
             f'<th class="cell-center" scope="col"><span title="{esc(c["vendor"])}">{esc(c["name"])}</span></th>'
             for c in comps)
         comp_note = "<th class=\"cell-center\" scope=\"col\">Best of market</th>"
-        min_width = 980
     else:
         comp_head = ""
         comp_note = ""
-        min_width = 900
-    return f'''<div class="table-wrap">
-<table class="features" style="min-width:{min_width}px">
+    return f'''<div class="table-wrap" role="region" aria-labelledby="board">
+<table class="features">
   <caption class="sr-only">General Bots capability comparison</caption>
   <thead><tr>
     <th scope="col" data-i18n="table.capability">Capability</th>
@@ -338,17 +336,6 @@ def app_row(app: dict, f: dict, comps: list[dict] | None = None, show_app=True) 
   <td>{cell_label("Position", "table.position")}{state_pill(f['position'])}</td>
   <td>{cell_label("Source", "table.source")}{ev}</td>
 </tr>'''
-
-
-def workspace_switch(app_view: bool = False) -> str:
-    cards_key = "app.lineup" if app_view else "section.apps"
-    cards_label = "Line-up" if app_view else "Pick an app"
-    table_key = "app.capabilityTable" if app_view else "section.board"
-    table_label = "Capability table" if app_view else "General board"
-    return f'''<div class="workspace-switch" role="group" aria-label="Choose panel" hidden>
-  <button type="button" data-workspace-view="cards" aria-controls="paneCards" aria-pressed="false" data-i18n="{cards_key}">{cards_label}</button>
-  <button type="button" data-workspace-view="table" aria-controls="paneTable" aria-pressed="true" data-i18n="{table_key}">{table_label}</button>
-</div>'''
 
 
 def app_page(app: dict, idx: int) -> str:
@@ -391,11 +378,8 @@ def app_page(app: dict, idx: int) -> str:
     return head(f"{app['name']} — feature parity · General Bots",
                 f"{app['name']}: {app['description']} Compare {s['total']} documented capabilities with {', '.join(c['name'] for c in comps)}.",
                 root, f"apps/{app['id']}.html", extra) + topbar(root, "apps") + f'''
-<main class="shell" id="main">
-  <div class="rail" id="rail">{translation_banner()}
-    {filters(include_apps=False).replace('data-i18n="filters.note"', 'data-i18n="filters.noteApp"')}
-  </div>
-  <div class="main">
+<main class="shell feature-explorer feature-app" id="main">
+  <div class="app-intro">
     <div class="breadcrumb"><a href="../index.html">Overview</a><span class="sep">/</span><a href="index.html">Apps</a><span class="sep">/</span><span>{E(app['name'])}</span></div>
     <section class="hero">
       <div class="app-hero">
@@ -419,21 +403,27 @@ def app_page(app: dict, idx: int) -> str:
         </div>
       </div>
     </section>
+  </div>
+  <aside class="rail" id="rail" aria-labelledby="filterHeading">{translation_banner()}
+    {filters(include_apps=False, focusable=True).replace('data-i18n="filters.note"', 'data-i18n="filters.noteApp"')}
+  </aside>
 
-    {workspace_switch(app_view=True)}
+  <div class="main">
     <section class="workspace workspace-app" aria-label="Line-up and capability table">
       <div class="pane pane-cards" id="paneCards">
         <div class="pane-head">
-          <div><h2 data-i18n="app.lineup">Line-up</h2><span class="hint">General Bots and the best product in this category</span></div>
+          <div><h2 id="appsHeading" data-i18n="app.lineup">Line-up</h2><span class="hint">General Bots and the best product in this category</span></div>
+          {pane_focus("cards", "competitor line-up")}
         </div>
         {pane_toggle("cards", "paneCards")}
         <div class="pane-body"><div class="lineup">{''.join(who)}</div></div>
       </div>
       <div class="pane pane-table" id="paneTable">
         <div class="pane-head">
-          <div><h2 data-i18n="app.capabilityTable">Capability table</h2><span class="hint">{s['total']} <span data-i18n="app.documentedRows">documented rows</span></span></div>
+          <div><h2 id="board" data-i18n="app.capabilityTable">Capability table</h2><span class="hint">{s['total']} <span data-i18n="app.documentedRows">documented rows</span></span></div>
+          <button class="btn compact-apps" type="button" data-i18n="app.lineup" hidden>Line-up</button>
+          {pane_focus("table", "comparison table")}
         </div>
-        {pane_toggle("table", "paneTable")}
         <div class="pane-body">
     <div class="toolbar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
       <div class="seg" role="group" aria-label="Filter by position">
@@ -464,6 +454,7 @@ def app_page(app: dict, idx: int) -> str:
       <a class="next" href="{esc(next_app['id'])}.html"><div class="dir" data-i18n="app.next">Next app →</div><div class="nm">{E(next_app['name'])}</div></a>
     </nav>
   </div>
+  <dialog class="panel-dialog"></dialog>
 </main>''' + footer(root)
 
 
@@ -501,7 +492,7 @@ def index_page() -> str:
     return head("General Bots — features & parity, app by app",
                 f"A living map of {TOTALS['apps']} General Bots apps and {TOTALS['features']} documented capabilities, compared with the best product in each category. Source-backed, self-hosted, open source.",
                 root, "", extra) + topbar(root, "home") + f'''
-<main class="shell feature-home" id="main">
+<main class="shell feature-explorer feature-home" id="main">
     <section class="hero">
       <p class="eyebrow"><span class="dot"></span>Feature parity · GB7 · refreshed {E(TODAY)}</p>
       <h1>Every app. Every capability. <span class="prism-text">Side by side.</span></h1>
@@ -519,7 +510,7 @@ def index_page() -> str:
       </div>
     </section>
 
-    <aside class="rail" id="rail" aria-labelledby="filterHeading">{translation_banner()}{filters(home=True)}</aside>
+    <aside class="rail" id="rail" aria-labelledby="filterHeading">{translation_banner()}{filters(focusable=True)}</aside>
     <div class="main">
     <section class="workspace" aria-label="Apps and capability board">
       <div class="pane pane-cards" id="paneCards">

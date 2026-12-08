@@ -103,7 +103,11 @@
     let nextContent = {};
     try {
       const r = await fetch(`${root}i18n/content-${code}.json`, { cache: "no-cache" });
-      if (r.ok) nextContent = await r.json();
+      if (r.ok) {
+        nextContent = Object.fromEntries(Object.entries(await r.json()).filter(
+          ([, value]) => !/Z\s*X\s*Q\s*G\s*B/i.test(value)
+        ));
+      }
     } catch (_) {}
     if (seq !== langSeq) return;
     catalog = nextCatalog;
@@ -297,7 +301,6 @@
       const ws = pane.closest(".workspace");
       if (ws) {
         ws.classList.toggle("cards-collapsed", !!$("#paneCards", ws)?.classList.contains("is-collapsed"));
-        ws.classList.toggle("table-collapsed", !!$("#paneTable", ws)?.classList.contains("is-collapsed"));
       }
       if (key === "rail") $(".shell")?.classList.toggle("rail-collapsed", closed);
       btn.setAttribute("aria-expanded", String(!closed));
@@ -323,21 +326,21 @@
     });
   });
 
-  /* ---------------- homepage panel focus ---------------- */
-  const home = $(".feature-home");
-  const tableFocus = $("[data-pane-focus='table']", home || document);
+  /* ---------------- feature explorer panel focus ---------------- */
+  const explorer = $(".feature-explorer");
+  const tableFocus = $("[data-pane-focus='table']");
   if (tableFocus) {
     const setTableMaximized = (maximized) => {
-      home.classList.toggle("table-maximized", maximized);
+      explorer.classList.toggle("table-maximized", maximized);
       const action = maximized ? "Restore comparison table" : "Maximize comparison table";
       tableFocus.setAttribute("aria-expanded", String(maximized));
       tableFocus.setAttribute("aria-label", action);
       tableFocus.title = action;
     };
     tableFocus.hidden = false;
-    tableFocus.addEventListener("click", () => setTableMaximized(!home.classList.contains("table-maximized")));
+    tableFocus.addEventListener("click", () => setTableMaximized(!explorer.classList.contains("table-maximized")));
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !e.defaultPrevented && home.classList.contains("table-maximized")) {
+      if (e.key === "Escape" && !e.defaultPrevented && !$(".panel-dialog[open]") && explorer.classList.contains("table-maximized")) {
         setTableMaximized(false);
         tableFocus.focus({ preventScroll: true });
       }
@@ -346,6 +349,7 @@
 
   const panelDialog = $(".panel-dialog");
   if (panelDialog?.showModal) {
+    explorer.classList.add("has-panel-dialog");
     const panels = {
       rail: ["#railPanel", "filterHeading"],
       cards: ["#paneCards", "appsHeading"]
@@ -384,35 +388,17 @@
         }, { once: true });
       }
       button.addEventListener("click", () => togglePanel(button));
-      if (key === "cards") $(".compact-apps", home).addEventListener("click", (e) => {
-        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-        e.preventDefault();
-        togglePanel(e.currentTarget);
-      });
+      if (key === "cards") {
+        const opener = $(".compact-apps", explorer);
+        opener.hidden = false;
+        opener.addEventListener("click", (e) => {
+          if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          togglePanel(opener);
+        });
+      }
     }
   }
-
-  /* ---------------- compact workspace switch ---------------- */
-  $$(".workspace").forEach((ws) => {
-    const workspaceMedia = window.matchMedia("(max-width: 1240px)");
-    const switcher = ws.previousElementSibling;
-    if (!switcher?.classList.contains("workspace-switch")) return;
-    const buttons = $$("[data-workspace-view]", switcher);
-    function setView(view) {
-      ws.dataset.mobileView = view === "cards" ? "cards" : "table";
-      buttons.forEach((button) => {
-        button.setAttribute("aria-pressed", String(button.dataset.workspaceView === ws.dataset.mobileView));
-      });
-    }
-    function sync() {
-      switcher.hidden = !workspaceMedia.matches;
-      if (workspaceMedia.matches) setView(ws.dataset.mobileView || "table");
-      else delete ws.dataset.mobileView;
-    }
-    buttons.forEach((button) => button.addEventListener("click", () => setView(button.dataset.workspaceView)));
-    workspaceMedia.addEventListener("change", sync);
-    sync();
-  });
 
   /* ---------------- dismissible heroes ---------------- */
   const heroKey = "gbf-hero:" + (location.pathname.replace(/^\/(pt|es|fr|de|it|ja|zh-cn|ko|ru)(?=\/|$)/, "") || "/");
@@ -574,8 +560,8 @@
   const app = window.__APP__;
   const appRows = $("#rows");
   if (app && appRows && !rowsData) {
-    let pos = "all";
     let q = "";
+    const positions = new Set();
     const tags = new Set();
     // The category/state filters are not meaningful inside one app.
     ["filters.category", "filters.state", "filters.apps"].forEach((k) => {
@@ -583,9 +569,20 @@
       if (el && el.closest(".filter-group")) el.closest(".filter-group").remove();
     });
     const count = $("#appCount");
+    const toolbar = $$("[data-pos-filter]");
+    const positionChecks = $$('input[name="pos"]');
+    const tagChecks = $$('input[name="tag"]');
+    const searches = $$("#appQ, #q");
+    const syncPositions = () => {
+      toolbar.forEach((button) => {
+        const value = button.dataset.posFilter;
+        button.setAttribute("aria-pressed", String(value === "all" ? !positions.size : positions.has(value)));
+      });
+      positionChecks.forEach((input) => { input.checked = positions.has(input.value); });
+    };
     const draw = () => {
       const list = app.rows.filter((r) => {
-        if (pos === "partial" ? r.s !== "partial" : (pos !== "all" && r.p !== pos)) return false;
+        if (positions.size && !positions.has(r.p) && !(positions.has("partial") && r.s === "partial")) return false;
         if (tags.size && !tags.has(r.t)) return false;
         if (q && !(`${r.n} ${r.d}`.toLowerCase().includes(q.toLowerCase()))) return false;
         return true;
@@ -602,22 +599,35 @@
       applyContent(appRows);
       if (count) applyContent(count);
     };
-    $$("[data-pos-filter]").forEach((b) => b.addEventListener("click", () => {
-      pos = b.dataset.posFilter;
-      $$("[data-pos-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    toolbar.forEach((button) => button.addEventListener("click", () => {
+      positions.clear();
+      if (button.dataset.posFilter !== "all") positions.add(button.dataset.posFilter);
+      syncPositions();
       draw();
     }));
-    $("#appQ")?.addEventListener("input", (e) => { q = e.target.value.trim(); draw(); });
-    $$('input[name="pos"]').forEach((inp) => inp.addEventListener("change", () => {
-      const checked = $$('input[name="pos"]:checked').map((i) => i.value);
-      pos = checked.length === 1 ? checked[0] : "all";
-      $$("[data-pos-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.posFilter === pos)));
+    searches.forEach((input) => input.addEventListener("input", () => {
+      q = input.value.trim();
+      searches.forEach((other) => { if (other !== input) other.value = input.value; });
       draw();
     }));
-    $$('input[name="tag"]').forEach((inp) => inp.addEventListener("change", () => {
+    positionChecks.forEach((input) => input.addEventListener("change", () => {
+      if (input.checked) positions.add(input.value); else positions.delete(input.value);
+      syncPositions();
+      draw();
+    }));
+    tagChecks.forEach((inp) => inp.addEventListener("change", () => {
       if (inp.checked) tags.add(inp.value); else tags.delete(inp.value);
       draw();
     }));
+    $("#resetFilters")?.addEventListener("click", () => {
+      q = "";
+      searches.forEach((input) => { input.value = ""; });
+      positions.clear();
+      syncPositions();
+      tags.clear();
+      tagChecks.forEach((input) => { input.checked = false; });
+      draw();
+    });
     draw();
   }
 })();

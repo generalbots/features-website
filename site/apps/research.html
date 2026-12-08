@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="Research — feature parity · General Bots">
 <meta name="twitter:description" content="Research: AI-powered search and discovery across web, docs and knowledge bases. Compare 11 documented capabilities with Perplexity, Claude, Gemini.">
 <meta name="twitter:image" content="https://features.generalbots.org/assets/og.png?v=1">
-<link rel="stylesheet" href="../assets/styles.css?v=3a4a3eb8c4">
+<link rel="stylesheet" href="../assets/styles.css?v=73435aa703">
 <noscript><style>html.i18n-pending body{visibility:visible !important}</style></noscript>
 <script>
 (function(){try{var t=localStorage.getItem('gbf-theme')||'dark';document.documentElement.dataset.theme=t==='light'?'light':(t==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('gbf-lang')||'en';var seg=location.pathname.split('/');for(var i=0;i<seg.length;i++){if(['en','pt','es','fr','de','it','ja','zh-cn','ko','ru'].indexOf(seg[i])>=0){if(!q)l=seg[i];break;}}document.documentElement.dataset.lang=l;if(l!=='en')document.documentElement.classList.add('i18n-pending');document.documentElement.lang=(l==='pt'?'pt-BR':(l==='zh-cn'?'zh-CN':(l==='ja'?'ja':(l==='ko'?'ko':l))));}catch(e){}})();
@@ -58,29 +58,8 @@
 </div>
   </div>
 </header>
-<main class="shell" id="main">
-  <div class="rail" id="rail"><div class="translation-banner" role="status"><span>🌐</span><span data-i18n="i18n.notice">Interface translated. Feature names and evidence are in English while the English edition is validated.</span><button type="button" class="banner-close" data-close-banner aria-label="Dismiss translation notice" title="Dismiss">×</button></div>
-    <div class="rail-panel" id="railPanel">
-  <button class="pane-toggle" type="button" data-pane-toggle="rail" data-panel-label="filters" aria-expanded="true" aria-controls="rail" aria-label="Collapse filters" title="Collapse filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="sr-only">Collapse filters</span></button>
-  <div class="rail-heading"><h2>Filters</h2></div>
-  <div class="rail-content">
-  <div class="search-wrap">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
-    <input class="search-input" id="q" type="search" placeholder="Search capabilities, apps…" aria-label="Search capabilities and apps" data-i18n-placeholder="filters.search">
-  </div>
-  <details class="filter-group" open><summary data-i18n="filters.category">Category</summary><div class="filter-list"><label class="check"><input type="checkbox" name="cat" value="ai"><span>AI &amp; Assistants</span><span class="c" data-count="cat:ai"></span></label><label class="check"><input type="checkbox" name="cat" value="business"><span>Business</span><span class="c" data-count="cat:business"></span></label><label class="check"><input type="checkbox" name="cat" value="office"><span>Office &amp; Productivity</span><span class="c" data-count="cat:office"></span></label><label class="check"><input type="checkbox" name="cat" value="dev"><span>Development</span><span class="c" data-count="cat:dev"></span></label><label class="check"><input type="checkbox" name="cat" value="system"><span>System &amp; Tools</span><span class="c" data-count="cat:system"></span></label></div></details>
-  <details class="filter-group" open><summary data-i18n="filters.state">General Bots state</summary><div class="filter-list"><label class="check"><input type="checkbox" name="appstate" value="ga"><span>Supported</span><span class="c" data-count="appstate:ga"></span></label><label class="check"><input type="checkbox" name="appstate" value="preview"><span>Preview</span><span class="c" data-count="appstate:preview"></span></label><label class="check"><input type="checkbox" name="appstate" value="deprecated"><span>Deprecated</span><span class="c" data-count="appstate:deprecated"></span></label></div></details>
-  <details class="filter-group" open><summary data-i18n="filters.position">Position</summary><div class="filter-list"><label class="check"><input type="checkbox" name="pos" value="advantage"><span>Advantage</span><span class="c" data-count="pos:advantage"></span></label><label class="check"><input type="checkbox" name="pos" value="parity"><span>Parity</span><span class="c" data-count="pos:parity"></span></label><label class="check"><input type="checkbox" name="pos" value="gap"><span>Gap</span><span class="c" data-count="pos:gap"></span></label><label class="check"><input type="checkbox" name="pos" value="partial"><span>Partial / local-only</span><span class="c" data-count="pos:partial"></span></label></div></details>
-  <details class="filter-group"><summary data-i18n="filters.tag">Capability group</summary><div class="filter-list"><label class="check"><input type="checkbox" name="tag" value="ai"><span>AI &amp; agents</span><span class="c" data-count="tag:ai"></span></label><label class="check"><input type="checkbox" name="tag" value="enterprise"><span>Enterprise &amp; security</span><span class="c" data-count="tag:enterprise"></span></label><label class="check"><input type="checkbox" name="tag" value="interop"><span>Interoperability &amp; files</span><span class="c" data-count="tag:interop"></span></label><label class="check"><input type="checkbox" name="tag" value="sovereignty"><span>Sovereignty</span><span class="c" data-count="tag:sovereignty"></span></label><label class="check"><input type="checkbox" name="tag" value="local"><span>Local / offline</span><span class="c" data-count="tag:local"></span></label><label class="check"><input type="checkbox" name="tag" value="core"><span>Core workflow</span><span class="c" data-count="tag:core"></span></label></div></details>
-  
-  <div class="rail-actions">
-    <button class="btn" id="resetFilters" data-i18n="filters.reset">Reset filters</button>
-  </div>
-  <p class="rail-note" data-i18n="filters.noteApp">Filters apply to the board. App cards follow category, state and search.</p>
-  </div>
-</div>
-  </div>
-  <div class="main">
+<main class="shell feature-explorer feature-app" id="main">
+  <div class="app-intro">
     <div class="breadcrumb"><a href="../index.html">Overview</a><span class="sep">/</span><a href="index.html">Apps</a><span class="sep">/</span><span>Research</span></div>
     <section class="hero">
       <div class="app-hero">
@@ -104,15 +83,35 @@
         </div>
       </div>
     </section>
+  </div>
+  <aside class="rail" id="rail" aria-labelledby="filterHeading"><div class="translation-banner" role="status"><span>🌐</span><span data-i18n="i18n.notice">Interface translated. Feature names and evidence are in English while the English edition is validated.</span><button type="button" class="banner-close" data-close-banner aria-label="Dismiss translation notice" title="Dismiss">×</button></div>
+    <div class="rail-panel" id="railPanel">
+  <button class="pane-toggle" type="button" data-pane-toggle="rail" data-panel-label="filters" aria-expanded="true" aria-controls="rail" aria-label="Collapse filters" title="Collapse filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="sr-only">Collapse filters</span></button>
+  <div class="rail-heading"><h2 id="filterHeading">Filters</h2><button class="pane-focus" type="button" data-pane-focus="rail" data-panel-label="filters" aria-label="Maximize filters" title="Maximize filters" hidden><span><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span><span><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></svg></span></button></div>
+  <div class="rail-content">
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+    <input class="search-input" id="q" type="search" placeholder="Search capabilities, apps…" aria-label="Search capabilities and apps" data-i18n-placeholder="filters.search">
+  </div>
+  <details class="filter-group" open><summary data-i18n="filters.category">Category</summary><div class="filter-list"><label class="check"><input type="checkbox" name="cat" value="ai"><span>AI &amp; Assistants</span><span class="c" data-count="cat:ai"></span></label><label class="check"><input type="checkbox" name="cat" value="business"><span>Business</span><span class="c" data-count="cat:business"></span></label><label class="check"><input type="checkbox" name="cat" value="office"><span>Office &amp; Productivity</span><span class="c" data-count="cat:office"></span></label><label class="check"><input type="checkbox" name="cat" value="dev"><span>Development</span><span class="c" data-count="cat:dev"></span></label><label class="check"><input type="checkbox" name="cat" value="system"><span>System &amp; Tools</span><span class="c" data-count="cat:system"></span></label></div></details>
+  <details class="filter-group" open><summary data-i18n="filters.state">General Bots state</summary><div class="filter-list"><label class="check"><input type="checkbox" name="appstate" value="ga"><span>Supported</span><span class="c" data-count="appstate:ga"></span></label><label class="check"><input type="checkbox" name="appstate" value="preview"><span>Preview</span><span class="c" data-count="appstate:preview"></span></label><label class="check"><input type="checkbox" name="appstate" value="deprecated"><span>Deprecated</span><span class="c" data-count="appstate:deprecated"></span></label></div></details>
+  <details class="filter-group" open><summary data-i18n="filters.position">Position</summary><div class="filter-list"><label class="check"><input type="checkbox" name="pos" value="advantage"><span>Advantage</span><span class="c" data-count="pos:advantage"></span></label><label class="check"><input type="checkbox" name="pos" value="parity"><span>Parity</span><span class="c" data-count="pos:parity"></span></label><label class="check"><input type="checkbox" name="pos" value="gap"><span>Gap</span><span class="c" data-count="pos:gap"></span></label><label class="check"><input type="checkbox" name="pos" value="partial"><span>Partial / local-only</span><span class="c" data-count="pos:partial"></span></label></div></details>
+  <details class="filter-group"><summary data-i18n="filters.tag">Capability group</summary><div class="filter-list"><label class="check"><input type="checkbox" name="tag" value="ai"><span>AI &amp; agents</span><span class="c" data-count="tag:ai"></span></label><label class="check"><input type="checkbox" name="tag" value="enterprise"><span>Enterprise &amp; security</span><span class="c" data-count="tag:enterprise"></span></label><label class="check"><input type="checkbox" name="tag" value="interop"><span>Interoperability &amp; files</span><span class="c" data-count="tag:interop"></span></label><label class="check"><input type="checkbox" name="tag" value="sovereignty"><span>Sovereignty</span><span class="c" data-count="tag:sovereignty"></span></label><label class="check"><input type="checkbox" name="tag" value="local"><span>Local / offline</span><span class="c" data-count="tag:local"></span></label><label class="check"><input type="checkbox" name="tag" value="core"><span>Core workflow</span><span class="c" data-count="tag:core"></span></label></div></details>
 
-    <div class="workspace-switch" role="group" aria-label="Choose panel" hidden>
-  <button type="button" data-workspace-view="cards" aria-controls="paneCards" aria-pressed="false" data-i18n="app.lineup">Line-up</button>
-  <button type="button" data-workspace-view="table" aria-controls="paneTable" aria-pressed="true" data-i18n="app.capabilityTable">Capability table</button>
+  <div class="rail-actions">
+    <button class="btn" id="resetFilters" data-i18n="filters.reset">Reset filters</button>
+  </div>
+  <p class="rail-note" data-i18n="filters.noteApp">Filters apply to the board. App cards follow category, state and search.</p>
+  </div>
 </div>
+  </aside>
+
+  <div class="main">
     <section class="workspace workspace-app" aria-label="Line-up and capability table">
       <div class="pane pane-cards" id="paneCards">
         <div class="pane-head">
-          <div><h2 data-i18n="app.lineup">Line-up</h2><span class="hint">General Bots and the best product in this category</span></div>
+          <div><h2 id="appsHeading" data-i18n="app.lineup">Line-up</h2><span class="hint">General Bots and the best product in this category</span></div>
+          <button class="pane-focus" type="button" data-pane-focus="cards" data-panel-label="competitor line-up" aria-label="Maximize competitor line-up" title="Maximize competitor line-up" hidden><span><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span><span><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></svg></span></button>
         </div>
         <button class="pane-toggle" type="button" data-pane-toggle="cards" data-panel-label="app panel" aria-expanded="true" aria-controls="paneCards" aria-label="Collapse app panel" title="Collapse app panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="sr-only">Collapse app panel</span></button>
         <div class="pane-body"><div class="lineup"><div class="who gb">
@@ -142,9 +141,10 @@
       </div>
       <div class="pane pane-table" id="paneTable">
         <div class="pane-head">
-          <div><h2 data-i18n="app.capabilityTable">Capability table</h2><span class="hint">11 <span data-i18n="app.documentedRows">documented rows</span></span></div>
+          <div><h2 id="board" data-i18n="app.capabilityTable">Capability table</h2><span class="hint">11 <span data-i18n="app.documentedRows">documented rows</span></span></div>
+          <button class="btn compact-apps" type="button" data-i18n="app.lineup" hidden>Line-up</button>
+          <button class="pane-focus" type="button" data-pane-focus="table" aria-controls="paneTable" aria-expanded="false" data-panel-label="comparison table" aria-label="Maximize comparison table" title="Maximize comparison table" hidden><span><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span><span><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></svg></span></button>
         </div>
-        <button class="pane-toggle" type="button" data-pane-toggle="table" data-panel-label="capability table" aria-expanded="true" aria-controls="paneTable" aria-label="Collapse capability table" title="Collapse capability table"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="sr-only">Collapse capability table</span></button>
         <div class="pane-body">
     <div class="toolbar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
       <div class="seg" role="group" aria-label="Filter by position">
@@ -157,8 +157,8 @@
       <div class="search-wrap" style="max-width:280px;flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><input class="search-input" id="appQ" type="search" placeholder="Filter this app…" aria-label="Filter this app" data-i18n-placeholder="app.filterPlaceholder"></div>
       <span class="result-count" id="appCount">11 shown</span>
     </div>
-    <div class="table-wrap">
-<table class="features" style="min-width:980px">
+    <div class="table-wrap" role="region" aria-labelledby="board">
+<table class="features">
   <caption class="sr-only">General Bots capability comparison</caption>
   <thead><tr>
     <th scope="col" data-i18n="table.capability">Capability</th>
@@ -253,6 +253,7 @@
       <a class="next" href="video.html"><div class="dir" data-i18n="app.next">Next app →</div><div class="nm">Video AI</div></a>
     </nav>
   </div>
+  <dialog class="panel-dialog"></dialog>
 </main><footer class="footer">
   <div class="prism-line"></div>
   <div class="footer-inner">
@@ -274,6 +275,6 @@
   </div>
 </footer>
 <script>window.__GBF__ = {root:"../", updated:"2026-12-05"};</script>
-<script src="../assets/app.js?v=3a4a3eb8c4" defer></script>
+<script src="../assets/app.js?v=73435aa703" defer></script>
 </body>
 </html>

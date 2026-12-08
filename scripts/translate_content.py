@@ -30,6 +30,7 @@ OUT.mkdir(exist_ok=True)
 LANGS = ["pt", "es", "fr", "de", "it", "ja", "zh-cn", "ko", "ru"]
 SEP = "[[[GBSEP]]]"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36"
+TOKEN_PREFIX = re.compile(r"Z\s*X\s*Q\s*G\s*B", re.IGNORECASE)
 
 # Do not translate product/app names; they are brand identifiers.
 PROTECT = {"General Bots", "GB7", "GitHub", "MIT", "OpenAI", "Anthropic", "Google",
@@ -112,7 +113,7 @@ def extract_strings() -> list[str]:
 def protect(text: str) -> tuple[str, dict[str, str]]:
     tokens = {}
     out = text
-    for i, term in enumerate(sorted(PROTECT, key=len, reverse=True)):
+    for i, term in enumerate(sorted(PROTECT, key=lambda term: (-len(term), term))):
         if term in out:
             tok = f"ZXQGB{i}QXZ"
             tokens[tok] = term
@@ -120,10 +121,13 @@ def protect(text: str) -> tuple[str, dict[str, str]]:
     return out, tokens
 
 
-def restore(text: str, tokens: dict[str, str]) -> str:
+def restore(text: str, tokens: dict[str, str]) -> str | None:
     for tok, term in tokens.items():
-        text = text.replace(tok, term)
-    return text
+        pattern = r"\s*".join(tok)
+        text, count = re.subn(pattern, lambda _: term, text, flags=re.IGNORECASE)
+        if not count:
+            return None
+    return text if text and not TOKEN_PREFIX.search(text) else None
 
 
 def translate(text: str, lang: str) -> str:
@@ -154,7 +158,10 @@ def batches(strings: list[str], max_chars: int = 1800):
 
 def run_lang(lang: str, strings: list[str]):
     path = OUT / f"content-{lang}.json"
-    cache: dict[str, str] = json.loads(path.read_text()) if path.exists() else {}
+    previous: dict[str, str] = json.loads(path.read_text()) if path.exists() else {}
+    cache = {key: value for key, value in previous.items() if not TOKEN_PREFIX.search(value)}
+    if cache != previous:
+        path.write_text(json.dumps(cache, ensure_ascii=False, indent=1) + "\n")
     missing = [s for s in strings if s not in cache or not cache[s]]
     print(f"{lang}: {len(strings)} strings, {len(missing)} missing", flush=True)
     if not missing:
@@ -178,7 +185,9 @@ def run_lang(lang: str, strings: list[str]):
             for p in payload:
                 parts.append(translate(p, lang))
         for s, p, m in zip(job, parts, maps):
-            cache[s] = restore(p.strip(), m)
+            value = restore(p.strip(), m)
+            if value is not None:
+                cache[s] = value
 
     with cf.ThreadPoolExecutor(max_workers=4) as ex:
         list(ex.map(one, jobs))

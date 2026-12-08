@@ -9,6 +9,7 @@ Checks:
 from __future__ import annotations
 
 import json
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -19,6 +20,7 @@ LANGS = ["en", "pt", "es", "fr", "de", "it", "ja", "zh-cn", "ko", "ru"]
 KEYS = ["app.lineup", "app.capabilityTable", "app.parityPicture", "app.filterPlaceholder",
         "filter.partial", "app.prev", "app.next"]
 LANG = Path(__file__).resolve().parent.parent / "site" / "lang"
+TOKEN_PREFIX = re.compile(r"Z\s*X\s*Q\s*G\s*B", re.IGNORECASE)
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -38,6 +40,9 @@ def head(url: str):
 
 def main() -> int:
     failures = []
+    for path in sorted((LANG.parent / "i18n").glob("content-*.json")):
+        if any(TOKEN_PREFIX.search(value) for value in json.loads(path.read_text()).values()):
+            failures.append(f"{path}: unresolved translation placeholders")
     for code in LANGS:
         status, loc = head(f"{BASE}/{code}/")
         want = f"/?lang={code}"
