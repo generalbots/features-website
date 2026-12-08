@@ -220,6 +220,7 @@
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !$(".panel-dialog[open]") && rail?.classList.contains("open")) {
+      e.preventDefault();
       setRail(false);
       railToggle?.focus();
     }
@@ -323,23 +324,42 @@
   });
 
   /* ---------------- homepage panel focus ---------------- */
+  const home = $(".feature-home");
+  const tableFocus = $("[data-pane-focus='table']", home || document);
+  if (tableFocus) {
+    const setTableMaximized = (maximized) => {
+      home.classList.toggle("table-maximized", maximized);
+      const action = maximized ? "Restore comparison table" : "Maximize comparison table";
+      tableFocus.setAttribute("aria-expanded", String(maximized));
+      tableFocus.setAttribute("aria-label", action);
+      tableFocus.title = action;
+    };
+    tableFocus.hidden = false;
+    tableFocus.addEventListener("click", () => setTableMaximized(!home.classList.contains("table-maximized")));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !e.defaultPrevented && home.classList.contains("table-maximized")) {
+        setTableMaximized(false);
+        tableFocus.focus({ preventScroll: true });
+      }
+    });
+  }
+
   const panelDialog = $(".panel-dialog");
   if (panelDialog?.showModal) {
     const panels = {
       rail: ["#railPanel", "filterHeading"],
-      cards: ["#paneCards", "appsHeading"],
-      table: ["#paneTable", "board"]
+      cards: ["#paneCards", "appsHeading"]
     };
-    $$("[data-pane-focus]").forEach((button) => {
-      const [selector, heading] = panels[button.dataset.paneFocus];
+    for (const [key, [selector, heading]] of Object.entries(panels)) {
       const panel = $(selector);
+      const button = $(`[data-pane-focus='${key}']`, panel);
       const label = button.dataset.panelLabel;
       const setAction = (action) => {
         button.setAttribute("aria-label", `${action} ${label}`);
         button.title = `${action} ${label}`;
       };
       button.hidden = false;
-      button.addEventListener("click", () => {
+      function togglePanel(opener) {
         if (panelDialog.open) {
           panelDialog.close();
           return;
@@ -359,16 +379,22 @@
           placeholder.replaceWith(panel);
           setAction("Maximize");
           scrollArea.scrollTop = focusedScroll;
-          (button.getClientRects().length ? button : railToggle)?.focus({ preventScroll: true });
+          const restoreFocus = [opener, button, railToggle].find(el => el?.getClientRects().length);
+          restoreFocus?.focus({ preventScroll: true });
         }, { once: true });
+      }
+      button.addEventListener("click", () => togglePanel(button));
+      if (key === "cards") $(".compact-apps", home).addEventListener("click", (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        togglePanel(e.currentTarget);
       });
-    });
+    }
   }
 
   /* ---------------- compact workspace switch ---------------- */
   $$(".workspace").forEach((ws) => {
-    const home = ws.closest(".feature-home");
-    const workspaceMedia = window.matchMedia(home ? "(max-width: 1100px)" : "(max-width: 1240px)");
+    const workspaceMedia = window.matchMedia("(max-width: 1240px)");
     const switcher = ws.previousElementSibling;
     if (!switcher?.classList.contains("workspace-switch")) return;
     const buttons = $$("[data-workspace-view]", switcher);
@@ -384,11 +410,6 @@
       else delete ws.dataset.mobileView;
     }
     buttons.forEach((button) => button.addEventListener("click", () => setView(button.dataset.workspaceView)));
-    $(".hero a[href='#board']", home || ws)?.addEventListener("click", () => {
-      if (workspaceMedia.matches) setView("table");
-      const collapsedTable = $(".pane-table.is-collapsed [data-pane-toggle]", ws);
-      collapsedTable?.click();
-    });
     workspaceMedia.addEventListener("change", sync);
     sync();
   });

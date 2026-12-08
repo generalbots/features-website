@@ -481,7 +481,8 @@ def pane_toggle(key: str, target: str) -> str:
 def pane_focus(key: str, label: str) -> str:
     expand = svg_icon('<path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>')
     restore = svg_icon('<path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/>')
-    return (f'<button class="pane-focus" type="button" data-pane-focus="{key}" '
+    controls = 'aria-controls="paneTable" aria-expanded="false" ' if key == "table" else ''
+    return (f'<button class="pane-focus" type="button" data-pane-focus="{key}" {controls}'
             f'data-panel-label="{label}" aria-label="Maximize {label}" '
             f'title="Maximize {label}" hidden><span>{expand}</span><span>{restore}</span></button>')
 
@@ -520,7 +521,6 @@ def index_page() -> str:
 
     <aside class="rail" id="rail" aria-labelledby="filterHeading">{translation_banner()}{filters(home=True)}</aside>
     <div class="main">
-    {workspace_switch()}
     <section class="workspace" aria-label="Apps and capability board">
       <div class="pane pane-cards" id="paneCards">
         <div class="pane-head">
@@ -534,9 +534,9 @@ def index_page() -> str:
       <div class="pane pane-table" id="paneTable">
         <div class="pane-head">
           <div><h2 id="board" data-i18n="section.board">General board</h2><span class="hint"><span id="resultTotal">{len(rows):,}</span> rows across every app</span></div>
+          <a class="btn compact-apps" href="apps/index.html" data-i18n="section.apps">Pick an app</a>
           {pane_focus("table", "comparison table")}
         </div>
-        {pane_toggle("table", "paneTable")}
         <div class="pane-body">
     <div class="table-toolbar">
       <div class="seg" role="group" aria-label="Filter by position">
