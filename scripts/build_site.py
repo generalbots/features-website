@@ -547,7 +547,7 @@ def index_page() -> str:
       </div>
       <span class="result-count" id="resultCount" role="status">Showing {min(60, len(rows))} of {len(rows)}</span>
     </div>
-    <div class="table-wrap" id="boardWrap" tabindex="0" role="region" aria-labelledby="board">
+    <div class="table-wrap" id="boardWrap" role="region" aria-labelledby="board">
       <table class="features">
         <caption class="sr-only">General board: every documented capability and its parity position</caption>
         <thead><tr>

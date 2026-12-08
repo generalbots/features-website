@@ -819,10 +819,17 @@ html[data-lang]:not([data-lang="en"]) .translation-banner { display: flex; }
 .feature-home #appGrid .app-card { min-height: 0; }
 .feature-home #board { scroll-margin-top: 90px; }
 .feature-home .table-toolbar { margin-top: 0; }
-.feature-home #boardWrap { max-height: none; box-shadow: none; }
-.feature-home #boardWrap table { min-width: 615px; }
-.feature-home #boardWrap .cap { min-width: 190px; }
-.feature-home #boardWrap th, .feature-home #boardWrap td { padding-inline: 10px; }
+.feature-home .pane-table { overflow: clip; }
+.feature-home #boardWrap { overflow: visible; max-height: none; box-shadow: none; }
+.feature-home #boardWrap table { min-width: 0; table-layout: fixed; }
+.feature-home #boardWrap .cap { min-width: 0; }
+.feature-home #boardWrap th, .feature-home #boardWrap td {
+  padding-inline: 10px; overflow-wrap: anywhere;
+}
+.feature-home #boardWrap th { top: 68px; white-space: normal; }
+.feature-home #boardWrap th:first-child { width: 36%; }
+.feature-home #boardWrap th:last-child { width: 12%; }
+.feature-home #boardWrap .state, .feature-home #boardWrap .evidence { white-space: normal; }
 .feature-home #boardWrap .cap .desc { font-size: 13px; }
 .feature-home #boardWrap .ico-cell { flex-wrap: wrap; }
 .feature-home .empty[hidden] { display: none; }
@@ -886,9 +893,6 @@ html:has(.panel-dialog[open]) { overflow: hidden; }
   .feature-home > .hero { padding-inline: 22px; padding-top: 56px; }
   .feature-home .rail { padding-right: 16px; }
   .feature-home #railPanel .rail-heading { padding-inline-end: 48px; }
-}
-@media (max-width: 700px) {
-  .feature-home #boardWrap .cap { min-width: 0; }
 }
 @media (max-width: 390px) {
   .feature-home > .hero { padding-inline: 18px; }

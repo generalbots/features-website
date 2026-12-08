@@ -111,7 +111,7 @@
     },
     {
      "name": "Message History",
-     "description": "Auto-loads previous messages on page open",
+     "description": "The transcript loads when the window opens ( chat-session.js , loadSessionHistory )",
      "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/chat.md"
     },
@@ -207,6 +207,18 @@
     {
      "name": "Share",
      "description": "Right-click Share",
+     "status": "shipped",
+     "evidence": "botbook/src/07-user-interface/apps/drive.md"
+    },
+    {
+     "name": "Copy share link",
+     "description": "Right-click Copy share link \u2014 creates a revocable public link and copies it to the clipboard",
+     "status": "shipped",
+     "evidence": "botbook/src/07-user-interface/apps/drive.md"
+    },
+    {
+     "name": "Version history",
+     "description": "Right-click Version history \u2014 lists the saved revisions with their time and size; Restore puts one back",
      "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/drive.md"
     },
@@ -737,13 +749,13 @@
     },
     {
      "name": "Print and reports",
-     "description": "The Print and reports button opens a workspace covering print areas, page setup, a paginated preview, dashboards and scheduled reports. Print areas can be added or cleared per sheet; page setup controls orientation, paper size, margins, scale and header/footer text, and deterministic pagination honours\u2026",
+     "description": "The Print and reports button opens a workspace covering print areas, page setup, a paginated preview, dashboards and scheduled reports. Print areas can be added or cleared per sheet; page setup controls orientation, paper size, margins, scale and header/footer text, and deterministic pagination honours manual\u2026",
      "status": "partial",
      "evidence": "botbook/src/07-user-interface/apps/sheet.md"
     },
     {
      "name": "Enterprise controls",
-     "description": "The Enterprise controls toolbar button opens a tabbed policy-preview workspace (protection, input ranges, range access, classification, external links, audit trail, snapshot). Protection can target a workbook, sheet or named range with password and granular allowances that gate toolbar actions locally\u2026",
+     "description": "The Enterprise controls toolbar button opens a tabbed policy workspace (protection, range access, classification, external links, audit trail, snapshot) that is stored in the workbook JSON and decided by the sheet handlers. Protection targets a workbook, a sheet or an A1 range; a protected target refuses\u2026",
      "status": "partial",
      "evidence": "botbook/src/07-user-interface/apps/sheet.md"
     },
@@ -797,7 +809,7 @@
     },
     {
      "name": "Guardrail refusals and viewport reads",
-     "description": "When the server refuses a cell edit (for example at the 1,000-cell recalculation cap), the previous value is restored in the grid and the formula bar, the server's message is shown as a toast and announced through a connected role=\"status\" aria-live=\"polite\" region, and the refused edit never\u2026",
+     "description": "A cell edit is refused \u2014 400 , before anything is written \u2014 when the cascade's estimated memory exceeds the workbook tier's budget: the previous value is restored in the grid and the formula bar, the server's message is shown as a toast and announced through a connected role=\"status\"\u2026",
      "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/sheet.md"
     },
